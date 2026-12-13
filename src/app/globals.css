@@ -2,20 +2,20 @@
 
 :root {
   /* Color palette */
-  --color-ink: #050505;
-  --color-charcoal: #1a1a1a;
+  --color-black: #050505;
+  --color-dark: #1a1a1a;
   --color-gray: #bfbebe;
   --color-white: #ffffff;
   --color-error: #ae0000;
 
   /* Semantic colors */
-  --text-primary: var(--color-ink);
-  --text-secondary: var(--color-charcoal);
+  --text-primary: var(--color-black);
+  --text-secondary: var(--color-dark);
   --text-inverse: var(--color-white);
   --text-error: var(--color-error);
   --surface-default: var(--color-white);
-  --surface-inverse: var(--color-ink);
-  --action-primary: var(--color-ink);
+  --surface-inverse: var(--color-black);
+  --action-primary: var(--color-black);
   --action-disabled: var(--color-gray);
   --border-default: var(--color-gray);
   --border-error: var(--color-error);
