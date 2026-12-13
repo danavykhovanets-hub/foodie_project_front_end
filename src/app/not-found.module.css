@@ -1,0 +1,139 @@
+/* 404 page: no mockup, so it follows the Hero block of Main / Category
+   (dark rounded block, uppercase extra-bold white title, outlined pill button). */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  min-height: 480px;
+  margin-top: 16px;
+  padding: 0 16px 80px;
+  border-radius: 20px;
+  background-color: var(--color-black);
+  color: var(--color-white);
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: 343px;
+  margin: 0 auto;
+  padding-top: 40px;
+  text-align: center;
+}
+
+.code {
+  margin: 0 0 8px;
+  font-weight: 800;
+  font-size: 100px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.title {
+  margin: 0 0 20px;
+  font-weight: 800;
+  font-size: 28px;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.text {
+  margin: 0 0 32px;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.43;
+  letter-spacing: -0.02em;
+}
+
+/* Outlined pill button, like "Add recipe" in the Hero. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  padding: 0 32px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 30px;
+  background-color: transparent;
+  color: var(--color-white);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.43;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.button:hover,
+.button:focus-visible {
+  border-color: var(--color-white);
+  background-color: var(--color-white);
+  color: var(--color-black);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--color-white);
+  outline-offset: 2px;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    min-height: 640px;
+    padding: 0 32px 100px;
+    border-radius: 30px;
+  }
+
+  .content {
+    max-width: 600px;
+  }
+
+  .code {
+    font-size: 160px;
+  }
+
+  .title {
+    font-size: 56px;
+    line-height: 1.07;
+  }
+
+  .text {
+    margin-bottom: 40px;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .button {
+    height: 56px;
+    padding: 0 40px;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+}
+
+@media (min-width: 1440px) {
+  .hero {
+    min-height: 720px;
+  }
+
+  .content {
+    max-width: 760px;
+  }
+
+  .code {
+    font-size: 200px;
+  }
+
+  .title {
+    font-size: 70px;
+    line-height: 1;
+  }
+}
