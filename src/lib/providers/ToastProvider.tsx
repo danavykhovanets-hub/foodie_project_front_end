@@ -18,17 +18,17 @@ export default function ToastProvider() {
           borderRadius: "15px",
           fontSize: "14px",
           lineHeight: "1.4",
-          color: "#050505",
-          background: "#ffffff",
+          color: "var(--color-black)",
+          background: "var(--color-white)",
           boxShadow: "0 4px 16px rgba(5, 5, 5, 0.12)",
         },
         success: {
-          iconTheme: { primary: "#2e7d32", secondary: "#ffffff" },
+          iconTheme: { primary: "var(--color-dark)", secondary: "var(--color-white)" },
         },
         error: {
           // Errors stay a bit longer so the user can read them.
           duration: 5000,
-          iconTheme: { primary: "#d32f2f", secondary: "#ffffff" },
+          iconTheme: { primary: "var(--color-error)", secondary: "var(--color-white)" },
         },
       }}
     />

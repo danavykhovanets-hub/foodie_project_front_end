@@ -1,3 +1,11 @@
+:root {
+  /* Colors from the Foodies UI Kit. */
+  --color-black: #050505;
+  --color-dark: #1a1a1a;
+  --color-gray: #bfbebe;
+  --color-white: #ffffff;
+}
+
 *,
 *::before,
 *::after {
@@ -6,4 +14,35 @@
 
 body {
   margin: 0;
+  font-family: var(--font-mulish), sans-serif;
+  color: var(--color-black);
+  background-color: var(--color-white);
+}
+
+/* Page width + side paddings for every breakpoint from the design:
+   mobile is fluid from 320px and fixed from 375px, tablet from 768px, desktop from 1440px. */
+.container {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+@media (min-width: 375px) {
+  .container {
+    max-width: 375px;
+  }
+}
+
+@media (min-width: 768px) {
+  .container {
+    max-width: 768px;
+    padding: 0 32px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .container {
+    max-width: 1440px;
+    padding: 0 80px;
+  }
 }

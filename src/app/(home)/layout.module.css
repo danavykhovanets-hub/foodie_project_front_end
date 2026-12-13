@@ -1,0 +1,27 @@
+.hero {
+  min-height: 480px;
+  margin-top: 16px;
+  padding: 0 16px;
+  border-radius: 20px;
+  background-color: #050505;
+  color: #ffffff;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding: 0 32px;
+    border-radius: 30px;
+  }
+}
+
+.main {
+  padding-top: 64px;
+}
+
+/* Temporary placeholders for components that are not built yet. */
+.slot {
+  margin: 0;
+  padding: 24px 0;
+  font-size: 14px;
+  opacity: 0.6;
+}

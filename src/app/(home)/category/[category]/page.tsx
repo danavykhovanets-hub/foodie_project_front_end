@@ -3,9 +3,5 @@ export default async function CategoryPage({
 }: PageProps<"/category/[category]">) {
   const { category } = await params;
 
-  return (
-    <main>
-      <h1>Category: {category}</h1>
-    </main>
-  );
+  return <h2>Category: {category}</h2>;
 }

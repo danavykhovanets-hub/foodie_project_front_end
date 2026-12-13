@@ -1,16 +1,31 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 
 import Providers from "@/lib/providers/Providers";
 import "./globals.css";
 
+// Mulish is a variable font: every weight from the design comes in one file.
+const mulish = localFont({
+  src: "../../public/fonts/Mulish-Variable.woff2",
+  weight: "200 1000",
+  style: "normal",
+  display: "swap",
+  variable: "--font-mulish",
+});
+
 export const metadata: Metadata = {
-  title: "Foodies",
+  title: {
+    default: "Foodies",
+    // Pages can set `export const metadata = { title: "Add recipe" }`
+    // and the tab will show "Add recipe | Foodies".
+    template: "%s | Foodies",
+  },
   description: "Find, share and save your favourite recipes",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en">
+    <html lang="en" className={mulish.variable}>
       <body>
         <Providers>{children}</Providers>
       </body>
