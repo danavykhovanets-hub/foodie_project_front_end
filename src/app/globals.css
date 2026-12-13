@@ -65,12 +65,7 @@ html {
   scroll-behavior: smooth;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
+/* Base resets for headings and paragraphs */
 p {
   margin: 0;
 }
@@ -122,32 +117,35 @@ body {
   letter-spacing: var(--letter-spacing-base);
 }
 
+/* Headings base rules */
 .type-hero,
-.type-h1,
-.type-h2,
-.type-h3,
-.type-h4 {
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
   font-weight: var(--weight-extrabold);
   text-transform: uppercase;
 }
 
+/* Heading sizes on mobile */
 .type-hero,
-.type-h1 {
+h1 {
   font-size: 40px;
   line-height: 1;
 }
 
-.type-h2 {
+h2 {
   font-size: 28px;
   line-height: 32px;
 }
 
-.type-h3 {
+h3 {
   font-size: 18px;
   line-height: 24px;
 }
 
-.type-h4 {
+h4 {
   font-size: 20px;
   line-height: 24px;
 }
@@ -190,25 +188,27 @@ body {
     line-height: 24px;
   }
 
+  /* Heading sizes on tablet */
   .type-hero,
-  .type-h1 {
+  h1 {
     font-size: 70px;
   }
 
-  .type-h2 {
+  h2 {
     font-size: 40px;
     line-height: 44px;
   }
 
-  .type-h3 {
+  h3 {
     font-size: 24px;
     line-height: 28px;
   }
 }
 
 @media (min-width: 1440px) {
+  /* Hero / H1 size on desktop */
   .type-hero,
-  .type-h1 {
+  h1 {
     font-size: 90px;
   }
 }
