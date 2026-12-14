@@ -12,8 +12,8 @@ import css from "./Nav.module.css";
 
 const navLinks = [
   { href: "/", label: "Home" },
-  // Private route protection for /add is handled in a separate task.
-  { href: "/add", label: "Add recipe" },
+  // Private route protection for /recipe/add is handled in a separate task.
+  { href: "/recipe/add", label: "Add recipe" },
 ];
 
 export default function Nav() {
