@@ -1,9 +1,57 @@
+@import "modern-normalize/modern-normalize.css";
+
 :root {
-  /* Colors from the Foodies UI Kit. */
+  /* Color palette */
   --color-black: #050505;
   --color-dark: #1a1a1a;
   --color-gray: #bfbebe;
   --color-white: #ffffff;
+  --color-error: #ae0000;
+
+  /* Semantic colors */
+  --text-primary: var(--color-black);
+  --text-secondary: var(--color-dark);
+  --text-inverse: var(--color-white);
+  --text-error: var(--color-error);
+  --surface-default: var(--color-white);
+  --surface-inverse: var(--color-black);
+  --action-primary: var(--color-black);
+  --action-disabled: var(--color-gray);
+  --border-default: var(--color-gray);
+  --border-error: var(--color-error);
+  --border-on-inverse: color-mix(in srgb, var(--color-white) 20%, transparent);
+
+  /* Spacing and radii */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-60: 60px;
+  --space-80: 80px;
+
+  --radius-15: 15px;
+  --radius-20: 20px;
+  --radius-30: 30px;
+  --radius-100: 100px;
+
+  /* Other recurring values */
+  --transition-fast: 0.2s ease;
+  --z-base: 1;
+  --z-overlay: 100;
+  --z-modal: 200;
+
+  /* Typography base */
+  --font-primary: var(--font-mulish), "Mulish", sans-serif;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+  --line-height-base: 1.5;
+  --letter-spacing-base: -0.02em;
 }
 
 *,
@@ -12,15 +60,162 @@
   box-sizing: border-box;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+/* Base resets for headings and paragraphs */
+p {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
 body {
   margin: 0;
-  font-family: var(--font-mulish), sans-serif;
-  color: var(--color-black);
-  background-color: var(--color-white);
+  font-family: var(--font-primary);
+  font-size: 14px;
+  font-weight: var(--weight-medium);
+  line-height: 20px;
+  letter-spacing: var(--letter-spacing-base);
+  color: var(--text-primary);
+  background-color: var(--surface-default);
+}
+
+/* Typography system */
+.type-body {
+  font-family: var(--font-primary);
+  font-size: 14px;
+  font-weight: var(--weight-medium);
+  line-height: 20px;
+  letter-spacing: var(--letter-spacing-base);
+}
+
+/* Headings base rules */
+.type-hero,
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-weight: var(--weight-extrabold);
+  text-transform: uppercase;
+}
+
+/* Heading sizes on mobile */
+.type-hero,
+h1 {
+  font-size: 40px;
+  line-height: 1;
+}
+
+h2 {
+  font-size: 28px;
+  line-height: 32px;
+}
+
+h3 {
+  font-size: 18px;
+  line-height: 24px;
+}
+
+h4 {
+  font-size: 20px;
+  line-height: 24px;
+}
+
+.type-caption,
+.type-label {
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.type-caption {
+  font-weight: var(--weight-medium);
+}
+
+.type-label,
+.type-button {
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+}
+
+.type-button,
+.type-link {
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: inherit;
+}
+
+.type-link {
+  font-weight: var(--weight-medium);
+  text-decoration: underline;
+}
+
+@media (min-width: 768px) {
+  body,
+  .type-body,
+  .type-button,
+  .type-link {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  /* Heading sizes on tablet */
+  .type-hero,
+  h1 {
+    font-size: 70px;
+  }
+
+  h2 {
+    font-size: 40px;
+    line-height: 44px;
+  }
+
+  h3 {
+    font-size: 24px;
+    line-height: 28px;
+  }
+}
+
+@media (min-width: 1440px) {
+  /* Hero / H1 size on desktop */
+  .type-hero,
+  h1 {
+    font-size: 90px;
+  }
 }
 
 /* Page width + side paddings for every breakpoint from the design:
    mobile is fluid from 320px and fixed from 375px, tablet from 768px, desktop from 1440px. */
+
 .container {
   width: 100%;
   margin: 0 auto;
