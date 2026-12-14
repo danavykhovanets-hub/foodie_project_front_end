@@ -1,3 +1,5 @@
+# Foodies Frontend
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
@@ -41,11 +43,13 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 The application uses a centralized Axios instance to communicate with the backend. The API client is configured in `src/lib/api/` and provides automatic access-token management, token refresh, request retrying, and centralized error normalization.
 
-Always import the API client from `@/lib/api` rather than importing directly from its internal files. This ensures that the interceptors are registered automatically.
+Import the API client and error normalizer from `@/lib/api`:
 
 ```ts
 import { apiClient, normalizeApiError } from "@/lib/api";
 ```
+
+Axios interceptors are registered globally by `ApiProvider`, which is included in the application's provider composition. You do not need to register interceptors manually.
 
 ### Configuration
 
@@ -89,7 +93,9 @@ Developers do not need to manually add authorization headers to API requests.
 
 The response interceptor extracts and stores the access token returned by the login and registration endpoints.
 
-The refresh request uses a separate Axios request, so its response handling explicitly updates the Zustand store in the refresh utility.
+The interceptor updates the access token in Zustand. User data and the authenticated state are managed separately by the authentication flow.
+
+The refresh request uses a separate Axios request to avoid going through the same interceptors. Its returned access token is explicitly saved to Zustand by the refresh utility or session restoration flow.
 
 #### Automatic token refresh
 
@@ -103,9 +109,38 @@ When a protected API request returns `401 Unauthorized`, the response intercepto
 
 If multiple requests receive `401` responses simultaneously, they share a single refresh request. This prevents unnecessary refresh calls and conflicts caused by refresh-token rotation.
 
-If refreshing fails with `401 Unauthorized`, the access token is cleared from Zustand and the original request is rejected.
+If refreshing fails with `401 Unauthorized`, the authentication state is cleared from Zustand and authenticated queries are removed from the TanStack Query cache.
 
 Login, registration, refresh, and logout requests are excluded from automatic 401 refresh handling to prevent refresh loops.
+
+### Session Restoration on Page Reload
+
+Session restoration is handled by `AuthProvider`, which runs when the application initializes.
+
+The provider restores an existing session as follows:
+
+1. Sets the authentication loading state.
+2. Calls the refresh endpoint using the HttpOnly refresh-token cookie.
+3. Saves the newly issued access token to Zustand.
+4. Fetches the current user's data from `/users/me` using TanStack Query.
+5. Saves the access token and user data to Zustand and marks the user as authenticated.
+6. Makes the application available after the restoration process finishes.
+
+The current user is fetched and cached using:
+
+```ts
+const user = await queryClient.query({
+  queryKey: ["currentUser"],
+  queryFn: getCurrentUser,
+  meta: { requiresAuth: true },
+});
+```
+
+This allows the current-user data to be cached and reused by other components instead of making unnecessary duplicate requests.
+
+The `requiresAuth` metadata identifies authenticated queries so they can be removed when the session expires or is cleared.
+
+If the refresh endpoint or current-user request returns `401 Unauthorized`, the session is cleared.
 
 ### Making API Requests
 
@@ -169,6 +204,9 @@ When working with the API:
 - Do not attempt to read or manually manage the refresh-token cookie.
 - Do not manually set `Content-Type` for `FormData` requests.
 - Use `normalizeApiError()` in API services to provide consistent error handling.
+- Use TanStack Query for fetching and caching server data.
+- Use Zustand for client-side authentication state and the access token.
+- Mark authenticated queries with `meta: { requiresAuth: true }` so they can be cleared when the session ends.
 - Handle endpoint-specific errors in the corresponding service or component.
 
-**Note:** Automatic token refresh handles expired access tokens during API requests. Restoring an existing session after a page reload is a separate authentication responsibility and is not handled by this Axios configuration.
+**Note:** Automatic token refresh handles expired access tokens during API requests. Session restoration on page reload is handled separately by `AuthProvider`, which refreshes the access token and fetches the current user before rendering the application.
