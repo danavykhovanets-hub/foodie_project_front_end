@@ -1,0 +1,14 @@
+.logo {
+  font-size: 20px;
+  font-weight: var(--weight-extrabold);
+  line-height: 24px;
+  letter-spacing: var(--letter-spacing-base);
+  color: inherit;
+}
+
+@media (min-width: 768px) {
+  .logo {
+    font-size: 24px;
+    line-height: 28px;
+  }
+}
