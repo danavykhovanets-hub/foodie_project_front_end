@@ -48,13 +48,6 @@
   padding-right: 0;
 }
 
-@media (min-width: 768px) and (max-width: 1439px) {
-  .fullWidth {
-    padding-left: 0;
-    padding-right: 0;
-  }
-}
-
 .primary {
   background-color: var(--color-dark);
   color: var(--text-inverse);
@@ -97,14 +90,10 @@
   outline-offset: 3px;
 }
 
-.muted,
 .button:disabled {
   background-color: var(--action-disabled);
   color: var(--text-inverse);
   opacity: 0.45;
-}
-
-.button:disabled {
   cursor: not-allowed;
   pointer-events: none;
 }

@@ -44,14 +44,10 @@
   background-color: var(--color-dark);
 }
 
-.muted,
 .button:disabled {
   border: 1px solid var(--border-default);
   background-color: transparent;
   color: var(--action-disabled);
-}
-
-.button:disabled {
   cursor: not-allowed;
   pointer-events: none;
 }
