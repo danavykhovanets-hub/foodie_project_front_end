@@ -1,3 +1,5 @@
+import { MainTitle } from "@/components/common/MainTitle";
+
 export default function HomePage() {
-  return <h2>Categories</h2>;
+  return <MainTitle>Categories</MainTitle>;
 }
