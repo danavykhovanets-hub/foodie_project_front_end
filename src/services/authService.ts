@@ -1,8 +1,9 @@
-
 import axios from "axios";
+import type { QueryClient } from "@tanstack/react-query";
 
-import { apiClient } from "./client";
+import { apiClient } from "@/lib/api/client";
 import { useAuthStore } from "@/store/authStore";
+import type { UserData } from "@/types/user";
 
 interface RefreshResponse {
   accessToken: string;
@@ -21,22 +22,31 @@ let refreshPromise: Promise<string> | null = null;
 export const refreshAccessToken = (): Promise<string> => {
   if (!refreshPromise) {
     refreshPromise = axios
-      .post<RefreshResponse>(
-        "/auth/refresh",
-        undefined,
-        {
-          baseURL: apiClient.defaults.baseURL,
-          withCredentials: true,
-        },
-      )
-      .then(({ data }) => {
-        useAuthStore.getState().setAccessToken(data.accessToken);
-        return data.accessToken;
+      .post<RefreshResponse>("/auth/refresh", undefined, {
+        baseURL: apiClient.defaults.baseURL,
+        withCredentials: true,
       })
+      .then(({ data }) => data.accessToken)
       .finally(() => {
         refreshPromise = null;
       });
   }
 
   return refreshPromise;
+};
+
+export const getCurrentUser = async (): Promise<UserData> => {
+  const { data } = await apiClient.get<UserData>("/users/me");
+
+  return data;
+};
+
+export const resetUserSession = (queryClient: QueryClient) => {
+  useAuthStore.getState().clearAuth();
+
+  // TODO: Clear other user-specific Zustand stores when they are introduced.
+
+  queryClient.removeQueries({
+    predicate: (query) => query.meta?.requiresAuth === true,
+  });
 };
