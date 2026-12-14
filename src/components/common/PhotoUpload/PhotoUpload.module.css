@@ -1,0 +1,128 @@
+/* Width comes from the form column; height follows the mockup proportions of each breakpoint. */
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.dropzone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  width: 100%;
+  aspect-ratio: 343 / 318;
+  overflow: hidden;
+  border: 1px dashed var(--border-default);
+  border-radius: var(--radius-30);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    outline-color var(--transition-fast);
+}
+
+.icon {
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+}
+
+.preview {
+  object-fit: cover;
+}
+
+.hasPhoto {
+  border: none;
+}
+
+.dragOver,
+.visuallyHidden:focus-visible + .dropzone {
+  border-color: var(--color-black);
+}
+
+/* No border with a photo, so drag-over and focus are shown with an outline. */
+.hasPhoto.dragOver,
+.visuallyHidden:focus-visible + .hasPhoto {
+  outline: 2px solid var(--color-black);
+  outline-offset: 2px;
+}
+
+.error {
+  border-color: var(--border-error);
+}
+
+.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  margin-top: var(--space-16);
+}
+
+.action {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.action:focus-visible {
+  outline: 2px solid var(--color-black);
+  outline-offset: 2px;
+}
+
+.action:disabled,
+.disabled ~ .actions .action {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.message {
+  margin-top: var(--space-8);
+  color: var(--text-error);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+@media (min-width: 768px) {
+  .dropzone {
+    gap: var(--space-16);
+    aspect-ratio: 704 / 400;
+  }
+
+  .icon {
+    width: 64px;
+    height: 64px;
+  }
+
+  .actions {
+    margin-top: var(--space-20);
+  }
+}
+
+@media (min-width: 1440px) {
+  .dropzone {
+    aspect-ratio: 551 / 400;
+  }
+}
