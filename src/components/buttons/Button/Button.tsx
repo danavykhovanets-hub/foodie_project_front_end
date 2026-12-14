@@ -6,60 +6,62 @@ import styles from "./Button.module.css";
 export type ButtonVariant = "primary" | "secondary" | "muted";
 
 export interface ButtonProps extends Omit<
-    ButtonHTMLAttributes<HTMLButtonElement>,
-    "children" | "type"
+  ButtonHTMLAttributes<HTMLButtonElement>,
+  "children" | "type"
 > {
-    children: ReactNode;
-    variant?: ButtonVariant;
-    width?: string | number;
-    grayBordered?: boolean;
-    darkGrayBordered?: boolean;
-    fullWidth?: boolean;
-    disabled?: boolean;
-    type?: "button" | "submit" | "reset";
+  children: ReactNode;
+  variant?: ButtonVariant;
+  width?: string | number;
+  grayBordered?: boolean;
+  darkGrayBordered?: boolean;
+  fullWidth?: boolean;
+  disabled?: boolean;
+  type?: "button" | "submit" | "reset";
 }
 
 function toCssSize(value: string | number): string {
-    return typeof value === "number" ? `${value}px` : value;
+  return typeof value === "number" ? `${value}px` : value;
 }
 
 export function Button({
-    children,
-    variant = "primary",
-    width = "auto",
-    grayBordered = false,
-    darkGrayBordered = false,
-    fullWidth = false,
-    disabled = false,
-    type = "button",
-    className = "",
-    style,
-    ...rest
+  children,
+  variant = "primary",
+  width = "auto",
+  grayBordered = false,
+  darkGrayBordered = false,
+  fullWidth = false,
+  disabled = false,
+  type = "button",
+  className = "",
+  style,
+  ...rest
 }: ButtonProps) {
-    const hasCustomSurface = grayBordered || darkGrayBordered;
+  const isDisabled = disabled || variant === "muted";
+  const hasCustomSurface = grayBordered || darkGrayBordered;
 
-    const combinedClassName = [
-        styles.button,
-        !hasCustomSurface && styles[variant],
-        grayBordered && styles.grayBordered,
-        darkGrayBordered && styles.darkGrayBordered,
-        fullWidth && styles.fullWidth,
-        className,
-    ]
-        .filter(Boolean)
-        .join(" ");
+  // Apply base or custom surface class
+  const combinedClassName = [
+    styles.button,
+    !hasCustomSurface && styles[variant],
+    grayBordered && styles.grayBordered,
+    darkGrayBordered && styles.darkGrayBordered,
+    fullWidth && styles.fullWidth,
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
 
-    const resolvedWidth = fullWidth ? "100%" : toCssSize(width);
+  const resolvedWidth = fullWidth ? "100%" : toCssSize(width);
 
-    return (
-        <button
-            type={type}
-            disabled={disabled}
-            className={combinedClassName}
-            style={{ width: resolvedWidth, ...style }}
-            {...rest}
-        >
-            <span className={styles.label}>{children}</span>
-        </button>
-    );
+  return (
+    <button
+      type={type}
+      disabled={isDisabled}
+      className={combinedClassName}
+      style={{ width: resolvedWidth, ...style }}
+      {...rest}
+    >
+      <span className={styles.label}>{children}</span>
+    </button>
+  );
 }
