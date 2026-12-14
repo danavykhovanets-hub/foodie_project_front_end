@@ -8,52 +8,53 @@
   align-items: center;
   padding: 0;
   border: none;
-  border-radius: 30px;
+  border-radius: var(--radius-30);
   background-color: var(--color-dark);
-  color: var(--color-white);
-  font-family: inherit;
+  color: var(--text-inverse);
+  font-family: var(--font-primary);
   cursor: pointer;
 }
 
+.profileButton:focus-visible {
+  outline: 2px solid var(--text-inverse);
+  outline-offset: -2px;
+}
+
 .avatar {
+  position: relative;
   display: flex;
   flex-shrink: 0;
   width: 32px;
   height: 32px;
   border-radius: 50%;
   overflow: hidden;
+  background-color: var(--color-gray);
+  background-image: url("/assets/placeholders/avatar/placeholder-avatar-mob.webp");
+  background-image: image-set(
+    url("/assets/placeholders/avatar/placeholder-avatar-mob.webp") 1x,
+    url("/assets/placeholders/avatar/placeholder-avatar-mob@2x.webp") 2x
+  );
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
 }
 
 .avatar img {
-  width: 100%;
-  height: 100%;
   object-fit: cover;
-}
-
-.fallbackAvatar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-  background-color: var(--color-gray);
-  color: var(--color-black);
-  font-size: 16px;
-  font-weight: 700;
 }
 
 .userInfo {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-4);
   padding: 7px 6px;
 }
 
 .userName {
   font-size: 12px;
-  font-weight: 700;
+  font-weight: var(--weight-bold);
   line-height: 18px;
-  letter-spacing: -0.02em;
+  letter-spacing: var(--letter-spacing-base);
   text-transform: uppercase;
   max-width: 100px;
   overflow: hidden;
@@ -62,10 +63,11 @@
 }
 
 .icon {
+  display: block;
   width: 18px;
   height: 18px;
   flex-shrink: 0;
-  transition: transform 200ms ease;
+  transition: transform var(--transition-fast);
 }
 
 .iconOpen {
@@ -79,16 +81,16 @@
   z-index: 10;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-4);
   min-width: 122px;
   width: 100%;
   margin: 0;
   padding: 15px;
   list-style: none;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 15px;
-  background-color: var(--color-black);
-  color: var(--color-white);
+  border: 1px solid var(--border-on-inverse);
+  border-radius: var(--radius-15);
+  background-color: var(--surface-inverse);
+  color: var(--text-inverse);
 }
 
 .dropdownItem {
@@ -100,11 +102,11 @@
   border: none;
   background: transparent;
   color: inherit;
-  font-family: inherit;
+  font-family: var(--font-primary);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: var(--weight-bold);
   line-height: 18px;
-  letter-spacing: -0.02em;
+  letter-spacing: var(--letter-spacing-base);
   text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
@@ -114,10 +116,21 @@
   text-decoration: underline;
 }
 
+.dropdownItem:focus-visible {
+  outline: 1px solid var(--text-inverse);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
 @media (min-width: 768px) {
   .avatar {
     width: 50px;
     height: 50px;
+    background-image: url("/assets/placeholders/avatar/placeholder-avatar-tab-desk.webp");
+    background-image: image-set(
+      url("/assets/placeholders/avatar/placeholder-avatar-tab-desk.webp") 1x,
+      url("/assets/placeholders/avatar/placeholder-avatar-tab-desk@2x.webp") 2x
+    );
   }
 
   .userInfo {
@@ -127,5 +140,11 @@
   .dropdown {
     min-width: 148px;
     padding: 16px 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon {
+    transition: none;
   }
 }

@@ -1,27 +1,34 @@
 "use client";
 
+import { Button } from "@/components/buttons/Button";
 import css from "./AuthBar.module.css";
 
-// TODO: Implement Sign in and Sign up buttons with modal integration.
 export default function AuthBar() {
   const handleSignIn = () => {
-    // TODO: Open SignInModal.
+    // TODO: Open SignInModal when available.
   };
 
   const handleSignUp = () => {
-    // TODO: Open SignUpModal.
+    // TODO: Open SignUpModal when available.
   };
 
   return (
     <div className={css.authBar}>
-      {/* TODO: Use the shared Button component when available. */}
-      <button type="button" onClick={handleSignIn}>
+      <Button
+        variant="primary"
+        className={`${css.authButton} ${css.signIn}`}
+        onClick={handleSignIn}
+      >
         Sign in
-      </button>
+      </Button>
 
-      <button type="button" onClick={handleSignUp}>
+      <Button
+        variant="primary"
+        className={`${css.authButton} ${css.signUp}`}
+        onClick={handleSignUp}
+      >
         Sign up
-      </button>
+      </Button>
     </div>
   );
 }

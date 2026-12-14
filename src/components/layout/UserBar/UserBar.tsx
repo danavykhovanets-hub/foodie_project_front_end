@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 import css from "./UserBar.module.css";
 
@@ -16,6 +17,8 @@ type UserBarProps = {
 
 export default function UserBar({ user, onLogout }: UserBarProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const [failedAvatar, setFailedAvatar] = useState<string | null>(null);
+
   const userBarRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
@@ -70,6 +73,9 @@ export default function UserBar({ user, onLogout }: UserBarProps) {
     return null;
   }
 
+  const avatar = user.avatar?.trim();
+  const hasAvatar = Boolean(avatar && avatar !== failedAvatar);
+
   return (
     <div className={css.userBar} ref={userBarRef}>
       <button
@@ -78,15 +84,18 @@ export default function UserBar({ user, onLogout }: UserBarProps) {
         className={css.profileButton}
         onClick={toggleDropdown}
         aria-expanded={isOpen}
-        aria-label="Toggle profile menu"
+        aria-label={`Toggle profile menu for ${user.name}`}
       >
         <span className={css.avatar}>
-          {user.avatar ? (
-            <img src={user.avatar} alt="" />
-          ) : (
-            <span className={css.fallbackAvatar}>
-              {user.name.charAt(0).toUpperCase() || "U"}
-            </span>
+          {hasAvatar && avatar && (
+            <Image
+              src={avatar}
+              alt=""
+              fill
+              sizes="(min-width: 768px) 50px, 32px"
+              unoptimized
+              onError={() => setFailedAvatar(avatar)}
+            />
           )}
         </span>
 
@@ -95,13 +104,9 @@ export default function UserBar({ user, onLogout }: UserBarProps) {
 
           <svg
             className={`${css.icon} ${isOpen ? css.iconOpen : ""}`}
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
             aria-hidden="true"
           >
-            <path d="m6 9 6 6 6-6" />
+            <use href="/assets/sprite.svg#icon-chevron-down" />
           </svg>
         </span>
       </button>
@@ -109,7 +114,6 @@ export default function UserBar({ user, onLogout }: UserBarProps) {
       {isOpen && (
         <ul className={css.dropdown}>
           <li>
-            {/* Navigate to the authenticated user's profile using their ID. */}
             <Link
               href={`/user/${user.id}`}
               className={css.dropdownItem}
@@ -126,15 +130,8 @@ export default function UserBar({ user, onLogout }: UserBarProps) {
               onClick={handleLogout}
             >
               Log out
-              <svg
-                className={css.icon}
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                aria-hidden="true"
-              >
-                <path d="M7 17 17 7M7 7h10v10" />
+              <svg className={css.icon} aria-hidden="true">
+                <use href="/assets/sprite.svg#icon-arrow-up-right-18" />
               </svg>
             </button>
           </li>

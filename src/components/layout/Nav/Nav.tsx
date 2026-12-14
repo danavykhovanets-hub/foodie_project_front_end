@@ -2,9 +2,12 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 
 import Logo from "@/components/common/Logo/Logo";
+import { IconButton } from "@/components/buttons/IconButton";
+
 import css from "./Nav.module.css";
 
 const navLinks = [
@@ -29,7 +32,6 @@ export default function Nav() {
     if (!isOpen) return;
 
     const previousOverflow = document.body.style.overflow;
-
     document.body.style.overflow = "hidden";
 
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -78,26 +80,19 @@ export default function Nav() {
         </ul>
       </nav>
 
-      <button
-        type="button"
-        className={css.burgerButton}
-        onClick={openMenu}
+      <IconButton
+        icon="icon-menu"
         aria-label="Open navigation menu"
+        className={css.burgerButton}
+        width={24}
+        height={24}
+        padding={0}
+        iconWidth={24}
+        iconHeight={24}
+        onClick={openMenu}
         aria-expanded={isOpen}
         aria-controls="mobile-menu"
-      >
-        <svg
-          className={css.menuIcon}
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          aria-hidden="true"
-        >
-          <path d="M3 6h18M3 12h18M3 18h18" />
-        </svg>
-      </button>
+      />
 
       <div
         id="mobile-menu"
@@ -109,24 +104,17 @@ export default function Nav() {
             <Logo />
           </div>
 
-          <button
-            type="button"
-            className={css.closeButton}
-            onClick={closeMenu}
+          <IconButton
+            icon="icon-close"
             aria-label="Close navigation menu"
-          >
-            <svg
-              className={css.menuIcon}
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              aria-hidden="true"
-            >
-              <path d="m6 6 12 12M18 6 6 18" />
-            </svg>
-          </button>
+            className={css.closeButton}
+            width={24}
+            height={24}
+            padding={0}
+            iconWidth={24}
+            iconHeight={24}
+            onClick={closeMenu}
+          />
         </div>
 
         <nav className={css.mobileNav} aria-label="Mobile navigation">
@@ -150,7 +138,23 @@ export default function Nav() {
           </ul>
         </nav>
 
-        {/* TODO: Add mobile menu decorative images from the shared assets. */}
+        <div className={css.menuImages} aria-hidden="true">
+          <Image
+            src="/assets/hero/hero-dish-sm-mob@2x.webp"
+            alt=""
+            width={77}
+            height={70}
+            className={css.smallImage}
+          />
+
+          <Image
+            src="/assets/hero/hero-dish-lg-mob@2x.webp"
+            alt=""
+            width={190}
+            height={172}
+            className={css.largeImage}
+          />
+        </div>
       </div>
     </>
   );
