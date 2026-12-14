@@ -1,9 +1,13 @@
 "use client";
 
-import type { ButtonHTMLAttributes } from "react";
+import type { ButtonHTMLAttributes, CSSProperties } from "react";
 import styles from "./IconButton.module.css";
 
 export type IconButtonVariant = "primary" | "secondary" | "muted";
+
+type IconButtonStyles = CSSProperties & {
+  [key: `--${string}`]: string | undefined;
+};
 
 export interface IconButtonProps extends Omit<
   ButtonHTMLAttributes<HTMLButtonElement>,
@@ -30,11 +34,11 @@ export function IconButton({
   icon,
   "aria-label": ariaLabel,
   variant = "primary",
-  width = 42,
-  height = 42,
-  padding = 12,
-  iconWidth = 18,
-  iconHeight = 18,
+  width,
+  height,
+  padding,
+  iconWidth,
+  iconHeight,
   disabled = false,
   type = "button",
   className = "",
@@ -43,10 +47,18 @@ export function IconButton({
 }: IconButtonProps) {
   const isDisabled = disabled || variant === "muted";
 
-  // Combine base, variant, and external classes
   const buttonClassName = [styles.button, styles[variant], className]
     .filter(Boolean)
     .join(" ");
+
+  const customStyles: IconButtonStyles = {
+    ...(width !== undefined && { "--button-width": toCssSize(width) }),
+    ...(height !== undefined && { "--button-height": toCssSize(height) }),
+    ...(padding !== undefined && { "--button-padding": toCssSize(padding) }),
+    ...(iconWidth !== undefined && { "--icon-width": toCssSize(iconWidth) }),
+    ...(iconHeight !== undefined && { "--icon-height": toCssSize(iconHeight) }),
+    ...style,
+  };
 
   return (
     <button
@@ -54,20 +66,10 @@ export function IconButton({
       aria-label={ariaLabel}
       disabled={isDisabled}
       className={buttonClassName}
-      style={{
-        width: toCssSize(width),
-        height: toCssSize(height),
-        padding: toCssSize(padding),
-        ...style,
-      }}
+      style={customStyles}
       {...rest}
     >
-      <svg
-        className={styles.icon}
-        width={toCssSize(iconWidth)}
-        height={toCssSize(iconHeight)}
-        aria-hidden="true"
-      >
+      <svg className={styles.icon} aria-hidden="true">
         <use href={`/assets/sprite.svg#${icon}`} />
       </svg>
     </button>
