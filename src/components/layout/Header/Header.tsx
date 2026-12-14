@@ -2,28 +2,24 @@ import Logo from "@/components/common/Logo/Logo";
 import Nav from "@/components/layout/Nav/Nav";
 import AuthBar from "@/components/layout/AuthBar/AuthBar";
 import UserBar from "@/components/layout/UserBar/UserBar";
-
 import css from "./Header.module.css";
 
 type HeaderProps = {
-  // "dark": white text on top of the dark hero (Home, Category).
-  // "light": dark text on a white background (all other pages).
   variant?: "dark" | "light";
+};
+
+type HeaderUser = {
+  id: string;
+  name: string;
+  avatar: string | null;
 };
 
 export default function Header({ variant = "light" }: HeaderProps) {
   // TODO: Get authentication state and current user data
   // from the global auth store when it becomes available.
   // Do not make separate API requests to fetch user data.
-
-  // Temporary data for testing Header.
-  const isAuthenticated = false;
-
-  const user = {
-    id: "1",
-    name: "Victoria",
-    avatar: null,
-  };
+  const isAuthenticated: boolean = false;
+  const user = null as HeaderUser | null;
 
   return (
     <header className={`${css.header} ${css[variant]}`}>
@@ -31,7 +27,7 @@ export default function Header({ variant = "light" }: HeaderProps) {
 
       {isAuthenticated && <Nav />}
 
-      {isAuthenticated ? <UserBar user={user} /> : <AuthBar />}
+      {isAuthenticated && user ? <UserBar user={user} /> : <AuthBar />}
     </header>
   );
 }
