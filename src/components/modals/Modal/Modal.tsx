@@ -5,33 +5,23 @@ import { createPortal } from "react-dom";
 
 import css from "./Modal.module.css";
 
+import { useModalStore, type ModalType } from "@/store/modalStore";
+
 import { IconButton } from "@/components/buttons/IconButton";
+import { SignInModal } from "../SignInModal";
+import { SignUpModal } from "../SignUpModal";
+import { LogOutModal } from "../LogOutModal";
 
-export interface ModalProps {
-  children: React.ReactNode;
-  isOpen: boolean;
-  closeModalCallback: () => void;
-  className?: string;
-}
-
-export const Modal = ({
-  children,
-  isOpen,
-  closeModalCallback,
-  className,
-}: ModalProps) => {
-  const handleBackdropClick = (event: React.MouseEvent<HTMLDivElement>) => {
-    if (event.target === event.currentTarget) {
-      closeModalCallback();
-    }
-  };
+export const Modal = () => {
+  const activeModal = useModalStore((state) => state.activeModal);
+  const closeModal = useModalStore((state) => state.closeModal);
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!activeModal) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        closeModalCallback();
+        closeModal();
       }
     };
 
@@ -43,9 +33,27 @@ export const Modal = ({
       window.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = previousOverflow;
     };
-  }, [closeModalCallback, isOpen]);
+  }, [activeModal, closeModal]);
 
-  if (!isOpen) return null;
+  const handleBackdropClick = (event: React.MouseEvent<HTMLDivElement>) => {
+    if (event.target === event.currentTarget) {
+      closeModal();
+    }
+  };
+
+  if (!activeModal) return null;
+
+  const modalContent = {
+    signIn: <SignInModal />,
+    signUp: <SignUpModal />,
+    logOut: <LogOutModal />,
+  } satisfies Record<ModalType, React.ReactNode>;
+
+  const modalSizes = {
+    signIn: css.signInModal,
+    signUp: css.signUpModal,
+    logOut: "",
+  } satisfies Record<ModalType, React.ReactNode>;
 
   return createPortal(
     <div
@@ -54,15 +62,15 @@ export const Modal = ({
       aria-modal="true"
       onClick={handleBackdropClick}
     >
-      <div className={`${css.modal} ${className ?? ""}`}>
+      <div className={`${css.modal} ${modalSizes[activeModal]}`}>
         <IconButton
           icon="icon-ingredient-remove"
-          aria-label={"Close modal"}
+          aria-label="Close modal"
           className={css.modalIcon}
           style={{ border: "none" }}
-          onClick={() => closeModalCallback()}
+          onClick={closeModal}
         />
-        {children}
+        {modalContent[activeModal]}
       </div>
     </div>,
     document.body,
