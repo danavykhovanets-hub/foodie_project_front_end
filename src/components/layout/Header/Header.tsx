@@ -11,10 +11,19 @@ type HeaderProps = {
   variant?: "dark" | "light";
 };
 
-// TEMPORARY STUB: real Logo, Nav, AuthBar/UserBar come in later tasks.
 export default function Header({ variant = "light" }: HeaderProps) {
-  // TODO: Get authentication state from the global auth store.
+  // TODO: Get authentication state and current user data
+  // from the global auth store when it becomes available.
+  // Do not make separate API requests to fetch user data.
+
+  // Temporary data for testing Header.
   const isAuthenticated = false;
+
+  const user = {
+    id: "1",
+    name: "Victoria",
+    avatar: null,
+  };
 
   return (
     <header className={`${css.header} ${css[variant]}`}>
@@ -22,7 +31,7 @@ export default function Header({ variant = "light" }: HeaderProps) {
 
       {isAuthenticated && <Nav />}
 
-      {isAuthenticated ? <UserBar /> : <AuthBar />}
+      {isAuthenticated ? <UserBar user={user} /> : <AuthBar />}
     </header>
   );
 }

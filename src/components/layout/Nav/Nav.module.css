@@ -32,9 +32,81 @@
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
 }
 
+.burgerButton,
+.closeButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.burgerButton {
+  order: 1;
+}
+.menuIcon {
+  width: 24px;
+  height: 24px;
+}
+
+.mobileMenu {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100dvh;
+  padding: 24px 16px;
+  overflow-y: auto;
+  background-color: var(--color-black);
+  color: var(--color-white);
+  visibility: hidden;
+  transform: translateX(100%);
+  transition:
+    transform 300ms ease,
+    visibility 300ms;
+}
+
+.mobileMenuOpen {
+  visibility: visible;
+  transform: translateX(0);
+}
+
+.mobileHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mobileNav {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+}
+
+.mobileList {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
 @media (min-width: 768px) {
   .nav {
     display: block;
+  }
+
+  .burgerButton,
+  .mobileMenu {
+    display: none;
   }
 }
 
@@ -45,5 +117,11 @@
 
   .link {
     padding: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobileMenu {
+    transition: none;
   }
 }
