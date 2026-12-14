@@ -54,22 +54,41 @@ export default function Dropdown({
   const typeahead = useRef({ text: "", timer: 0 });
 
   const [isOpen, setIsOpen] = useState(false);
-  const [activeIndex, setActiveIndex] = useState(-1);
+  // The highlighted option is tracked by value, not by index, so it stays
+  // correct when `options` changes while the list is open (e.g. loaded
+  // from the API): a removed option simply stops being highlighted.
+  const [activeValue, setActiveValue] = useState<string | null>(null);
 
   const selectedIndex = options.findIndex((o) => o.value === value);
   const selected = selectedIndex >= 0 ? options[selectedIndex] : null;
+  const activeIndex = isOpen
+    ? options.findIndex((o) => o.value === activeValue)
+    : -1;
   const hasError = Boolean(error);
   const optionId = (index: number) => `${triggerId}-option-${index}`;
+
+  // Close the list when the field becomes disabled or runs out of options.
+  // Updating state during render (instead of in an effect) is the pattern
+  // React recommends for state that depends on props.
+  if (isOpen && (disabled || options.length === 0)) {
+    setIsOpen(false);
+    setActiveValue(null);
+  }
+
+  const highlight = (index: number) => {
+    const option = options[index];
+    if (option) setActiveValue(option.value);
+  };
 
   const open = (index = selectedIndex >= 0 ? selectedIndex : 0) => {
     if (disabled || options.length === 0) return;
     setIsOpen(true);
-    setActiveIndex(index);
+    highlight(index);
   };
 
   const close = () => {
     setIsOpen(false);
-    setActiveIndex(-1);
+    setActiveValue(null);
   };
 
   const select = (index: number) => {
@@ -90,27 +109,45 @@ export default function Dropdown({
 
   // Keep the highlighted option visible in a scrollable list.
   useEffect(() => {
-    if (!isOpen || activeIndex < 0) return;
+    if (activeIndex < 0) return;
     const item = listRef.current?.children[activeIndex] as
       HTMLElement | undefined;
     item?.scrollIntoView({ block: "nearest" });
-  }, [isOpen, activeIndex]);
+  }, [activeIndex]);
 
-  // Typing letters jumps to the first option that starts with them.
+  // Clear the pending typeahead reset when the component unmounts.
+  useEffect(() => {
+    const state = typeahead.current;
+    return () => window.clearTimeout(state.timer);
+  }, []);
+
+  // A printable character typed without Ctrl/Cmd/Alt (so shortcuts like
+  // Ctrl+C are not treated as a search).
+  const isTypeaheadKey = (event: KeyboardEvent) =>
+    event.key.length === 1 &&
+    /\S/.test(event.key) &&
+    !event.ctrlKey &&
+    !event.metaKey &&
+    !event.altKey;
+
+  // Typing jumps to the next option whose label starts with the typed text.
+  // Pressing the same letter again ("d", "d", ...) cycles through the
+  // options starting with it, like a native <select>.
   const findByTypeahead = (char: string) => {
     const state = typeahead.current;
     window.clearTimeout(state.timer);
     state.text += char.toLowerCase();
     state.timer = window.setTimeout(() => (state.text = ""), 500);
 
-    const start = activeIndex >= 0 ? activeIndex : selectedIndex;
-    const ordered = [
-      ...options.slice(start + 1),
-      ...options.slice(0, start + 1),
-    ];
-    const match =
-      ordered.find((o) => o.label.toLowerCase().startsWith(state.text)) ??
-      ordered.find((o) => o.label.toLowerCase().startsWith(char));
+    const repeated = [...state.text].every((c) => c === state.text[0]);
+    const search = repeated ? state.text[0] : state.text;
+
+    // Cycling starts after the current option; a longer word may still
+    // match the current one.
+    const current = activeIndex >= 0 ? activeIndex : selectedIndex;
+    const start = repeated ? current + 1 : Math.max(current, 0);
+    const ordered = [...options.slice(start), ...options.slice(0, start)];
+    const match = ordered.find((o) => o.label.toLowerCase().startsWith(search));
     return match ? options.indexOf(match) : -1;
   };
 
@@ -125,7 +162,7 @@ export default function Dropdown({
       } else if (event.key === "Home" || event.key === "End") {
         event.preventDefault();
         open(event.key === "Home" ? 0 : last);
-      } else if (event.key.length === 1 && /\S/.test(event.key)) {
+      } else if (isTypeaheadKey(event)) {
         const index = findByTypeahead(event.key);
         if (index >= 0) open(index);
       }
@@ -135,21 +172,21 @@ export default function Dropdown({
     switch (event.key) {
       case "ArrowDown":
         event.preventDefault();
-        setActiveIndex((i) => Math.min(i + 1, last));
+        highlight(Math.min(activeIndex + 1, last));
         break;
       case "ArrowUp":
         event.preventDefault();
-        setActiveIndex((i) => Math.max(i - 1, 0));
+        highlight(Math.max(activeIndex - 1, 0));
         break;
       case "Home":
       case "PageUp":
         event.preventDefault();
-        setActiveIndex(0);
+        highlight(0);
         break;
       case "End":
       case "PageDown":
         event.preventDefault();
-        setActiveIndex(last);
+        highlight(last);
         break;
       case "Enter":
       case " ":
@@ -161,14 +198,14 @@ export default function Dropdown({
         close();
         break;
       case "Tab":
-        // Native <select> behaviour: leaving the field keeps the highlight.
-        if (activeIndex >= 0) select(activeIndex);
-        else close();
+        // Leaving the field only closes the list: the value changes only on
+        // an explicit choice (Enter, Space or click). Focus moves as usual.
+        close();
         break;
       default:
-        if (event.key.length === 1 && /\S/.test(event.key)) {
+        if (isTypeaheadKey(event)) {
           const index = findByTypeahead(event.key);
-          if (index >= 0) setActiveIndex(index);
+          if (index >= 0) highlight(index);
         }
     }
   };
@@ -251,7 +288,7 @@ export default function Dropdown({
               .join(" ")}
             // Keep focus on the button so the list does not close on blur.
             onMouseDown={(event) => event.preventDefault()}
-            onMouseEnter={() => setActiveIndex(index)}
+            onMouseEnter={() => highlight(index)}
             onClick={() => select(index)}
           >
             {option.label}
@@ -259,7 +296,15 @@ export default function Dropdown({
         ))}
       </ul>
 
-      {name && <input type="hidden" name={name} value={value ?? ""} />}
+      {/* Disabled fields are left out of native form data, like <select>. */}
+      {name && (
+        <input
+          type="hidden"
+          name={name}
+          value={value ?? ""}
+          disabled={disabled}
+        />
+      )}
 
       {typeof error === "string" && error && (
         <p id={errorId} className={css.errorText} role="alert">
