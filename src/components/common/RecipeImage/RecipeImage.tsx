@@ -1,8 +1,8 @@
-"use client";
-
 import Image from "next/image";
 
-import { cloudinaryLoader } from "@/utils/images/cloudinaryLoader";
+import CloudinaryImage, {
+  type ImageDimensions,
+} from "@/components/common/CloudinaryImage";
 import { getRecipeImageSrc } from "@/utils/images/getRecipeImageSrc";
 
 import css from "./RecipeImage.module.css";
@@ -13,7 +13,7 @@ type RecipeImageProps = {
   alt: string;
   sizes: string;
   preload?: boolean;
-} & ({ fill: true } | { fill?: false; width: number; height: number });
+} & ImageDimensions;
 
 const PLACEHOLDER_DIR = "/assets/placeholders/recipe/placeholder-recipe";
 
@@ -29,13 +29,11 @@ export default function RecipeImage(props: RecipeImageProps) {
 
   if (src.kind === "cloudinary") {
     return (
-      <Image
-        src={src.publicId}
-        loader={cloudinaryLoader}
+      <CloudinaryImage
+        publicId={src.publicId}
         alt={alt}
         sizes={sizes}
         preload={preload}
-        className={css.image}
         {...dimensions}
       />
     );
