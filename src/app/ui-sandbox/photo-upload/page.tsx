@@ -1,15 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { notFound } from "next/navigation";
 
 import PhotoUpload from "@/components/common/PhotoUpload";
 
 export default function PhotoUploadSandboxPage() {
-  if (process.env.NODE_ENV === "production") {
-    notFound();
-  }
-
   const [file, setFile] = useState<File | null>(null);
   const [disabled, setDisabled] = useState(false);
   const [showExternalError, setShowExternalError] = useState(false);
