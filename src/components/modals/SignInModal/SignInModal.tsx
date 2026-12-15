@@ -40,7 +40,7 @@ export const SignInModal = () => {
       {/* TODO: Implement login form. */}
 
       <p>
-        Don`&apos;`t have an account?
+        Don&apos;t have an account?
         <button type="button" onClick={() => openModal("signUp")}>
           Create an account
         </button>
