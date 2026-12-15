@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
+import { useIsMutating } from "@tanstack/react-query";
 
 import css from "./Modal.module.css";
 
@@ -16,11 +17,16 @@ export const Modal = () => {
   const activeModal = useModalStore((state) => state.activeModal);
   const closeModal = useModalStore((state) => state.closeModal);
 
+  const isAuthMutationPending = useIsMutating({ mutationKey: ["auth"] }) > 0;
+  const isAuthModalPending =
+    ["signIn", "signUp", "logOut"].includes(activeModal ?? "") &&
+    isAuthMutationPending;
+
   useEffect(() => {
     if (!activeModal) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
+      if (event.key === "Escape" && !isAuthModalPending) {
         closeModal();
       }
     };
@@ -33,10 +39,10 @@ export const Modal = () => {
       window.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = previousOverflow;
     };
-  }, [activeModal, closeModal]);
+  }, [activeModal, closeModal, isAuthModalPending]);
 
   const handleBackdropClick = (event: React.MouseEvent<HTMLDivElement>) => {
-    if (event.target === event.currentTarget) {
+    if (event.target === event.currentTarget && !isAuthModalPending) {
       closeModal();
     }
   };
@@ -68,7 +74,10 @@ export const Modal = () => {
           aria-label="Close modal"
           className={css.modalIcon}
           style={{ border: "none" }}
-          onClick={closeModal}
+          disabled={isAuthModalPending}
+          onClick={() => {
+            if (!isAuthModalPending) closeModal();
+          }}
         />
         {modalContent[activeModal]}
       </div>

@@ -4,14 +4,14 @@
   font-family: var(--font-primary);
   font-size: var(--font-size-mobile, 14px);
   font-weight: var(--weight-medium);
-  line-height: var(--line-height-mobile, 20px);
+  line-height: var(--line-height-mobile, 1.43);
   letter-spacing: var(--letter-spacing-base);
 }
 
 @media (min-width: 768px) {
   .subtitle {
     font-size: var(--font-size-tablet, 16px);
-    line-height: var(--line-height-tablet, 24px);
+    line-height: var(--line-height-tablet, 1.5);
   }
 }
 
