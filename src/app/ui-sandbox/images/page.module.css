@@ -1,0 +1,36 @@
+.title {
+  margin: 24px 0 12px;
+}
+
+.pageSlot {
+  position: relative;
+  width: 100%;
+  max-width: 704px;
+  aspect-ratio: 704 / 400;
+  overflow: hidden;
+}
+
+.grid {
+  display: grid;
+  gap: 16px;
+}
+
+.cardSlot {
+  position: relative;
+  width: 100%;
+  max-width: 343px;
+  aspect-ratio: 343 / 275;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1440px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
