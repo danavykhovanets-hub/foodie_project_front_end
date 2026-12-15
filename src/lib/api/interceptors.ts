@@ -1,7 +1,10 @@
-import axios, { type InternalAxiosRequestConfig, type AxiosResponse  } from "axios";
+import axios, {
+  type InternalAxiosRequestConfig,
+  type AxiosResponse,
+} from "axios";
 
 import { apiClient } from "./client";
-import { refreshAccessToken } from "./refreshToken";
+import { refreshAccessToken } from "@/services/authService";
 import { useAuthStore } from "@/store/authStore";
 
 const requestInterceptor = (config: InternalAxiosRequestConfig) => {
@@ -14,7 +17,10 @@ const requestInterceptor = (config: InternalAxiosRequestConfig) => {
   return config;
 };
 
-const responseErrorInterceptor = async (error: unknown) => {
+const responseErrorInterceptor = async (
+  error: unknown,
+  onSessionExpired: () => void,
+) => {
   if (!axios.isAxiosError(error)) {
     return Promise.reject(error);
   }
@@ -25,7 +31,9 @@ const responseErrorInterceptor = async (error: unknown) => {
     error.response?.status !== 401 ||
     !originalRequest ||
     originalRequest._isRetry ||
-    /\/auth\/(login|register|refresh|logout)\/?$/.test(originalRequest.url ?? "")
+    /\/auth\/(login|register|refresh|logout)\/?$/.test(
+      originalRequest.url ?? "",
+    )
   ) {
     return Promise.reject(error);
   }
@@ -35,6 +43,8 @@ const responseErrorInterceptor = async (error: unknown) => {
   try {
     const newAccessToken = await refreshAccessToken();
 
+    useAuthStore.getState().setAccessToken(newAccessToken);
+
     originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
 
     return apiClient(originalRequest);
@@ -43,30 +53,31 @@ const responseErrorInterceptor = async (error: unknown) => {
       axios.isAxiosError(refreshError) &&
       refreshError.response?.status === 401
     ) {
-      useAuthStore.getState().clearAccessToken();
+      onSessionExpired();
     }
 
     return Promise.reject(refreshError);
   }
 };
 
-const responseAccessTokenInterceptor = async (response: AxiosResponse) => {
+const responseAccessTokenInterceptor = (response: AxiosResponse) => {
   if (!/\/auth\/(login|register|refresh)\/?$/.test(response.config.url ?? "")) {
     return response;
   }
 
-  const obtainedAccessToken = response.data?.accessToken;
+  const accessToken = response.data?.accessToken;
 
-  if (obtainedAccessToken) {
-    useAuthStore.getState().setAccessToken(obtainedAccessToken);
+  if (accessToken) {
+    useAuthStore.getState().setAccessToken(accessToken);
   }
 
   return response;
 };
 
+export const setupInterceptors = (onSessionExpired: () => void) => {
+  apiClient.interceptors.request.use(requestInterceptor);
 
-apiClient.interceptors.request.use(requestInterceptor);
-apiClient.interceptors.response.use(
-  responseAccessTokenInterceptor,
-  responseErrorInterceptor,
-);
+  apiClient.interceptors.response.use(responseAccessTokenInterceptor, (error) =>
+    responseErrorInterceptor(error, onSessionExpired),
+  );
+};

@@ -1,0 +1,24 @@
+.title {
+  margin: 0;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-mobile, 28px);
+  font-weight: var(--weight-extrabold);
+  line-height: var(--line-height-mobile, 1.14);
+  letter-spacing: var(--letter-spacing-base);
+  color: var(--text-primary);
+  text-transform: uppercase;
+}
+
+@media (min-width: 768px) {
+  .title {
+    font-size: var(--font-size-tablet, 40px);
+    line-height: var(--line-height-tablet, 1.1);
+  }
+}
+
+@media (min-width: 1440px) {
+  .title {
+    font-size: var(--font-size-desktop, 40px);
+    line-height: var(--line-height-desktop, 1.1);
+  }
+}

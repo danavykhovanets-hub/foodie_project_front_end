@@ -14,11 +14,18 @@
     border-color var(--transition-fast),
     transform 0.12s ease,
     opacity var(--transition-fast);
+
+  width: var(--button-width, 42px);
+  height: var(--button-height, 42px);
+  padding: var(--button-padding, 12px);
 }
 
 .icon {
   display: block;
   flex-shrink: 0;
+
+  width: var(--icon-width, 18px);
+  height: var(--icon-height, 18px);
 }
 
 /* Primary: transparent background + gray border, turns dark without border on hover */

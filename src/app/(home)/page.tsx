@@ -1,10 +1,11 @@
 import HeroSection from "@/components/HeroSection/HeroSection";
+import { MainTitle } from "@/components/common/MainTitle";
 
 export default function HomePage() {
   return (
     <>
       <HeroSection />
-      <h2>Categories</h2>;
+      <MainTitle>Categories</MainTitle>;
     </>
   );
 }
