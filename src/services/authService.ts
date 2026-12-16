@@ -8,7 +8,11 @@ import { apiClient } from "@/lib/api/client";
 import { useAuthStore } from "@/store/authStore";
 
 import type { UserData } from "@/types/user";
-import type { SignInFormValues, SignInResponse } from "@/types/auth";
+import type {
+  SignInFormValues,
+  SignUpFormValues,
+  AuthResponse,
+} from "@/types/auth";
 
 interface RefreshResponse {
   accessToken: string;
@@ -46,13 +50,21 @@ export const getCurrentUser = async (): Promise<UserData> => {
   return data;
 };
 
-export const login = async (
-  formData: SignInFormValues,
-): Promise<SignInResponse> => {
-  const { data } = await apiClient.post<SignInResponse>(
-    "/auth/login",
+export const register = async (
+  formData: SignUpFormValues,
+): Promise<AuthResponse> => {
+  const { data } = await apiClient.post<AuthResponse>(
+    "/auth/register",
     formData,
   );
+
+  return data;
+};
+
+export const login = async (
+  formData: SignInFormValues,
+): Promise<AuthResponse> => {
+  const { data } = await apiClient.post<AuthResponse>("/auth/login", formData);
 
   return data;
 };

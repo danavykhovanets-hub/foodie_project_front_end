@@ -1,5 +1,18 @@
 import axios from "axios";
 
+export class CurrentUserFetchError extends Error {
+  constructor(cause: unknown, type: "signIn" | "signUp") {
+    super(
+      `${type === "signIn" ? "Signed in" : "Registered"} successfully, but couldn't load your profile. Please try to sign in again or refresh the page.`,
+      {
+        cause,
+      },
+    );
+
+    this.name = "CurrentUserFetchError";
+  }
+}
+
 export interface ApiError {
   message: string;
   status: number | null;

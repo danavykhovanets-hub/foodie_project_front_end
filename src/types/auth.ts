@@ -3,7 +3,11 @@ export interface SignInFormValues {
   password: string;
 }
 
-export interface SignInResponse {
+export interface SignUpFormValues extends SignInFormValues {
+  name: string;
+}
+
+export interface AuthResponse {
   user: {
     id: string;
     name: string;
