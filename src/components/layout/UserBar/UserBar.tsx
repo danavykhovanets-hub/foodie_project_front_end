@@ -66,9 +66,7 @@ export default function UserBar({ user, onLogout }: UserBarProps) {
     onLogout?.();
   };
 
-  // TODO: Receive authenticated user data from the global auth state
-  // through Header when the authentication mechanism becomes available.
-  // Do not make separate API requests to fetch user data.
+  // Authenticated user data is provided by Header from the global auth store.
   if (!user) {
     return null;
   }

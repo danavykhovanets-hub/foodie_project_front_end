@@ -1,0 +1,37 @@
+.titleModal {
+  text-align: center;
+}
+
+.subtitleModal {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 12px;
+
+  @media (min-width: 375px) {
+    font-size: var(--font-size-mobile, 14px);
+  }
+
+  @media (min-width: 768px) {
+    font-size: var(--font-size-tablet, 16px);
+  }
+}
+
+.primaryBtnModal {
+  margin-top: 32px;
+  height: 48px;
+
+  @media (min-width: 768px) {
+    margin-top: 40px;
+    height: 56px;
+  }
+}
+
+.secondaryBtnModal {
+  margin-top: 16px;
+  height: 48px;
+
+  @media (min-width: 768px) {
+    margin-top: 20px;
+    height: 56px;
+  }
+}

@@ -52,3 +52,19 @@
     right: 20px;
   }
 }
+
+.signInModal {
+  min-height: 408px;
+
+  @media (min-width: 768px) {
+    min-height: 500px;
+  }
+}
+
+.signUpModal {
+  min-height: 470px;
+
+  @media (min-width: 768px) {
+    min-height: 570px;
+  }
+}
