@@ -1,0 +1,116 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+}
+
+.photoColumn,
+.fieldsColumn {
+  min-width: 0;
+  width: 100%;
+}
+
+.nameGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+  width: 100%;
+}
+
+.titleInput {
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.titleInput::placeholder,
+.descriptionInput::placeholder {
+  color: var(--color-gray);
+  opacity: 1;
+}
+
+.descriptionField {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-8);
+  padding-bottom: var(--space-16);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.descriptionInput {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: -0.02em;
+  /* TODO: Implement auto-resizing textarea using React and scrollHeight
+   for better browser compatibility instead of field-sizing. */
+  resize: vertical;
+}
+
+.counter {
+  flex-shrink: 0;
+  color: var(--color-gray);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: -0.02em;
+}
+
+.titleInput:focus-visible,
+.descriptionInput:focus-visible {
+  outline: 1px solid var(--color-gray);
+  outline-offset: 4px;
+}
+
+.descriptionField:focus-within {
+  border-color: var(--color-black);
+}
+
+@media (min-width: 768px) {
+  .form {
+    gap: 80px;
+  }
+
+  .fieldsColumn {
+    max-width: 649px;
+  }
+
+  .nameGroup {
+    gap: var(--space-40);
+  }
+
+  .titleInput {
+    font-size: 24px;
+    line-height: 28px;
+  }
+
+  .descriptionInput,
+  .counter {
+    font-size: 16px;
+    line-height: 24px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .form {
+    display: grid;
+    grid-template-columns: 551px minmax(0, 1fr);
+    align-items: start;
+    gap: 80px;
+  }
+}
