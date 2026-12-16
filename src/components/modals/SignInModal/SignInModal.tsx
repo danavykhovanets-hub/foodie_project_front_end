@@ -6,7 +6,7 @@ import toast from "react-hot-toast";
 
 import { useModalStore, useAuthStore } from "@/store";
 import { getSafeReturnTo } from "@/lib/auth/returnTo";
-import { normalizeApiError } from "@/lib/api/errors";
+import { normalizeApiError, CurrentUserFetchError } from "@/lib/api/errors";
 
 import { login, getCurrentUser } from "@/services/authService";
 
@@ -35,12 +35,18 @@ export const SignInModal = () => {
       });
       useAuthStore.getState().setAccessToken(accessToken);
 
-      const user = await queryClient.query({
-        queryKey: ["currentUser"],
-        queryFn: getCurrentUser,
-        meta: { requiresAuth: true },
-        staleTime: 0,
-      });
+      let user = null;
+      try {
+        user = await queryClient.query({
+          queryKey: ["currentUser"],
+          queryFn: getCurrentUser,
+          meta: { requiresAuth: true },
+          staleTime: 0,
+        });
+      } catch (error) {
+        throw new CurrentUserFetchError(error, "signIn");
+      }
+
       useAuthStore.getState().setAuth(accessToken, user);
     },
   });

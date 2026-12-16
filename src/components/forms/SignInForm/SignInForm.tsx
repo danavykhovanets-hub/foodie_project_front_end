@@ -5,7 +5,7 @@ import { Formik, Form } from "formik";
 import { Input } from "@/components/inputs/Input";
 import { Button } from "@/components/buttons/Button";
 
-import { signInSchema } from "@/schemas/signInSchema";
+import { signInSchema } from "@/schemas/authSchemas";
 
 import type { SignInFormValues } from "@/types/auth";
 
