@@ -142,6 +142,28 @@ The `requiresAuth` metadata identifies authenticated queries so they can be remo
 
 If the refresh endpoint or current-user request returns `401 Unauthorized`, the session is cleared.
 
+### Protected Routes and Login Redirect
+
+Unauthenticated users cannot access protected routes.
+
+When an unauthenticated user attempts to access a protected route:
+
+1. `ProtectedRoute` checks the authentication and loading states.
+2. If session restoration has finished and the user is unauthenticated, they are redirected to Home.
+3. The original destination, including its pathname, query parameters, and hash, is preserved in the `returnTo` query parameter.
+4. The global Sign In modal is opened.
+
+After successful login:
+
+1. The authentication state is updated in Zustand.
+2. The original destination is retrieved from the `returnTo` query parameter and validated to prevent external redirects.
+3. The Sign In modal is closed.
+4. The user is redirected to the original destination using `router.replace()`.
+
+If no valid return destination exists, the user is redirected to Home.
+
+Closing the Sign In modal without logging in leaves the user on Home.
+
 ### Making API Requests
 
 Use the centralized `apiClient` for all backend requests.

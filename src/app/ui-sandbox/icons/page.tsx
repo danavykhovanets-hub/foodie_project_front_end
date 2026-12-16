@@ -1,11 +1,101 @@
-import { notFound } from "next/navigation";
-import IconsSandbox from "./IconsSandbox";
+"use client";
 
-// Block access to the icons sandbox in production
+import { useState } from "react";
+
+// List of all sprite icons
+const SPRITE_ICONS = [
+  { id: "icon-arrow-left", width: 18, height: 18 },
+  { id: "icon-arrow-up-right-16", width: 16, height: 16 },
+  { id: "icon-arrow-up-right-18", width: 18, height: 18 },
+  { id: "icon-check", width: 10, height: 8 },
+  { id: "icon-chevron-down", width: 18, height: 18 },
+  { id: "icon-close", width: 28, height: 28 },
+  { id: "icon-eye", width: 20, height: 20 },
+  { id: "icon-eye-off", width: 20, height: 20 },
+  { id: "icon-facebook", width: 20, height: 20 },
+  { id: "icon-heart-16", width: 16, height: 16 },
+  { id: "icon-heart-18", width: 18, height: 18 },
+  { id: "icon-ingredient-add", width: 22, height: 22 },
+  { id: "icon-ingredient-remove", width: 16, height: 16 },
+  { id: "icon-instagram", width: 20, height: 20 },
+  { id: "icon-menu", width: 28, height: 28 },
+  { id: "icon-minus", width: 24, height: 24 },
+  { id: "icon-plus-16", width: 16, height: 16 },
+  { id: "icon-plus-20", width: 20, height: 20 },
+  { id: "icon-quote", width: 59, height: 48 },
+  { id: "icon-trash-16", width: 16, height: 16 },
+  { id: "icon-trash-18", width: 18, height: 18 },
+  { id: "icon-upload", width: 50, height: 50 },
+  { id: "icon-youtube", width: 20, height: 20 },
+] as const;
+
 export default function IconsSandboxPage() {
-  if (process.env.NODE_ENV === "production") {
-    notFound();
-  }
+  const [hoveredIconId, setHoveredIconId] = useState<string | null>(null);
 
-  return <IconsSandbox />;
+  return (
+    <main
+      style={{
+        padding: "var(--space-40)",
+        display: "grid",
+        gap: "var(--space-24)",
+        maxWidth: "960px",
+      }}
+    >
+      <h2>SVG-sprite</h2>
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))",
+          gap: "var(--space-8)",
+        }}
+      >
+        {SPRITE_ICONS.map(({ id, width, height }) => {
+          const isHovered = hoveredIconId === id;
+
+          return (
+            <div
+              key={id}
+              onMouseEnter={() => setHoveredIconId(id)}
+              onMouseLeave={() => setHoveredIconId(null)}
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: "var(--space-8)",
+                minHeight: "96px",
+                padding: "var(--space-16)",
+                border: `1px solid ${isHovered ? "var(--text-error)" : "var(--border-default)"}`,
+                borderRadius: "var(--radius-15)",
+                color: isHovered ? "var(--text-error)" : "var(--text-primary)",
+                transition: `color var(--transition-fast), border-color var(--transition-fast)`,
+              }}
+            >
+              <svg
+                width={width}
+                height={height}
+                aria-hidden="true"
+                style={{
+                  display: "block",
+                  flexShrink: 0,
+                  color: "inherit",
+                }}
+              >
+                <use href={`/assets/sprite.svg#${id}`} />
+              </svg>
+              <span
+                style={{
+                  fontSize: "12px",
+                  wordBreak: "break-all",
+                  textAlign: "center",
+                }}
+              >
+                {id}
+              </span>
+            </div>
+          );
+        })}
+      </div>
+    </main>
+  );
 }

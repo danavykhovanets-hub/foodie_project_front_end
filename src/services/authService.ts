@@ -1,8 +1,12 @@
 import axios from "axios";
 import type { QueryClient } from "@tanstack/react-query";
 
+import { RECIPE_DRAFT_KEY } from "@/constants/localStorage";
+
 import { apiClient } from "@/lib/api/client";
+
 import { useAuthStore } from "@/store/authStore";
+
 import type { UserData } from "@/types/user";
 
 interface RefreshResponse {
@@ -41,6 +45,10 @@ export const getCurrentUser = async (): Promise<UserData> => {
   return data;
 };
 
+export const logout = async (): Promise<void> => {
+  await apiClient.post("/auth/logout");
+};
+
 export const resetUserSession = (queryClient: QueryClient) => {
   useAuthStore.getState().clearAuth();
 
@@ -49,4 +57,7 @@ export const resetUserSession = (queryClient: QueryClient) => {
   queryClient.removeQueries({
     predicate: (query) => query.meta?.requiresAuth === true,
   });
+
+  // TODO: Clear the persisted Add Recipe draft when its storage key is introduced.
+  localStorage.removeItem(RECIPE_DRAFT_KEY);
 };
