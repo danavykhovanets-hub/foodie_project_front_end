@@ -36,6 +36,40 @@ export default function HeroSection() {
       >
         Add recipe
       </Button>
+
+      <div className={styles.images} aria-hidden="true">
+        <picture className={styles.smallPicture}>
+          <source
+            media="(min-width: 768px)"
+            srcSet="/assets/hero/hero-dish-sm-tab-desk.webp 1x, /assets/hero/hero-dish-sm-tab-desk@2x.webp 2x"
+          />
+
+          <img
+            src="/assets/hero/hero-dish-sm-mob.webp"
+            srcSet="/assets/hero/hero-dish-sm-mob.webp 1x, /assets/hero/hero-dish-sm-mob@2x.webp 2x"
+            alt=""
+            width={77}
+            height={70}
+            className={styles.smallImage}
+          />
+        </picture>
+
+        <picture className={styles.largePicture}>
+          <source
+            media="(min-width: 768px)"
+            srcSet="/assets/hero/hero-dish-lg-tab-desk.webp 1x, /assets/hero/hero-dish-lg-tab-desk@2x.webp 2x"
+          />
+
+          <img
+            src="/assets/hero/hero-dish-lg-mob.webp"
+            srcSet="/assets/hero/hero-dish-lg-mob.webp 1x, /assets/hero/hero-dish-lg-mob@2x.webp 2x"
+            alt=""
+            width={190}
+            height={172}
+            className={styles.largeImage}
+          />
+        </picture>
+      </div>
     </section>
   );
 }
