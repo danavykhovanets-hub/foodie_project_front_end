@@ -1,27 +1,24 @@
 "use client";
 
-import { useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import { Button } from "@/components/buttons/Button";
-import { Modal } from "@/components/modals/Modal";
-import { useAuthStore } from "@/store";
+import { useAuthStore } from "@/store/authStore";
+import { useModalStore } from "@/store/modalStore";
 
 import styles from "./HeroSection.module.css";
 
 export default function HeroSection() {
   const router = useRouter();
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
-  const [isModalOpen, setIsModalOpen] = useState(false);
-
-  const closeModal = useCallback(() => setIsModalOpen(false), []);
+  const openModal = useModalStore((state) => state.openModal);
 
   const handleAddRecipe = () => {
     if (isAuthenticated) {
       router.push("/recipe/add");
       return;
     }
-    setIsModalOpen(true);
+    openModal("signIn");
   };
 
   return (
@@ -39,10 +36,6 @@ export default function HeroSection() {
       >
         Add recipe
       </Button>
-
-      <Modal isOpen={isModalOpen} closeModalCallback={closeModal}>
-        <p>Sign in</p> {/* TODO: SignInModal */}
-      </Modal>
     </section>
   );
 }
