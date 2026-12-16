@@ -1,5 +1,6 @@
 import Header from "@/components/layout/Header/Header";
 import Footer from "@/components/layout/Footer/Footer";
+import HeroSection from "@/components/HeroSection/HeroSection";
 
 import css from "./layout.module.css";
 
@@ -11,8 +12,7 @@ export default function HomeLayout({ children }: LayoutProps<"/">) {
     <div className="container">
       <div className={css.hero}>
         <Header variant="dark" />
-        {/* TODO: <Hero /> (main title, subtitle, "Add recipe" button) */}
-        <p className={css.slot}>Hero</p>
+        <HeroSection />
       </div>
 
       <main className={css.main}>{children}</main>
