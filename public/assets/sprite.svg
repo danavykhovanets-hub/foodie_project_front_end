@@ -58,6 +58,9 @@
 <symbol id="icon-plus-16" viewBox="0 0 32 32" fill="none" stroke="currentColor">
 <path stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="3" d="M16 6.666v18.668M6.666 16h18.666"></path>
 </symbol>
+<symbol id="icon-plus-24" viewBox="0 0 32 32" fill="none" stroke="currentColor">
+<path stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="2" d="M16 6.667v18.666M6.667 16h18.667"></path>
+</symbol>
 <symbol id="icon-plus-20" viewBox="0 0 32 32" fill="none" stroke="currentColor">
 <path stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="2.88" d="M16 6.667v18.666M6.666 16h18.667"></path>
 </symbol>

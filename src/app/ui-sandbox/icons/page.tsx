@@ -22,6 +22,7 @@ const SPRITE_ICONS = [
   { id: "icon-minus", width: 24, height: 24 },
   { id: "icon-plus-16", width: 16, height: 16 },
   { id: "icon-plus-20", width: 20, height: 20 },
+  { id: "icon-plus-24", width: 24, height: 24 },
   { id: "icon-quote", width: 59, height: 48 },
   { id: "icon-trash-16", width: 16, height: 16 },
   { id: "icon-trash-18", width: 18, height: 18 },

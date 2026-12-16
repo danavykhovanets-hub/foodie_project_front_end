@@ -1,0 +1,116 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  width: 100%;
+}
+
+/* Section caption from Add recipe ("RECIPE PREPARATION"). */
+.label {
+  font-weight: var(--weight-extrabold);
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: var(--letter-spacing-base);
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+/* Text on the left, counter pinned to the top right, line under both.
+   Mockup: the text takes 556px of 649px, ~32px are left before the counter. */
+.control {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-32);
+  width: 100%;
+  padding-bottom: var(--space-16);
+  border-bottom: 1px solid var(--border-default);
+  transition: border-color var(--transition-fast);
+}
+
+.textarea {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  font-family: inherit;
+  font-weight: var(--weight-medium);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: var(--letter-spacing-base);
+  /* Mobile mockup: #1a1a1a; desktop: --main. */
+  color: var(--text-secondary);
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  resize: vertical;
+}
+
+.autoResize {
+  overflow: hidden;
+  resize: none;
+}
+
+.textarea::placeholder {
+  color: var(--color-gray);
+  opacity: 1;
+}
+
+.control:hover {
+  border-bottom-color: var(--color-dark);
+}
+
+/* Typing: black line. */
+.control:focus-within {
+  border-bottom-color: var(--color-black);
+}
+
+.error {
+  margin-top: calc(var(--space-12) * -1);
+  font-weight: var(--weight-medium);
+  font-size: 12px;
+  line-height: 18px;
+  letter-spacing: var(--letter-spacing-base);
+  color: var(--text-error);
+}
+
+/* Error: red text, counter and line, as in the mockup. */
+.invalid .textarea,
+.invalid .textarea::placeholder {
+  color: var(--text-error);
+}
+
+.invalid .control,
+.invalid .control:hover,
+.invalid .control:focus-within {
+  border-bottom-color: var(--border-error);
+}
+
+.disabled .textarea,
+.disabled .textarea::placeholder {
+  color: var(--action-disabled);
+  cursor: not-allowed;
+}
+
+.disabled .control,
+.disabled .control:hover {
+  border-bottom-color: var(--border-default);
+}
+
+@media (min-width: 768px) {
+  .label {
+    font-size: 20px;
+  }
+
+  .textarea {
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--text-primary);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .control {
+    transition: none;
+  }
+}

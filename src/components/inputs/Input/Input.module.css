@@ -1,0 +1,277 @@
+/* Fluid width: the form decides how wide the field is. */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  width: 100%;
+}
+
+/* Section caption from Add recipe ("INGREDIENTS"). */
+.label {
+  font-weight: var(--weight-extrabold);
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: var(--letter-spacing-base);
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  font-family: inherit;
+  font-weight: var(--weight-medium);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: var(--letter-spacing-base);
+  color: var(--text-primary);
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.input::placeholder {
+  color: var(--color-gray);
+  opacity: 1;
+}
+
+/* Hide the browser's own password reveal button (Edge). */
+.input::-ms-reveal {
+  display: none;
+}
+
+.error {
+  margin-top: calc(var(--space-12) * -1);
+  font-weight: var(--weight-medium);
+  font-size: 12px;
+  line-height: 18px;
+  letter-spacing: var(--letter-spacing-base);
+  color: var(--text-error);
+}
+
+/* ---------- Outlined: Sign in / Sign up ---------- */
+
+/* Mobile: 48px high, 14px padding (same field as the mobile Dropdown).
+   --field-x is the side padding; the eye button and error text follow it. */
+.outlined {
+  --field-x: 14px;
+}
+
+.outlined .input {
+  height: 48px;
+  padding: 14px var(--field-x);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-30);
+}
+
+/* In the Sign in / Sign up mockup the placeholder ("Email*") is black. */
+.outlined .input::placeholder {
+  color: var(--text-primary);
+}
+
+/* Filled, hovered and focused fields get the black outline. */
+.outlined .input:not(:placeholder-shown),
+.outlined .input:hover:not(:disabled),
+.outlined .input:focus {
+  border-color: var(--color-black);
+}
+
+.outlined .input:focus-visible {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-black) 15%, transparent);
+}
+
+.outlined .error {
+  padding: 0 var(--field-x);
+}
+
+/* Room for the eye button inside the outline. */
+.outlined .control:has(.toggle) .input {
+  padding-right: calc(var(--field-x) + 34px);
+}
+
+/* Counter inside the outline, on the right (left of the eye, if any). */
+.outlined .counter {
+  position: absolute;
+  top: 50%;
+  right: var(--field-x);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.outlined .control:has(.toggle) .counter {
+  right: calc(var(--field-x) + 34px);
+}
+
+/* Room for the counter: "1000/1000" is about 72px at 16px. */
+.outlined .control:has(.counter) .input {
+  padding-right: calc(var(--field-x) + 88px);
+}
+
+.outlined .control:has(.counter):has(.toggle) .input {
+  padding-right: calc(var(--field-x) + 122px);
+}
+
+/* Password eye: the shared IconButton without its circle.
+   The button is 24px with 2px padding around the 20px icon: shift it by those
+   2px so the icon itself sits --field-x from the border, as in the mockup. */
+.control .toggle,
+.control .toggle:hover:not(:disabled),
+.control .toggle:disabled {
+  position: absolute;
+  top: 50%;
+  right: calc(var(--field-x, 0px) - 2px);
+  border: 0;
+  background-color: transparent;
+  color: var(--text-primary);
+  transform: translateY(-50%);
+}
+
+.control .toggle:active:not(:disabled) {
+  transform: translateY(-50%) scale(0.92);
+}
+
+.control .toggle:disabled {
+  color: var(--action-disabled);
+}
+
+/* ---------- Underline: Add recipe ---------- */
+
+.underline .control {
+  padding-bottom: var(--space-16);
+  border-bottom: 1px solid var(--border-default);
+  transition: border-color var(--transition-fast);
+}
+
+.underline .input {
+  padding: 0;
+}
+
+/* Counter and password eye on the underline field: normal items next to the
+   text, ~32px away as in the Add recipe mockup. */
+.underline .control {
+  gap: var(--space-32);
+}
+
+.underline .control .toggle,
+.underline .control .toggle:hover:not(:disabled),
+.underline .control .toggle:disabled,
+.underline .control .toggle:active:not(:disabled) {
+  position: static;
+  transform: none;
+}
+
+.underline .control:hover {
+  border-bottom-color: var(--color-dark);
+}
+
+/* Typing: black line. */
+.underline .control:focus-within {
+  border-bottom-color: var(--color-black);
+}
+
+/* ---------- Title: recipe name in Add recipe ----------
+   Big uppercase text with no border or line, same sizes as the project's h3:
+   18/24 on mobile, 24/28 from tablet. Gray placeholder, black text. */
+
+.title .control {
+  gap: var(--space-32);
+}
+
+.title .input {
+  padding: 0;
+  font-weight: var(--weight-extrabold);
+  font-size: 18px;
+  line-height: 24px;
+  text-transform: uppercase;
+}
+
+.title .input::placeholder {
+  text-transform: uppercase;
+}
+
+/* No border to show focus, so keep a visible ring for keyboard users. */
+.title .input:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--color-black) 15%, transparent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* ---------- Error ---------- */
+
+.invalid .input,
+.invalid .input::placeholder {
+  color: var(--text-error);
+}
+
+.invalid.outlined .input,
+.invalid.outlined .input:hover,
+.invalid.outlined .input:focus,
+.invalid.underline .control,
+.invalid.underline .control:hover,
+.invalid.underline .control:focus-within {
+  border-color: var(--border-error);
+}
+
+/* ---------- Disabled ---------- */
+
+.disabled .input,
+.disabled .input::placeholder {
+  color: var(--action-disabled);
+  cursor: not-allowed;
+}
+
+.disabled.outlined .input {
+  border-color: var(--border-default);
+}
+
+.disabled.underline .control,
+.disabled.underline .control:hover {
+  border-bottom-color: var(--border-default);
+}
+
+@media (min-width: 768px) {
+  .label {
+    font-size: 20px;
+  }
+
+  .input {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .title .input {
+    font-size: 24px;
+    line-height: 28px;
+  }
+
+  /* 56px in the mockup: 16 + 24 + 16, side padding 18px. */
+  .outlined {
+    --field-x: 18px;
+  }
+
+  .outlined .input {
+    height: 56px;
+    padding: 16px var(--field-x);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .input,
+  .underline .control {
+    transition: none;
+  }
+}
