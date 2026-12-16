@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 
+import { useModalStore } from "@/store/modalStore";
+
 import css from "./UserBar.module.css";
 
 type UserBarProps = {
@@ -12,10 +14,11 @@ type UserBarProps = {
     name: string;
     avatar?: string | null;
   };
-  onLogout?: () => void;
 };
 
-export default function UserBar({ user, onLogout }: UserBarProps) {
+export default function UserBar({ user }: UserBarProps) {
+  const openModal = useModalStore((state) => state.openModal);
+
   const [isOpen, setIsOpen] = useState(false);
   const [failedAvatar, setFailedAvatar] = useState<string | null>(null);
 
@@ -60,10 +63,7 @@ export default function UserBar({ user, onLogout }: UserBarProps) {
 
   const handleLogout = () => {
     closeDropdown();
-
-    // TODO: Integrate LogOutModal when it becomes available.
-    // Only trigger the modal opening; do not implement logout logic here.
-    onLogout?.();
+    openModal("logOut");
   };
 
   // Authenticated user data is provided by Header from the global auth store.
