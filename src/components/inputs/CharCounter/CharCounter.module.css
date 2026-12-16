@@ -1,0 +1,26 @@
+/* Always visible next to the text, never shrinks or wraps. */
+.counter {
+  flex-shrink: 0;
+  font-weight: var(--weight-medium);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: var(--letter-spacing-base);
+  color: var(--color-gray);
+  white-space: nowrap;
+}
+
+.count {
+  color: var(--text-primary);
+}
+
+.invalid,
+.invalid .count {
+  color: var(--text-error);
+}
+
+@media (min-width: 768px) {
+  .counter {
+    font-size: 16px;
+    line-height: 24px;
+  }
+}
