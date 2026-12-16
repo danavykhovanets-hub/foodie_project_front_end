@@ -1,0 +1,92 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+/* Same caption as Input / Textarea: "COOKING TIME". */
+.label {
+  font-weight: var(--weight-extrabold);
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: var(--letter-spacing-base);
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+/* [−] 10 min [+]
+   Mobile: 48px buttons, 16px icons, 14px gap.
+   Tablet/desktop: 56px buttons, 24px icons, 16px gap (194×56 in the mockup). */
+.control {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Sizes go through the shared IconButton's CSS variables, so they can change
+   per breakpoint (its width/height props are inline and would win). */
+.button {
+  --button-width: 48px;
+  --button-height: 48px;
+  --button-padding: 16px;
+  --icon-width: 16px;
+  --icon-height: 16px;
+}
+
+.value {
+  font-weight: var(--weight-medium);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: var(--letter-spacing-base);
+  text-align: center;
+  white-space: nowrap;
+  color: var(--text-primary);
+}
+
+.error {
+  margin-top: calc(var(--space-12) * -1);
+  font-weight: var(--weight-medium);
+  font-size: 12px;
+  line-height: 18px;
+  letter-spacing: var(--letter-spacing-base);
+  color: var(--text-error);
+}
+
+/* Untouched default value, shown gray like a placeholder. */
+.pristine .value {
+  color: var(--color-gray);
+}
+
+.invalid .value {
+  color: var(--text-error);
+}
+
+.invalid .control .button:not(:disabled):not(:hover) {
+  border-color: var(--border-error);
+}
+
+.disabled .value {
+  color: var(--action-disabled);
+}
+
+@media (min-width: 768px) {
+  .label {
+    font-size: 20px;
+  }
+
+  .control {
+    gap: var(--space-16);
+  }
+
+  .button {
+    --button-width: 56px;
+    --button-height: 56px;
+    --icon-width: 24px;
+    --icon-height: 24px;
+  }
+
+  .value {
+    font-size: 16px;
+    line-height: 24px;
+  }
+}

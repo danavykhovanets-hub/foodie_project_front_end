@@ -4,6 +4,8 @@ import localFont from "next/font/local";
 import Providers from "@/lib/providers/Providers";
 import "./globals.css";
 
+import { Modal } from "@/components/modals/Modal";
+
 // Mulish is a variable font: every weight from the design comes in one file.
 const mulish = localFont({
   src: "../../public/fonts/Mulish-Variable.woff2",
@@ -27,7 +29,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={mulish.variable}>
       <body>
-        <Providers>{children}</Providers>
+        <Providers>
+          {children}
+          <Modal />
+        </Providers>
       </body>
     </html>
   );
