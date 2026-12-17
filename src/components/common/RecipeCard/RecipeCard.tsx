@@ -20,8 +20,7 @@ export default function RecipeCard({ recipe }: { recipe: RecipePreview }) {
   const showPlaceholder = failedPhoto === photoKey;
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
   const openModal = useModalStore((state) => state.openModal);
-  const { isFavorite, toggleFavorite, isPending, needsRetry } =
-    useRecipeFavorite(id);
+  const { isFavorite, toggleFavorite, isPending } = useRecipeFavorite(id);
 
   const author = (
     <>
@@ -82,14 +81,11 @@ export default function RecipeCard({ recipe }: { recipe: RecipePreview }) {
         <IconButton
           icon="icon-heart-18"
           variant={isFavorite ? "secondary" : "primary"}
-          aria-pressed={needsRetry ? undefined : isFavorite}
-          title={needsRetry ? "Retry loading favorites" : undefined}
+          aria-pressed={isFavorite}
           aria-label={
-            needsRetry
-              ? "Retry loading favorites"
-              : isFavorite
-                ? `Remove ${title} from favorites`
-                : `Add ${title} to favorites`
+            isFavorite
+              ? `Remove ${title} from favorites`
+              : `Add ${title} to favorites`
           }
           disabled={isPending}
           onClick={toggleFavorite}
