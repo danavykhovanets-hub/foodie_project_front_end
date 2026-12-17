@@ -15,7 +15,7 @@ import { categoriesQueryOptions } from "@/services/filtersService";
 import css from "./Categories.module.css";
 
 export default function Categories() {
-  const { data, isPending, isError, error, refetch } = useQuery(
+  const { data, isPending, isError, isFetching, error, refetch } = useQuery(
     categoriesQueryOptions,
   );
 
@@ -38,10 +38,11 @@ export default function Categories() {
 
       {/* TODO(Loader): replace with the shared Loader component. */}
       {isPending && <p>Loading…</p>}
-      {isError && (
+      {isError && !data && (
         <ErrorState
           message={ERROR_MESSAGES.CATEGORIES_LOAD_FAILED}
           onRetry={refetch}
+          isRetrying={isFetching}
         />
       )}
       {data && <CategoryList categories={data} />}

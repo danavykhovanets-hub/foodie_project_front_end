@@ -21,10 +21,6 @@
   outline-offset: 2px;
 }
 
-.image {
-  object-fit: cover;
-}
-
 .controls {
   position: absolute;
   left: var(--space-16);

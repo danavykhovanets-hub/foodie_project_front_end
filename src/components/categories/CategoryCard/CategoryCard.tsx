@@ -1,8 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 
-import CloudinaryImage from "@/components/common/CloudinaryImage";
-import { getRecipeImageSrc } from "@/utils/images/getRecipeImageSrc";
+import RecipeImage from "@/components/common/RecipeImage";
 import { IMAGE_SIZES } from "@/utils/images/imageSizes";
 
 import type { Category } from "@/types/recipe";
@@ -15,31 +13,17 @@ type CategoryCardProps = {
 
 export default function CategoryCard({ category }: CategoryCardProps) {
   const { id, name, image, imagePublicId } = category;
-  const src = getRecipeImageSrc({
-    thumb: image ?? null,
-    thumbPublicId: imagePublicId ?? null,
-  });
 
   return (
     <Link href={`/category/${id}`} className={css.card}>
-      {src.kind === "cloudinary" && (
-        <CloudinaryImage
-          publicId={src.publicId}
-          alt=""
-          fill
-          sizes={IMAGE_SIZES.categoryCard}
-        />
-      )}
-      {src.kind === "original" && (
-        <Image
-          src={src.url}
-          alt=""
-          fill
-          sizes={IMAGE_SIZES.categoryCard}
-          unoptimized
-          className={css.image}
-        />
-      )}
+      <RecipeImage
+        thumb={image ?? null}
+        thumbPublicId={imagePublicId ?? null}
+        alt=""
+        fill
+        sizes={IMAGE_SIZES.categoryCard}
+        placeholder="category"
+      />
 
       <span className={css.controls}>
         <span className={css.chip}>{name}</span>
