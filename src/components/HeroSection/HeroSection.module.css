@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-40);
+  gap: var(--space-20);
   padding-top: calc(
     var(--space-60) + var(--space-8)
   ); /* 68px: 88 з макета мінус 20px padding хедера */
@@ -24,7 +24,7 @@
 
 .subtitle {
   margin: 0;
-  max-width: 600px;
+  max-width: 326px;
 }
 
 .hero .addButton {
@@ -85,6 +85,14 @@
 }
 
 @media (min-width: 768px) {
+  .hero {
+    gap: var(--space-40);
+  }
+
+  .subtitle {
+    max-width: 577px;
+  }
+
   .images {
     width: 501px;
     height: 330px;
