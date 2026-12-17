@@ -1,5 +1,5 @@
-import { MainTitle } from "@/components/common/MainTitle";
+import Categories from "@/components/categories/Categories";
 
 export default function HomePage() {
-  return <MainTitle>Categories</MainTitle>;
+  return <Categories />;
 }

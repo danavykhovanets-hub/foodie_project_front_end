@@ -3,34 +3,41 @@ import Image from "next/image";
 import CloudinaryImage, {
   type ImageDimensions,
 } from "@/components/common/CloudinaryImage";
-import { getRecipeImageSrc } from "@/utils/images/getRecipeImageSrc";
+import { getImageSrc } from "@/utils/images/getImageSrc";
 
-import css from "./RecipeImage.module.css";
+import css from "./ContentImage.module.css";
 
-type RecipeImageProps = {
-  thumb: string | null;
-  thumbPublicId: string | null;
+type ContentImageProps = {
+  src: string | null;
+  publicId: string | null;
   alt: string;
   sizes: string;
   preload?: boolean;
+  placeholder: Placeholder;
 } & ImageDimensions;
 
-const PLACEHOLDER_DIR = "/assets/placeholders/recipe/placeholder-recipe";
+type Placeholder = "recipe" | "category";
 
-const placeholderSrcSet = (size: "mob" | "tab" | "desk", ext: "webp" | "jpg") =>
-  `${PLACEHOLDER_DIR}-${size}.${ext} 1x, ${PLACEHOLDER_DIR}-${size}@2x.${ext} 2x`;
+const placeholderPath = (placeholder: Placeholder) =>
+  `/assets/placeholders/${placeholder}/placeholder-${placeholder}`;
 
-export default function RecipeImage(props: RecipeImageProps) {
-  const { thumb, thumbPublicId, alt, sizes, preload = false } = props;
-  const src = getRecipeImageSrc({ thumb, thumbPublicId });
+const placeholderSrcSet = (
+  dir: string,
+  size: "mob" | "tab" | "desk",
+  ext: "webp" | "jpg",
+) => `${dir}-${size}.${ext} 1x, ${dir}-${size}@2x.${ext} 2x`;
+
+export default function ContentImage(props: ContentImageProps) {
+  const { src, publicId, alt, sizes, preload = false, placeholder } = props;
+  const source = getImageSrc({ src, publicId });
   const dimensions = props.fill
     ? { fill: true as const }
     : { width: props.width, height: props.height };
 
-  if (src.kind === "cloudinary") {
+  if (source.kind === "cloudinary") {
     return (
       <CloudinaryImage
-        publicId={src.publicId}
+        publicId={source.publicId}
         alt={alt}
         sizes={sizes}
         preload={preload}
@@ -39,10 +46,10 @@ export default function RecipeImage(props: RecipeImageProps) {
     );
   }
 
-  if (src.kind === "original") {
+  if (source.kind === "original") {
     return (
       <Image
-        src={src.url}
+        src={source.url}
         alt={alt}
         sizes={sizes}
         preload={preload}
@@ -53,6 +60,8 @@ export default function RecipeImage(props: RecipeImageProps) {
     );
   }
 
+  const dir = placeholderPath(placeholder);
+
   // Ready-made @2x / webp assets per breakpoint: served as is, bypassing
   // the Next optimizer (Vercel transformation quota).
   return (
@@ -60,25 +69,28 @@ export default function RecipeImage(props: RecipeImageProps) {
       <source
         media="(min-width: 1440px)"
         type="image/webp"
-        srcSet={placeholderSrcSet("desk", "webp")}
+        srcSet={placeholderSrcSet(dir, "desk", "webp")}
       />
       <source
         media="(min-width: 1440px)"
-        srcSet={placeholderSrcSet("desk", "jpg")}
+        srcSet={placeholderSrcSet(dir, "desk", "jpg")}
       />
       <source
         media="(min-width: 768px)"
         type="image/webp"
-        srcSet={placeholderSrcSet("tab", "webp")}
+        srcSet={placeholderSrcSet(dir, "tab", "webp")}
       />
       <source
         media="(min-width: 768px)"
-        srcSet={placeholderSrcSet("tab", "jpg")}
+        srcSet={placeholderSrcSet(dir, "tab", "jpg")}
       />
-      <source type="image/webp" srcSet={placeholderSrcSet("mob", "webp")} />
+      <source
+        type="image/webp"
+        srcSet={placeholderSrcSet(dir, "mob", "webp")}
+      />
       <img
-        src={`${PLACEHOLDER_DIR}-mob.jpg`}
-        srcSet={placeholderSrcSet("mob", "jpg")}
+        src={`${dir}-mob.jpg`}
+        srcSet={placeholderSrcSet(dir, "mob", "jpg")}
         alt={alt}
         width={props.fill ? undefined : props.width}
         height={props.fill ? undefined : props.height}

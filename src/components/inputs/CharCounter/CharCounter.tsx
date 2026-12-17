@@ -10,6 +10,7 @@ export interface CharCounterProps {
 
 // "108/1000": the typed count turns black once there is text, the limit stays
 // gray; everything turns red in the error state.
+// Screen readers get "108 of 1000 characters" instead of the bare "108/1000".
 export function CharCounter({
   current,
   max,
@@ -27,8 +28,15 @@ export function CharCounter({
 
   return (
     <span id={id} className={counterClassName}>
-      <span className={current > 0 ? styles.count : undefined}>{current}</span>/
-      {max}
+      <span aria-hidden="true">
+        <span className={current > 0 ? styles.count : undefined}>
+          {current}
+        </span>
+        /{max}
+      </span>
+      <span className={styles.srOnly}>
+        {current} of {max} characters
+      </span>
     </span>
   );
 }

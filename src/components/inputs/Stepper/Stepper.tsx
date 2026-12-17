@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 
 import { IconButton } from "@/components/buttons/IconButton";
 import styles from "./Stepper.module.css";
@@ -22,12 +22,63 @@ export interface StepperProps {
   className?: string;
 }
 
+const DEFAULT_MIN = 1;
+const DEFAULT_STEP = 1;
+
+/**
+ * Makes min / max / step / value safe to use:
+ * - step must be a finite number > 0, otherwise 1;
+ * - min must be a number, otherwise 1; max must be a number >= min,
+ *   otherwise the range collapses to min;
+ * - value that is not a finite number counts as min.
+ * Returns the problems found, to warn about them in development.
+ */
+export function normalizeStepperProps(
+  value: number,
+  min: number,
+  max: number,
+  step: number,
+) {
+  const problems: string[] = [];
+
+  let safeStep = step;
+  if (!Number.isFinite(step) || step <= 0) {
+    problems.push(`step must be a finite number > 0 (got ${step}), using 1`);
+    safeStep = DEFAULT_STEP;
+  }
+
+  let safeMin = min;
+  if (Number.isNaN(min)) {
+    problems.push(`min is NaN, using ${DEFAULT_MIN}`);
+    safeMin = DEFAULT_MIN;
+  }
+
+  let safeMax = max;
+  if (Number.isNaN(max) || max < safeMin) {
+    problems.push(`max (${max}) must be >= min (${safeMin}), using min`);
+    safeMax = safeMin;
+  }
+
+  const safeValue = Number.isFinite(value) ? value : safeMin;
+  if (safeValue !== value) {
+    problems.push(`value must be a finite number (got ${value}), using min`);
+  }
+
+  return {
+    value: safeValue,
+    min: safeMin,
+    max: safeMax,
+    step: safeStep,
+    problems,
+  };
+}
+
 export function Stepper({
-  value,
+  value: rawValue,
   onChange,
-  min = 1,
-  max = Number.MAX_SAFE_INTEGER,
-  step = 1,
+  min: rawMin = DEFAULT_MIN,
+  max: rawMax = Number.MAX_SAFE_INTEGER,
+  step: rawStep = DEFAULT_STEP,
   unit = "min",
   label,
   name,
@@ -35,6 +86,21 @@ export function Stepper({
   error,
   className = "",
 }: StepperProps) {
+  const { value, min, max, step, problems } = normalizeStepperProps(
+    rawValue,
+    rawMin,
+    rawMax,
+    rawStep,
+  );
+
+  // Invalid props are a bug in the parent: say so in development.
+  const problemsKey = problems.join("; ");
+  useEffect(() => {
+    if (problemsKey && process.env.NODE_ENV !== "production") {
+      console.warn(`Stepper: ${problemsKey}`);
+    }
+  }, [problemsKey]);
+
   const id = useId();
   const labelId = `${id}-label`;
   const errorId = `${id}-error`;
@@ -105,7 +171,10 @@ export function Stepper({
         />
       </div>
 
-      {name && <input type="hidden" name={name} value={value} />}
+      {/* Disabled like a native control: not sent with the form. */}
+      {name && (
+        <input type="hidden" name={name} value={value} disabled={disabled} />
+      )}
 
       {errorText && (
         <p id={errorId} className={styles.error}>

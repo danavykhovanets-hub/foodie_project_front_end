@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 
 import { Input } from "@/components/inputs/Input";
 import { Stepper } from "@/components/inputs/Stepper";
@@ -25,6 +25,15 @@ export default function InputsSandboxPage() {
   const [description, setDescription] = useState("");
   const [instructions, setInstructions] = useState("");
   const [time, setTime] = useState(10);
+  // Uncontrolled form: draft text arrives via defaultValue after mount.
+  const [draft, setDraft] = useState("");
+  const [formData, setFormData] = useState("");
+
+  const handleUncontrolledSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    setFormData(JSON.stringify(Object.fromEntries(data)));
+  };
 
   return (
     <main
@@ -177,6 +186,48 @@ export default function InputsSandboxPage() {
           <Stepper value={10} onChange={() => {}} disabled />
         </div>
         <p style={{ margin: 0 }}>Controlled value: {time}</p>
+      </Section>
+      <Section title="Uncontrolled form (native reset, defaultValue, FormData)">
+        <form
+          onSubmit={handleUncontrolledSubmit}
+          style={{ display: "grid", gap: "24px", maxWidth: "650px" }}
+        >
+          <Input
+            variant="underline"
+            name="title"
+            placeholder="Uncontrolled input"
+            maxLength={120}
+            defaultValue={draft}
+          />
+          <Textarea
+            name="description"
+            placeholder="Uncontrolled textarea"
+            maxLength={200}
+            defaultValue={draft}
+          />
+          <Stepper
+            name="time"
+            value={time}
+            onChange={setTime}
+            disabled
+            label="Disabled (not in FormData)"
+          />
+          <div style={{ display: "flex", gap: "12px" }}>
+            <button
+              type="button"
+              onClick={() =>
+                setDraft(
+                  "Saved draft: a moist, pan seared salmon layered on top of spinach, avocado, tomatoes and red onions.",
+                )
+              }
+            >
+              Load draft
+            </button>
+            <button type="reset">Reset</button>
+            <button type="submit">Submit</button>
+          </div>
+          <output>FormData: {formData}</output>
+        </form>
       </Section>
     </main>
   );

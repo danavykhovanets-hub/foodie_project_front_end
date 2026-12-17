@@ -5,4 +5,5 @@ export type ErrorStateProps = Pick<
   "message" | "description" | "className"
 > & {
   onRetry: () => void;
+  isRetrying?: boolean;
 };

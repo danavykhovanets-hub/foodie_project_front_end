@@ -1,0 +1,71 @@
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-16);
+}
+
+/* flex-grow stretches an incomplete last row to the full width. */
+.item {
+  flex: 1 1 100%;
+}
+
+.all {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 250px;
+  border-radius: var(--radius-20);
+  background-color: var(--color-black);
+  color: var(--text-inverse);
+  font-size: 16px;
+  font-weight: var(--weight-extrabold);
+  line-height: 24px;
+  letter-spacing: var(--letter-spacing-base);
+  text-transform: uppercase;
+}
+
+.all:focus-visible {
+  outline: 2px solid var(--color-black);
+  outline-offset: 2px;
+}
+
+@media (min-width: 768px) {
+  .all {
+    height: 369px;
+    border-radius: var(--radius-30);
+    font-size: 20px;
+  }
+}
+
+/* -0.5px keeps sub-pixel rounding from wrapping a card to the next row. */
+@media (min-width: 768px) and (max-width: 1439.98px) {
+  .list {
+    gap: var(--space-20);
+  }
+
+  .item {
+    flex-basis: calc((100% - 20px) / 2 - 0.5px);
+  }
+
+  .item:nth-child(5n + 3) {
+    flex-basis: 100%;
+  }
+}
+
+/* Layout cycle of 12 cards from Figma: rows N N W / W N N / N W N / W N N. */
+@media (min-width: 1440px) {
+  .list {
+    gap: var(--space-20);
+  }
+
+  .item {
+    flex-basis: calc((100% - 40px) * 325 / 1240 - 0.5px);
+  }
+
+  .item:nth-child(12n + 3),
+  .item:nth-child(12n + 4),
+  .item:nth-child(12n + 8),
+  .item:nth-child(12n + 10) {
+    flex-basis: calc((100% - 40px) * 590 / 1240 - 0.5px);
+  }
+}

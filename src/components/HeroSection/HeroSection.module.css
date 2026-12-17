@@ -1,0 +1,136 @@
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-20);
+  padding-top: calc(
+    var(--space-60) + var(--space-8)
+  ); /* 68px: 88 з макета мінус 20px padding хедера */
+  padding-bottom: 101px; /* 100.76: мобільний, фото → край блоку */
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  width: 100%;
+  max-width: 875px;
+  font-size: 40px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.subtitle {
+  margin: 0;
+  max-width: 326px;
+}
+
+.hero .addButton {
+  background-color: transparent;
+  color: var(--text-inverse);
+  box-shadow: inset 0 0 0 1px var(--color-white);
+}
+
+.hero .addButton:hover:not(:disabled) {
+  background-color: var(--color-white);
+  color: var(--text-primary);
+}
+
+.hero .addButton:focus-visible {
+  outline: 2px solid var(--color-gray);
+  outline-offset: 2px;
+}
+
+/* Мобільні зображення: габаритна рамка обох фото з Figma */
+.images {
+  position: relative;
+  width: 311px;
+  height: 208px;
+}
+
+.smallPicture,
+.largePicture {
+  position: absolute;
+  display: block;
+}
+
+.smallImage,
+.largeImage {
+  display: block;
+}
+
+.smallImage {
+  width: 77px;
+  height: 70px;
+  border-radius: var(--radius-15);
+}
+
+.largeImage {
+  width: 190px;
+  height: 172px;
+  border-radius: var(--radius-30);
+}
+
+.smallPicture {
+  left: 6px;
+  top: 99px;
+  transform: rotate(11deg); /* Figma -11° → CSS +11° */
+}
+
+.largePicture {
+  left: 105px;
+  top: 18px;
+  transform: rotate(-12deg); /* Figma 12° → CSS -12° */
+}
+
+@media (min-width: 768px) {
+  .hero {
+    gap: var(--space-40);
+    padding-bottom: 91px; /* 90.97: планшет */
+  }
+
+  .title {
+    font-size: 70px;
+  }
+
+  .subtitle {
+    max-width: 577px;
+  }
+
+  .images {
+    width: 501px;
+    height: 330px;
+  }
+
+  .smallImage {
+    width: 128px;
+    height: 116px;
+  }
+
+  .largeImage {
+    width: 302px;
+    height: 273px;
+  }
+
+  .smallPicture {
+    left: 10px;
+    top: 150px;
+  }
+
+  .largePicture {
+    left: 174px;
+    top: 28px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .hero {
+    padding-bottom: 82px; /* 81.97: десктоп */
+  }
+
+  .title {
+    font-size: 90px;
+  }
+}

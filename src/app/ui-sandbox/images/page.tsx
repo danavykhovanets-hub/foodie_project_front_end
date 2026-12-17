@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 
-import RecipeImage from "@/components/common/RecipeImage";
+import ContentImage from "@/components/common/ContentImage";
 import { IMAGE_SIZES } from "@/utils/images/imageSizes";
 
 import css from "./page.module.css";
@@ -25,18 +25,19 @@ export default async function ImagesSandboxPage({
   const { publicId = DEFAULT_PUBLIC_ID } = await searchParams;
 
   const cases = [
-    { title: "Cloudinary", thumb: null, thumbPublicId: publicId },
-    { title: "Seed (original)", thumb: SEED_THUMB, thumbPublicId: null },
-    { title: "No photo (placeholder)", thumb: null, thumbPublicId: null },
+    { title: "Cloudinary", src: null, publicId },
+    { title: "Seed (original)", src: SEED_THUMB, publicId: null },
+    { title: "No photo (placeholder)", src: null, publicId: null },
   ];
 
   return (
     <main className="container">
       <h1 className={css.title}>Recipe page slot (preload)</h1>
       <div className={css.pageSlot}>
-        <RecipeImage
-          thumb={null}
-          thumbPublicId={publicId}
+        <ContentImage
+          src={null}
+          publicId={publicId}
+          placeholder="recipe"
           alt="Cloudinary recipe photo"
           sizes={IMAGE_SIZES.recipePage}
           preload
@@ -46,13 +47,14 @@ export default async function ImagesSandboxPage({
 
       <h2 className={css.title}>Card slot</h2>
       <ul className={css.grid}>
-        {cases.map(({ title, thumb, thumbPublicId }) => (
+        {cases.map(({ title, src, publicId }) => (
           <li key={title}>
             <p>{title}</p>
             <div className={css.cardSlot}>
-              <RecipeImage
-                thumb={thumb}
-                thumbPublicId={thumbPublicId}
+              <ContentImage
+                src={src}
+                publicId={publicId}
+                placeholder="recipe"
                 alt={title}
                 sizes={IMAGE_SIZES.recipeCard}
                 fill
@@ -63,9 +65,10 @@ export default async function ImagesSandboxPage({
       </ul>
 
       <h2 className={css.title}>Fixed size (width / height)</h2>
-      <RecipeImage
-        thumb={null}
-        thumbPublicId={null}
+      <ContentImage
+        src={null}
+        publicId={null}
+        placeholder="recipe"
         alt="Placeholder, fixed size"
         sizes="200px"
         width={200}

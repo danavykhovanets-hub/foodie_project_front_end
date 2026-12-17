@@ -1,0 +1,121 @@
+.userInfo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+  width: 100%;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-16);
+  width: 100%;
+  padding: 30px var(--space-24);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-30);
+}
+
+.avatar {
+  position: relative;
+  width: 80px;
+  height: 80px;
+}
+
+.avatar img {
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.uploadButton {
+  --avatar-button-size: 28px;
+  --avatar-icon-size: 16px;
+
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  z-index: 1;
+}
+
+.name {
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: var(--weight-extrabold);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.stats {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  max-width: 100%;
+}
+
+.stat {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-8);
+  max-width: 100%;
+}
+
+.label {
+  flex-shrink: 0;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: var(--weight-medium);
+  color: var(--color-gray);
+}
+
+.value {
+  min-width: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: var(--weight-bold);
+  color: var(--color-dark);
+  overflow-wrap: anywhere;
+}
+
+.actionButton {
+  height: 48px;
+}
+
+@media (min-width: 768px) {
+  .card {
+    gap: var(--space-20);
+    padding: var(--space-40);
+  }
+
+  .avatar {
+    width: 120px;
+    height: 120px;
+  }
+
+  .name {
+    font-size: 20px;
+  }
+
+  .label {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .value {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .actionButton {
+    height: 56px;
+  }
+
+  .uploadButton {
+    --avatar-button-size: 38px;
+    --avatar-icon-size: 18px;
+
+    bottom: -12px;
+  }
+}

@@ -78,11 +78,6 @@
   border-radius: var(--radius-30);
 }
 
-/* In the Sign in / Sign up mockup the placeholder ("Email*") is black. */
-.outlined .input::placeholder {
-  color: var(--text-primary);
-}
-
 /* Filled, hovered and focused fields get the black outline. */
 .outlined .input:not(:placeholder-shown),
 .outlined .input:hover:not(:disabled),

@@ -1,17 +1,15 @@
 "use client";
 
 import {
-  useCallback,
   useId,
   useLayoutEffect,
-  useRef,
-  useState,
   type ChangeEvent,
   type Ref,
   type TextareaHTMLAttributes,
 } from "react";
 
 import { CharCounter } from "@/components/inputs/CharCounter";
+import { assignRef, useFieldText } from "@/components/inputs/useFieldText";
 import styles from "./Textarea.module.css";
 
 export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
@@ -22,11 +20,6 @@ export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElemen
   // Grow with the text ("Hug" height in the mockup). `rows` stays the minimum.
   autoResize?: boolean;
   wrapperClassName?: string;
-}
-
-function assignRef<T>(ref: Ref<T> | undefined, node: T | null) {
-  if (typeof ref === "function") ref(node);
-  else if (ref) ref.current = node;
 }
 
 export function Textarea({
@@ -51,30 +44,32 @@ export function Textarea({
   const errorId = `${textareaId}-error`;
   const counterId = `${textareaId}-counter`;
 
-  const innerRef = useRef<HTMLTextAreaElement | null>(null);
-  // Used only when the field is uncontrolled (no `value`).
-  const [innerLength, setInnerLength] = useState(
-    String(defaultValue ?? "").length,
+  // Current text (from `value`, or from the DOM when uncontrolled). Stays
+  // correct after form reset / new defaultValue.
+  const { fieldRef, text, sync } = useFieldText<HTMLTextAreaElement>(
+    value,
+    defaultValue,
   );
 
   const hasError = Boolean(error);
   const errorText = typeof error === "string" && error ? error : null;
   const hasLimit = maxLength !== undefined && maxLength > 0;
-  const length = value !== undefined ? String(value).length : innerLength;
 
-  const resize = useCallback(() => {
-    const node = innerRef.current;
-    if (!node || !autoResize) return;
+  // Grow with the text. Runs after React has written the new text to the DOM,
+  // for controlled (`value`) and uncontrolled (`text` from sync) fields alike.
+  useLayoutEffect(() => {
+    const node = fieldRef.current;
+    if (!node) return;
+    if (!autoResize) {
+      node.style.height = "";
+      return;
+    }
     node.style.height = "auto";
     node.style.height = `${node.scrollHeight}px`;
-  }, [autoResize]);
-
-  // Re-measure when the text changes from outside (form reset, saved draft).
-  useLayoutEffect(resize, [resize, value]);
+  }, [autoResize, text, rows, fieldRef]);
 
   const handleChange = (event: ChangeEvent<HTMLTextAreaElement>) => {
-    setInnerLength(event.target.value.length);
-    resize();
+    sync();
     onChange?.(event);
   };
 
@@ -104,7 +99,7 @@ export function Textarea({
         <textarea
           id={textareaId}
           ref={(node) => {
-            innerRef.current = node;
+            fieldRef.current = node;
             assignRef(ref, node);
           }}
           rows={rows}
@@ -128,7 +123,7 @@ export function Textarea({
         {hasLimit && (
           <CharCounter
             id={counterId}
-            current={length}
+            current={text.length}
             max={maxLength}
             invalid={hasError}
           />
