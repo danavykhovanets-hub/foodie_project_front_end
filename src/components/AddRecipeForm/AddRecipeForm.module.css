@@ -9,6 +9,23 @@
   min-width: 0;
   width: 100%;
 }
+/* Match the upload icon color to the Add Recipe design. */
+.photoColumn svg {
+  color: var(--color-gray);
+}
+
+.fieldsColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+.formContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+  width: 100%;
+}
 
 .nameGroup {
   display: flex;
@@ -17,68 +34,175 @@
   width: 100%;
 }
 
-.titleInput {
-  width: 100%;
-  padding: 0;
-  border: none;
-  background: transparent;
-  color: var(--text-primary);
-  font-family: inherit;
-  font-size: 18px;
-  font-weight: 800;
-  line-height: 24px;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-}
-
-.titleInput::placeholder,
-.descriptionInput::placeholder {
-  color: var(--color-gray);
-  opacity: 1;
-}
-
-.descriptionField {
+.recipeDetails {
   display: flex;
-  align-items: flex-start;
+  flex-direction: column;
+  gap: var(--space-20);
+  width: 100%;
+}
+
+.categoryTimeGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+}
+
+.categoryField,
+.ingredientField {
+  display: flex;
+  flex-direction: column;
   gap: var(--space-8);
-  padding-bottom: var(--space-16);
-  border-bottom: 1px solid var(--border-default);
-}
-
-.descriptionInput {
-  flex: 1;
+  width: 100%;
   min-width: 0;
-  padding: 0;
-  border: none;
-  background: transparent;
+}
+
+.fieldLabel {
+  font-weight: var(--weight-extrabold);
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: var(--letter-spacing-base);
+  text-transform: uppercase;
   color: var(--text-primary);
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 20px;
-  letter-spacing: -0.02em;
-  /* TODO: Implement auto-resizing textarea using React and scrollHeight
-   for better browser compatibility instead of field-sizing. */
-  resize: vertical;
 }
 
-.counter {
+.areaField {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  width: 100%;
+  max-width: 330px;
+}
+
+.areaField .fieldLabel {
+  font-size: 20px;
+}
+
+.areaField button[role="combobox"] > span {
+  color: var(--text-primary);
+}
+
+/* Ingredients */
+
+.ingredientsSection {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-32);
+  width: 100%;
+}
+
+.ingredientsFields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+  width: 100%;
+}
+
+.quantityField {
+  width: 100%;
+  min-width: 0;
+}
+
+.ingredientsSection .addIngredientButton {
+  height: 48px;
+  padding: 14px 20px;
+  border-color: var(--border-default);
+}
+
+.addIngredientContent {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+}
+
+.addIngredientIcon {
+  width: 20px;
+  height: 20px;
   flex-shrink: 0;
-  color: var(--color-gray);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 20px;
-  letter-spacing: -0.02em;
+  stroke: currentColor;
+  fill: none;
 }
 
-.titleInput:focus-visible,
-.descriptionInput:focus-visible {
-  outline: 1px solid var(--color-gray);
-  outline-offset: 4px;
+/* Added ingredients */
+
+.ingredientsList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-16);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.descriptionField:focus-within {
-  border-color: var(--color-black);
+.ingredientItem {
+  min-width: 0;
+  justify-self: start;
+  max-width: 100%;
+}
+
+/* Recipe preparation */
+
+.preparationSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+  width: 100%;
+}
+
+.preparationSection .preparationField {
+  gap: var(--space-32);
+  width: 100%;
+}
+
+/* Form actions */
+
+.formActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.formActions .resetButton {
+  width: 48px;
+  height: 48px;
+  padding: 14px;
+  flex-shrink: 0;
+  border-color: var(--border-default);
+}
+
+.formActions .publishButton {
+  height: 48px;
+  padding: 14px 32px;
+}
+
+.formActions .publishButton:not(:disabled):not(:hover):not(:active) {
+  background-color: var(--color-dark);
+}
+
+@media (max-width: 374px) {
+  .ingredientsList {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile overrides for shared components. */
+
+@media (max-width: 767px) {
+  .recipeDropdown > button {
+    height: 48px;
+    padding: 14px;
+  }
+
+  .recipeDropdown > button > span {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .categoryTimeGroup .cookingTime {
+    gap: var(--space-8);
+  }
 }
 
 @media (min-width: 768px) {
@@ -88,21 +212,83 @@
 
   .fieldsColumn {
     max-width: 649px;
+    gap: 80px;
+  }
+
+  .formContent {
+    gap: 60px;
   }
 
   .nameGroup {
     gap: var(--space-40);
   }
 
-  .titleInput {
-    font-size: 24px;
-    line-height: 28px;
+  .recipeDetails {
+    gap: 60px;
   }
 
-  .descriptionInput,
-  .counter {
-    font-size: 16px;
-    line-height: 24px;
+  .categoryTimeGroup {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .categoryField {
+    width: 315px;
+  }
+
+  .categoryField,
+  .ingredientField {
+    gap: var(--space-16);
+  }
+
+  .fieldLabel {
+    font-size: 20px;
+  }
+
+  .ingredientsSection {
+    gap: var(--space-40);
+  }
+
+  .ingredientsFields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+    gap: var(--space-20);
+  }
+
+  .ingredientsSection .addIngredientButton {
+    height: 56px;
+    padding: 16px 32px;
+    border-color: var(--color-dark);
+  }
+
+  .addIngredientIcon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .ingredientsList {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+  }
+
+  .preparationSection {
+    gap: 80px;
+  }
+
+  .preparationSection .preparationField {
+    gap: var(--space-40);
+  }
+
+  .formActions .resetButton {
+    width: 56px;
+    height: 56px;
+    padding: 18px;
+  }
+
+  .formActions .publishButton {
+    height: 56px;
+    padding: 16px 39px;
   }
 }
 
@@ -112,5 +298,9 @@
     grid-template-columns: 551px minmax(0, 1fr);
     align-items: start;
     gap: 80px;
+  }
+
+  .ingredientsSection .addIngredientButton {
+    border-color: var(--color-black);
   }
 }
