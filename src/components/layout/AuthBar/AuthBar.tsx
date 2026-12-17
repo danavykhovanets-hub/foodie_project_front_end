@@ -1,15 +1,18 @@
 "use client";
 
 import { Button } from "@/components/buttons/Button";
+import { useModalStore } from "@/store/modalStore";
 import css from "./AuthBar.module.css";
 
 export default function AuthBar() {
+  const openModal = useModalStore((state) => state.openModal);
+
   const handleSignIn = () => {
-    // TODO: Open SignInModal when available.
+    openModal("signIn");
   };
 
   const handleSignUp = () => {
-    // TODO: Open SignUpModal when available.
+    openModal("signUp");
   };
 
   return (

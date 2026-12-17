@@ -13,15 +13,29 @@ type RecipeImageProps = {
   alt: string;
   sizes: string;
   preload?: boolean;
+  placeholder?: Placeholder;
 } & ImageDimensions;
 
-const PLACEHOLDER_DIR = "/assets/placeholders/recipe/placeholder-recipe";
+type Placeholder = "recipe" | "category";
 
-const placeholderSrcSet = (size: "mob" | "tab" | "desk", ext: "webp" | "jpg") =>
-  `${PLACEHOLDER_DIR}-${size}.${ext} 1x, ${PLACEHOLDER_DIR}-${size}@2x.${ext} 2x`;
+const placeholderPath = (placeholder: Placeholder) =>
+  `/assets/placeholders/${placeholder}/placeholder-${placeholder}`;
+
+const placeholderSrcSet = (
+  dir: string,
+  size: "mob" | "tab" | "desk",
+  ext: "webp" | "jpg",
+) => `${dir}-${size}.${ext} 1x, ${dir}-${size}@2x.${ext} 2x`;
 
 export default function RecipeImage(props: RecipeImageProps) {
-  const { thumb, thumbPublicId, alt, sizes, preload = false } = props;
+  const {
+    thumb,
+    thumbPublicId,
+    alt,
+    sizes,
+    preload = false,
+    placeholder = "recipe",
+  } = props;
   const src = getRecipeImageSrc({ thumb, thumbPublicId });
   const dimensions = props.fill
     ? { fill: true as const }
@@ -53,6 +67,8 @@ export default function RecipeImage(props: RecipeImageProps) {
     );
   }
 
+  const dir = placeholderPath(placeholder);
+
   // Ready-made @2x / webp assets per breakpoint: served as is, bypassing
   // the Next optimizer (Vercel transformation quota).
   return (
@@ -60,25 +76,28 @@ export default function RecipeImage(props: RecipeImageProps) {
       <source
         media="(min-width: 1440px)"
         type="image/webp"
-        srcSet={placeholderSrcSet("desk", "webp")}
+        srcSet={placeholderSrcSet(dir, "desk", "webp")}
       />
       <source
         media="(min-width: 1440px)"
-        srcSet={placeholderSrcSet("desk", "jpg")}
+        srcSet={placeholderSrcSet(dir, "desk", "jpg")}
       />
       <source
         media="(min-width: 768px)"
         type="image/webp"
-        srcSet={placeholderSrcSet("tab", "webp")}
+        srcSet={placeholderSrcSet(dir, "tab", "webp")}
       />
       <source
         media="(min-width: 768px)"
-        srcSet={placeholderSrcSet("tab", "jpg")}
+        srcSet={placeholderSrcSet(dir, "tab", "jpg")}
       />
-      <source type="image/webp" srcSet={placeholderSrcSet("mob", "webp")} />
+      <source
+        type="image/webp"
+        srcSet={placeholderSrcSet(dir, "mob", "webp")}
+      />
       <img
-        src={`${PLACEHOLDER_DIR}-mob.jpg`}
-        srcSet={placeholderSrcSet("mob", "jpg")}
+        src={`${dir}-mob.jpg`}
+        srcSet={placeholderSrcSet(dir, "mob", "jpg")}
         alt={alt}
         width={props.fill ? undefined : props.width}
         height={props.fill ? undefined : props.height}

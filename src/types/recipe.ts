@@ -8,3 +8,11 @@ export interface RecipePreview {
   thumbPublicId: string | null;
   owner: Pick<UserData, "id" | "name" | "avatar">;
 }
+
+export interface Category {
+  id: string;
+  name: string;
+  description: string;
+  image?: string | null;
+  imagePublicId?: string | null;
+}

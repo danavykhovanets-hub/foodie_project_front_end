@@ -32,6 +32,7 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
           queryKey: ["currentUser"],
           queryFn: getCurrentUser,
           meta: { requiresAuth: true },
+          staleTime: 0,
         });
 
         useAuthStore.getState().setAuth(accessToken, user);

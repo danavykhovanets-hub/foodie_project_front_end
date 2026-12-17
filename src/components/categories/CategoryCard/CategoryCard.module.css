@@ -1,0 +1,98 @@
+.card {
+  position: relative;
+  display: block;
+  height: 250px;
+  overflow: hidden;
+  border-radius: var(--radius-20);
+  background-color: var(--color-black);
+  color: var(--text-inverse);
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: color-mix(in srgb, var(--color-black) 20%, transparent);
+  pointer-events: none;
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--color-black);
+  outline-offset: 2px;
+}
+
+.controls {
+  position: absolute;
+  left: var(--space-16);
+  bottom: var(--space-16);
+  z-index: var(--z-base);
+  display: flex;
+  gap: var(--space-4);
+}
+
+/* Paddings are 1px smaller than in Figma: CSS borders take layout space. */
+.chip {
+  padding: 7px 11px;
+  border: 1px solid var(--color-white);
+  border-radius: var(--radius-30);
+  background-color: color-mix(in srgb, var(--color-white) 20%, transparent);
+  font-size: 16px;
+  font-weight: var(--weight-bold);
+  line-height: 24px;
+  letter-spacing: var(--letter-spacing-base);
+  white-space: nowrap;
+}
+
+.arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border-on-inverse);
+  border-radius: var(--radius-30);
+  transition: background-color var(--transition-fast);
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+}
+
+.card:focus-visible .arrow {
+  background-color: var(--color-black);
+}
+
+@media (hover: hover) {
+  .card:hover .arrow {
+    background-color: var(--color-black);
+  }
+}
+
+@media (min-width: 768px) {
+  .card {
+    height: 369px;
+    border-radius: var(--radius-30);
+  }
+
+  .controls {
+    left: var(--space-24);
+    bottom: var(--space-24);
+  }
+
+  .chip {
+    padding: 9px 13px;
+    font-size: 20px;
+  }
+
+  .arrow {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .chip {
+    border-color: var(--border-on-inverse);
+  }
+}

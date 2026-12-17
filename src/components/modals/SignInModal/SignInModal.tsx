@@ -1,32 +1,70 @@
 "use client";
 
-import { useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import toast from "react-hot-toast";
 
 import { useModalStore, useAuthStore } from "@/store";
 import { getSafeReturnTo } from "@/lib/auth/returnTo";
+import { normalizeApiError, CurrentUserFetchError } from "@/lib/api/errors";
+
+import { login, getCurrentUser } from "@/services/authService";
 
 import { MainTitle } from "@/components/common/MainTitle";
+import { Subtitle } from "@/components/common/Subtitle";
+import { SignInForm } from "@/components/forms/SignInForm";
+
+import type { SignInFormValues } from "@/types/auth";
+
+import css from "./SignInModal.module.css";
 
 export const SignInModal = () => {
+  const queryClient = useQueryClient();
   const router = useRouter();
   const searchParams = useSearchParams();
-
-  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
 
   const openModal = useModalStore((state) => state.openModal);
   const closeModal = useModalStore((state) => state.closeModal);
 
-  useEffect(() => {
-    if (!isAuthenticated) return;
+  const { mutateAsync, isPending } = useMutation({
+    mutationKey: ["auth", "login"],
+    mutationFn: async (values: SignInFormValues) => {
+      const { accessToken } = await login({
+        ...values,
+        email: values.email.trim().toLowerCase(),
+      });
+      useAuthStore.getState().setAccessToken(accessToken);
 
-    const returnTo = getSafeReturnTo(searchParams.get("returnTo") ?? undefined);
+      let user = null;
+      try {
+        user = await queryClient.query({
+          queryKey: ["currentUser"],
+          queryFn: getCurrentUser,
+          meta: { requiresAuth: true },
+          staleTime: 0,
+        });
+      } catch (error) {
+        throw new CurrentUserFetchError(error, "signIn");
+      }
 
-    closeModal();
-    router.replace(returnTo);
+      useAuthStore.getState().setAuth(accessToken, user);
+    },
+  });
 
-    // TODO: Move redirect logic to the login mutation's onSuccess handler.
-  }, [isAuthenticated, searchParams, closeModal, router]);
+  const handleSubmit = async (values: SignInFormValues) => {
+    try {
+      await mutateAsync(values);
+
+      const returnTo = getSafeReturnTo(
+        searchParams.get("returnTo") ?? undefined,
+      );
+
+      closeModal();
+      router.replace(returnTo);
+    } catch (error) {
+      toast.error(normalizeApiError(error).message);
+    }
+  };
 
   return (
     <>
@@ -37,14 +75,19 @@ export const SignInModal = () => {
         Sign in
       </MainTitle>
 
-      {/* TODO: Implement login form. */}
+      <SignInForm onSubmit={handleSubmit} isPending={isPending} />
 
-      <p>
+      <Subtitle className={css.subtitleModal}>
         Don&apos;t have an account?
-        <button type="button" onClick={() => openModal("signUp")}>
+        <button
+          className={css.button}
+          type="button"
+          disabled={isPending}
+          onClick={() => openModal("signUp")}
+        >
           Create an account
         </button>
-      </p>
+      </Subtitle>
     </>
   );
 };
