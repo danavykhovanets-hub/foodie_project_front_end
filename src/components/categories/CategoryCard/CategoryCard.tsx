@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import RecipeImage from "@/components/common/RecipeImage";
+import ContentImage from "@/components/common/ContentImage";
 import { IMAGE_SIZES } from "@/utils/images/imageSizes";
 
 import type { Category } from "@/types/recipe";
@@ -16,9 +16,9 @@ export default function CategoryCard({ category }: CategoryCardProps) {
 
   return (
     <Link href={`/category/${id}`} className={css.card}>
-      <RecipeImage
-        thumb={image ?? null}
-        thumbPublicId={imagePublicId ?? null}
+      <ContentImage
+        src={image ?? null}
+        publicId={imagePublicId ?? null}
         alt=""
         fill
         sizes={IMAGE_SIZES.categoryCard}

@@ -1,4 +1,4 @@
-// `sizes` for <RecipeImage>. Widths are the slot maximums from the layout
+// `sizes` for <ContentImage>. Widths are the slot maximums from the layout
 // (card 343px, recipe page photo 704px); below 375px the layout is fluid
 // inside the 16px container padding.
 export const IMAGE_SIZES = {
