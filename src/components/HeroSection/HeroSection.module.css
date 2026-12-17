@@ -93,13 +93,13 @@
   .smallImage {
     width: 128px;
     height: 116px;
-    border-radius: 15px; /* або токен --radius-15, якщо є */
+    border-radius: var(--radius-15);
   }
 
   .largeImage {
     width: 302px;
     height: 273px;
-    border-radius: 30px; /* або токен --radius-30, якщо є */
+    border-radius: var(--radius-30);
   }
 
   .smallPicture {
