@@ -1,0 +1,99 @@
+.card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.imageWrapper {
+  position: relative;
+  flex-shrink: 0;
+  width: 75px;
+  height: 75px;
+  overflow: hidden;
+  border: 1px solid var(--border-default);
+  border-radius: 15px;
+}
+
+.image {
+  object-fit: contain;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  font-weight: var(--weight-medium);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: var(--letter-spacing-base);
+  overflow-wrap: anywhere;
+}
+
+.name {
+  color: var(--text-primary);
+}
+
+.quantity {
+  color: var(--color-gray);
+}
+
+.card:has(.removeButton) {
+  padding-right: 22px;
+}
+
+.removeButton {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.removeIcon {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+}
+
+.removeButton:hover {
+  color: var(--color-gray);
+}
+
+.removeButton:focus-visible {
+  outline: 1px solid var(--color-black);
+  outline-offset: 3px;
+}
+
+@media (min-width: 768px) {
+  .card {
+    gap: 14px;
+  }
+
+  .imageWrapper {
+    width: 90px;
+    height: 90px;
+  }
+
+  .text {
+    gap: 4px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .card:has(.removeButton) {
+    padding-right: 19px;
+  }
+}
