@@ -11,7 +11,10 @@ import { Textarea } from "@/components/inputs/Textarea";
 import { Stepper } from "@/components/inputs/Stepper";
 import { Button } from "@/components/buttons/Button";
 import { IconButton } from "@/components/buttons/IconButton";
+
 import { ingredientsQueryOptions } from "@/services/ingredientsService";
+import { categoriesQueryOptions } from "@/services/filtersService";
+import { areasQueryOptions } from "@/services/areasService";
 
 import css from "./AddRecipeForm.module.css";
 
@@ -48,33 +51,34 @@ const initialValues: AddRecipeFormValues = {
   preparation: "",
 };
 
-// TODO: Replace mock categories with data from the API.
-const categoryOptions = [
-  { value: "beef", label: "Beef" },
-  { value: "breakfast", label: "Breakfast" },
-  { value: "desserts", label: "Desserts" },
-  { value: "lamb", label: "Lamb" },
-  { value: "miscellaneous", label: "Miscellaneous" },
-  { value: "pasta", label: "Pasta" },
-  { value: "pork", label: "Pork" },
-  { value: "seafood", label: "Seafood" },
-  { value: "side", label: "Side" },
-  { value: "starter", label: "Starter" },
-];
-
-// TODO: Replace mock areas with data from the API.
-const areaOptions = [
-  { value: "europe", label: "Europe" },
-  { value: "asia", label: "Asia" },
-  { value: "africa", label: "Africa" },
-];
-
 export default function AddRecipeForm() {
+  const {
+    data: categories = [],
+    isPending: isCategoriesPending,
+    isError: isCategoriesError,
+  } = useQuery(categoriesQueryOptions);
+
+  const {
+    data: areas = [],
+    isPending: isAreasPending,
+    isError: isAreasError,
+  } = useQuery(areasQueryOptions);
+
   const {
     data: ingredients = [],
     isPending: isIngredientsPending,
     isError: isIngredientsError,
   } = useQuery(ingredientsQueryOptions);
+
+  const categoryOptions = categories.map((category) => ({
+    value: category.id,
+    label: category.name,
+  }));
+
+  const areaOptions = areas.map((area) => ({
+    value: area.id,
+    label: area.name,
+  }));
 
   const ingredientOptions = ingredients.map((ingredient) => ({
     value: ingredient.id,
@@ -181,9 +185,19 @@ export default function AddRecipeForm() {
                         options={categoryOptions}
                         value={values.category}
                         onChange={(value) => setFieldValue("category", value)}
-                        placeholder="Select a category"
+                        placeholder={
+                          isCategoriesPending
+                            ? "Loading categories..."
+                            : isCategoriesError
+                              ? "Failed to load categories"
+                              : "Select a category"
+                        }
                         className={css.recipeDropdown}
-                        disabled={isSubmitting}
+                        disabled={
+                          isSubmitting ||
+                          isCategoriesPending ||
+                          isCategoriesError
+                        }
                       />
                     </div>
 
@@ -211,8 +225,14 @@ export default function AddRecipeForm() {
                       options={areaOptions}
                       value={values.area}
                       onChange={(value) => setFieldValue("area", value)}
-                      placeholder="Area"
-                      disabled={isSubmitting}
+                      placeholder={
+                        isAreasPending
+                          ? "Loading areas..."
+                          : isAreasError
+                            ? "Failed to load areas"
+                            : "Area"
+                      }
+                      disabled={isSubmitting || isAreasPending || isAreasError}
                     />
                   </div>
 
