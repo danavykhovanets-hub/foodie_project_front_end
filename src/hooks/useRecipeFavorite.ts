@@ -10,7 +10,7 @@ export function useRecipeFavorite(recipeId: string) {
   const openModal = useModalStore((state) => state.openModal);
   const client = useQueryClient();
   const isFavorite = useAuthStore(
-    (state) => state.user?.favoriteIds.includes(recipeId) ?? false,
+    (state) => state.user?.favoriteIds?.includes(recipeId) ?? false,
   );
 
   const mutation = useMutation({
@@ -26,7 +26,7 @@ export function useRecipeFavorite(recipeId: string) {
       const { user } = useAuthStore.getState();
       if (!user || user.id !== userId) return;
 
-      const favoriteIds = user.favoriteIds.filter((id) => id !== recipeId);
+    const favoriteIds = (user.favoriteIds ?? []).filter((id) => id !== recipeId);
       if (result !== "removed") favoriteIds.push(recipeId);
       const updatedUser = {
         ...user,
