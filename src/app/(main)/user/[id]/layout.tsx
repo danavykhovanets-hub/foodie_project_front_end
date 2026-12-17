@@ -31,7 +31,7 @@ export default async function ProfileLayout({
 
       <div className={css.profileContent}>
         <div className={css.userInfo}>
-          <UserInfo />
+          <UserInfo profileId={id} />
         </div>
 
         <div className={css.tabsContent}>
