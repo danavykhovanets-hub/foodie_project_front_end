@@ -119,7 +119,7 @@ export default function UserInfo({ profileId }: UserInfoProps) {
 
       if (!currentUser || currentUser.id !== currentUserId) return;
 
-      const followingIds = currentUser.followingIds.filter(
+      const followingIds = (currentUser.followingIds ?? []).filter(
         (id) => id !== profileId,
       );
 
