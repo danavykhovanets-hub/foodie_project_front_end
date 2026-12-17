@@ -5,15 +5,18 @@ import {
   useState,
   type ChangeEvent,
   type InputHTMLAttributes,
+  type Ref,
 } from "react";
 
 import { IconButton } from "@/components/buttons/IconButton";
 import { CharCounter } from "@/components/inputs/CharCounter";
+import { assignRef, useFieldText } from "@/components/inputs/useFieldText";
 import styles from "./Input.module.css";
 
 export type InputVariant = "outlined" | "underline" | "title";
 
 export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
+  ref?: Ref<HTMLInputElement>;
   // Caption above the field (Add recipe sections). Sign in / Sign up have none.
   label?: string;
   // outlined: rounded field from Sign in / Sign up;
@@ -29,6 +32,7 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
 }
 
 export function Input({
+  ref,
   label,
   variant = "outlined",
   error,
@@ -51,19 +55,19 @@ export function Input({
   const counterId = `${inputId}-counter`;
 
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
-  // Used only when the field is uncontrolled (no `value`).
-  const [innerLength, setInnerLength] = useState(
-    String(defaultValue ?? "").length,
+  // Text for the counter; stays correct after form reset / new defaultValue.
+  const { fieldRef, text, sync } = useFieldText<HTMLInputElement>(
+    value,
+    defaultValue,
   );
 
   const isPassword = type === "password";
   const hasError = Boolean(error);
   const errorText = typeof error === "string" && error ? error : null;
   const withCounter = showCounter && maxLength !== undefined && maxLength > 0;
-  const length = value !== undefined ? String(value).length : innerLength;
 
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
-    setInnerLength(event.target.value.length);
+    sync();
     onChange?.(event);
   };
 
@@ -93,6 +97,10 @@ export function Input({
       <div className={styles.control}>
         <input
           id={inputId}
+          ref={(node) => {
+            fieldRef.current = node;
+            assignRef(ref, node);
+          }}
           type={isPassword && isPasswordVisible ? "text" : type}
           className={[styles.input, className].filter(Boolean).join(" ")}
           disabled={disabled}
@@ -108,7 +116,7 @@ export function Input({
         {withCounter && (
           <CharCounter
             id={counterId}
-            current={length}
+            current={text.length}
             max={maxLength}
             invalid={hasError}
             className={styles.counter}
