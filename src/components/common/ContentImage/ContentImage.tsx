@@ -3,17 +3,17 @@ import Image from "next/image";
 import CloudinaryImage, {
   type ImageDimensions,
 } from "@/components/common/CloudinaryImage";
-import { getRecipeImageSrc } from "@/utils/images/getRecipeImageSrc";
+import { getImageSrc } from "@/utils/images/getImageSrc";
 
-import css from "./RecipeImage.module.css";
+import css from "./ContentImage.module.css";
 
-type RecipeImageProps = {
-  thumb: string | null;
-  thumbPublicId: string | null;
+type ContentImageProps = {
+  src: string | null;
+  publicId: string | null;
   alt: string;
   sizes: string;
   preload?: boolean;
-  placeholder?: Placeholder;
+  placeholder: Placeholder;
 } & ImageDimensions;
 
 type Placeholder = "recipe" | "category";
@@ -27,24 +27,17 @@ const placeholderSrcSet = (
   ext: "webp" | "jpg",
 ) => `${dir}-${size}.${ext} 1x, ${dir}-${size}@2x.${ext} 2x`;
 
-export default function RecipeImage(props: RecipeImageProps) {
-  const {
-    thumb,
-    thumbPublicId,
-    alt,
-    sizes,
-    preload = false,
-    placeholder = "recipe",
-  } = props;
-  const src = getRecipeImageSrc({ thumb, thumbPublicId });
+export default function ContentImage(props: ContentImageProps) {
+  const { src, publicId, alt, sizes, preload = false, placeholder } = props;
+  const source = getImageSrc({ src, publicId });
   const dimensions = props.fill
     ? { fill: true as const }
     : { width: props.width, height: props.height };
 
-  if (src.kind === "cloudinary") {
+  if (source.kind === "cloudinary") {
     return (
       <CloudinaryImage
-        publicId={src.publicId}
+        publicId={source.publicId}
         alt={alt}
         sizes={sizes}
         preload={preload}
@@ -53,10 +46,10 @@ export default function RecipeImage(props: RecipeImageProps) {
     );
   }
 
-  if (src.kind === "original") {
+  if (source.kind === "original") {
     return (
       <Image
-        src={src.url}
+        src={source.url}
         alt={alt}
         sizes={sizes}
         preload={preload}

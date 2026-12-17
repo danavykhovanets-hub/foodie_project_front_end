@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
-import RecipeImage from "@/components/common/RecipeImage";
+import ContentImage from "@/components/common/ContentImage";
 import { IMAGE_SIZES } from "@/utils/images/imageSizes";
 import { IconButton } from "@/components/buttons/IconButton";
 import { useRecipeFavorite } from "@/hooks/useRecipeFavorite";
@@ -48,9 +48,10 @@ export default function RecipeCard({ recipe }: { recipe: RecipePreview }) {
           className={css.photo}
           onErrorCapture={() => setFailedPhoto(photoKey)}
         >
-          <RecipeImage
-            thumb={showPlaceholder ? null : thumb}
-            thumbPublicId={showPlaceholder ? null : thumbPublicId}
+          <ContentImage
+            src={showPlaceholder ? null : thumb}
+            publicId={showPlaceholder ? null : thumbPublicId}
+            placeholder="recipe"
             alt=""
             sizes={IMAGE_SIZES.recipeCard}
             fill
