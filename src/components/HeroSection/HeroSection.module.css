@@ -2,11 +2,11 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-40);
+  gap: var(--space-20);
   padding-top: calc(
     var(--space-60) + var(--space-8)
   ); /* 68px: 88 з макета мінус 20px padding хедера */
-  padding-bottom: var(--space-80); /* ≈82px: зображення → край блоку */
+  padding-bottom: 101px; /* 100.76: мобільний, фото → край блоку */
   text-align: center;
 }
 
@@ -14,7 +14,7 @@
   margin: 0;
   width: 100%;
   max-width: 875px;
-  font-size: 90px;
+  font-size: 40px;
   line-height: 1;
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -24,7 +24,7 @@
 
 .subtitle {
   margin: 0;
-  max-width: 600px;
+  max-width: 326px;
 }
 
 .hero .addButton {
@@ -43,10 +43,11 @@
   outline-offset: 2px;
 }
 
+/* Мобільні зображення: габаритна рамка обох фото з Figma */
 .images {
   position: relative;
-  width: 280px;
-  height: 200px; /* мобільна: тимчасова прикидка, зніми з Figma */
+  width: 311px;
+  height: 208px;
 }
 
 .smallPicture,
@@ -58,33 +59,46 @@
 .smallImage,
 .largeImage {
   display: block;
-  height: auto;
 }
 
 .smallImage {
   width: 77px;
-  border-radius: 8px; /* мобільне: з Figma */
+  height: 70px;
+  border-radius: var(--radius-15);
 }
 
 .largeImage {
   width: 190px;
-  border-radius: 20px; /* мобільне: з Figma */
+  height: 172px;
+  border-radius: var(--radius-30);
 }
 
-/* мобільні позиції: прикидки */
 .smallPicture {
-  left: 0;
-  top: 100px;
-  transform: rotate(11deg);
+  left: 6px;
+  top: 99px;
+  transform: rotate(11deg); /* Figma -11° → CSS +11° */
 }
 
 .largePicture {
-  left: 90px;
-  top: 0;
-  transform: rotate(-12deg);
+  left: 105px;
+  top: 18px;
+  transform: rotate(-12deg); /* Figma 12° → CSS -12° */
 }
 
 @media (min-width: 768px) {
+  .hero {
+    gap: var(--space-40);
+    padding-bottom: 91px; /* 90.97: планшет */
+  }
+
+  .title {
+    font-size: 70px;
+  }
+
+  .subtitle {
+    max-width: 577px;
+  }
+
   .images {
     width: 501px;
     height: 330px;
@@ -93,24 +107,30 @@
   .smallImage {
     width: 128px;
     height: 116px;
-    border-radius: 15px; /* або токен --radius-15, якщо є */
   }
 
   .largeImage {
     width: 302px;
     height: 273px;
-    border-radius: 30px; /* або токен --radius-30, якщо є */
   }
 
   .smallPicture {
     left: 10px;
     top: 150px;
-    transform: rotate(11deg); /* Figma -11° → CSS +11° */
   }
 
   .largePicture {
     left: 174px;
     top: 28px;
-    transform: rotate(-12deg); /* Figma 12° → CSS -12° */
+  }
+}
+
+@media (min-width: 1280px) {
+  .hero {
+    padding-bottom: 82px; /* 81.97: десктоп */
+  }
+
+  .title {
+    font-size: 90px;
   }
 }
