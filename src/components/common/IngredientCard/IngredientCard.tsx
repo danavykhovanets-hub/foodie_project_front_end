@@ -58,5 +58,3 @@ export function IngredientCard({
     </div>
   );
 }
-// TODO: Verify next.config.ts remotePatterns configuration for external
-// ingredient images when integrating the backend API.
