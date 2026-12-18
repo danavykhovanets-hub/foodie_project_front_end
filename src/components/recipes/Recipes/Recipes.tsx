@@ -26,7 +26,6 @@ import type { RecipesQuery } from "@/types/recipe";
 
 import css from "./Recipes.module.css";
 
-const ALL_CATEGORIES = "all";
 // Backend RECIPES_MAX_PAGE: a larger page is rejected with 400.
 const MAX_PAGE = 10000;
 
@@ -61,20 +60,17 @@ export default function Recipes({ category }: RecipesProps) {
   const searchParams = useSearchParams();
   const sectionRef = useRef<HTMLElement>(null);
 
-  const isAll = category === ALL_CATEGORIES;
   const ingredientId = searchParams.get("ingredientId") ?? "";
   const areaId = searchParams.get("areaId") ?? "";
   const page = parsePage(searchParams.get("page"));
   const limit = useMedia("(min-width: 768px)") ? 12 : 8;
 
   const categories = useQuery(categoriesQueryOptions);
-  const currentCategory = isAll
-    ? undefined
-    : categories.data?.find(({ id }) => id === category);
-  const isUnknownCategory = !isAll && categories.isSuccess && !currentCategory;
+  const currentCategory = categories.data?.find(({ id }) => id === category);
+  const isUnknownCategory = categories.isSuccess && !currentCategory;
 
   const query: RecipesQuery = {
-    categoryId: isAll ? undefined : category,
+    categoryId: category,
     ingredientId: ingredientId || undefined,
     areaId: areaId || undefined,
     page,
@@ -87,7 +83,7 @@ export default function Recipes({ category }: RecipesProps) {
     placeholderData: keepPreviousData,
     // Wait for the categories so a broken id is caught before the backend
     // answers it with a toast-worthy 400 "Validation failed".
-    enabled: isAll || categories.isError || Boolean(currentCategory),
+    enabled: categories.isError || Boolean(currentCategory),
   });
 
   const recipesError = recipes.error ? normalizeApiError(recipes.error) : null;
@@ -146,8 +142,6 @@ export default function Recipes({ category }: RecipesProps) {
     sectionRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const title = isAll ? "All categories" : currentCategory?.name;
-
   const renderResults = () => {
     if (recipes.isPending) {
       // TODO(Loader): replace with the shared Loader component.
@@ -190,7 +184,7 @@ export default function Recipes({ category }: RecipesProps) {
           </svg>
           Back
         </Link>
-        {title && <MainTitle>{title}</MainTitle>}
+        {currentCategory && <MainTitle>{currentCategory.name}</MainTitle>}
         {currentCategory && (
           <Subtitle className={css.subtitle}>
             {currentCategory.description}
