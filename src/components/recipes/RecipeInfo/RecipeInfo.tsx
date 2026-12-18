@@ -9,6 +9,7 @@ import Breadcrumbs from "@/components/common/Breadcrumbs/Breadcrumbs";
 import ContentImage from "@/components/common/ContentImage";
 import EmptyState from "@/components/common/EmptyState/EmptyState";
 import ErrorState from "@/components/common/ErrorState/ErrorState";
+import { Loader } from "@/components/layout/Loader";
 import RecipeIngredients from "@/components/recipes/RecipeIngredients/RecipeIngredients";
 import RecipeMainInfo from "@/components/recipes/RecipeMainInfo/RecipeMainInfo";
 import RecipePreparation from "@/components/recipes/RecipePreparation/RecipePreparation";
@@ -42,8 +43,7 @@ export default function RecipeInfo({ id }: { id: string }) {
   }, [error, isNotFound]);
 
   if (isPending) {
-    // TODO(Loader): replace with the shared Loader component.
-    return <p role="status">Loading…</p>;
+    return <Loader position="section" />;
   }
 
   if (!recipe) {

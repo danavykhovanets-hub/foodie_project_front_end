@@ -8,6 +8,7 @@ import CategoryList from "@/components/categories/CategoryList";
 import ErrorState from "@/components/common/ErrorState/ErrorState";
 import { MainTitle } from "@/components/common/MainTitle";
 import { Subtitle } from "@/components/common/Subtitle";
+import { Loader } from "@/components/layout/Loader";
 import { ERROR_MESSAGES } from "@/constants/errorMessages";
 import { useHashScroll } from "@/hooks/useHashScroll";
 import { normalizeApiError } from "@/lib/api/errors";
@@ -39,8 +40,7 @@ export default function Categories() {
         </Subtitle>
       </div>
 
-      {/* TODO(Loader): replace with the shared Loader component. */}
-      {isPending && <p>Loading…</p>}
+      {isPending && <Loader position="section" />}
       {isError && !data && (
         <ErrorState
           message={ERROR_MESSAGES.CATEGORIES_LOAD_FAILED}

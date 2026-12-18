@@ -59,7 +59,9 @@ export default function RecipeFilters({
         ]}
         value={ingredientId || null}
         onChange={(value) => onChange("ingredientId", value)}
-        placeholder="Ingredients"
+        placeholder={
+          ingredients.isPending ? "Loading ingredients..." : "Ingredients"
+        }
         disabled={ingredients.isPending}
         aria-label="Filter by ingredient"
       />
@@ -71,7 +73,7 @@ export default function RecipeFilters({
         ]}
         value={areaId || null}
         onChange={(value) => onChange("areaId", value)}
-        placeholder="Area"
+        placeholder={areas.isPending ? "Loading areas..." : "Area"}
         disabled={areas.isPending}
         aria-label="Filter by area"
       />

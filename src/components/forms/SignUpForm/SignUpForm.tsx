@@ -76,6 +76,7 @@ export const SignUpForm = ({ onSubmit, isPending }: SignUpFormProps) => {
               !values.password ||
               !isValid
             }
+            isLoading={isPending}
           >
             {isPending ? "Creating your account..." : "Create"}
           </Button>

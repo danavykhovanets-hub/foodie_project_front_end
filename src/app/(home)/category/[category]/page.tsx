@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 
+import { Loader } from "@/components/layout/Loader";
 import Recipes from "@/components/recipes/Recipes/Recipes";
 
 export default async function CategoryPage({
@@ -8,7 +9,7 @@ export default async function CategoryPage({
   const { category } = await params;
 
   return (
-    <Suspense>
+    <Suspense fallback={<Loader position="fixed" label="Loading category" />}>
       <Recipes category={category} />
     </Suspense>
   );
