@@ -11,6 +11,7 @@ import {
   resetUserSession,
 } from "@/services/authService";
 import { useAuthStore } from "@/store/authStore";
+import { Loader } from "@/components/layout/Loader";
 
 interface AuthProviderProps {
   children: ReactNode;
@@ -50,7 +51,7 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
   }, [queryClient]);
 
   if (!isSessionReady) {
-    return null;
+    return <Loader position="fixed" label="Loading your session" />;
   }
 
   return children;

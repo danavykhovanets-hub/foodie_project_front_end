@@ -35,9 +35,14 @@ export default function RecipePreparation({
         grayBordered={!isFavorite}
         darkGrayBordered={isFavorite}
         disabled={isPending}
+        isLoading={isPending}
         onClick={toggleFavorite}
       >
-        {isFavorite ? "Remove from favorites" : "Add to favorites"}
+        {isPending
+          ? "Updating favorites..."
+          : isFavorite
+            ? "Remove from favorites"
+            : "Add to favorites"}
       </Button>
     </div>
   );
