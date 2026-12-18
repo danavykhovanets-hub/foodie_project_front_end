@@ -5,18 +5,6 @@
   width: 100%;
 }
 
-.visuallyHidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  border: 0;
-}
-
 .dropzone {
   position: relative;
   display: flex;
@@ -51,13 +39,13 @@
 }
 
 .dragOver,
-.visuallyHidden:focus-visible + .dropzone {
+.fileInput:focus-visible + .dropzone {
   border-color: var(--color-black);
 }
 
 /* No border with a photo, so drag-over and focus are shown with an outline. */
 .hasPhoto.dragOver,
-.visuallyHidden:focus-visible + .hasPhoto {
+.fileInput:focus-visible + .hasPhoto {
   outline: 2px solid var(--color-black);
   outline-offset: 2px;
 }
