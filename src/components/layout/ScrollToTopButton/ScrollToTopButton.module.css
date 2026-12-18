@@ -1,0 +1,49 @@
+.wrapper {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: calc(var(--z-base) + 1);
+
+  --button-width: 36px;
+  --button-height: 36px;
+  --button-padding: 10px;
+  --icon-width: 16px;
+  --icon-height: 16px;
+
+  transition:
+    opacity var(--transition-fast),
+    visibility 0s;
+}
+
+.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--transition-fast),
+    visibility 0s linear var(--transition-fast);
+}
+
+.wrapper svg {
+  transform: rotate(90deg);
+}
+
+@media (min-width: 768px) {
+  .wrapper {
+    right: 32px;
+    bottom: 32px;
+
+    --button-width: 42px;
+    --button-height: 42px;
+    --button-padding: 12px;
+    --icon-width: 18px;
+    --icon-height: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wrapper,
+  .hidden {
+    transition: none;
+  }
+}

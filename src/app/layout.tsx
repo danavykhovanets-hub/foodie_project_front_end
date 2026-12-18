@@ -5,6 +5,7 @@ import Providers from "@/lib/providers/Providers";
 import "./globals.css";
 
 import { Modal } from "@/components/modals/Modal";
+import ScrollToTopButton from "@/components/layout/ScrollToTopButton/ScrollToTopButton";
 
 // Mulish is a variable font: every weight from the design comes in one file.
 const mulish = localFont({
@@ -32,10 +33,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     // it sees the old offset and stops below the Header.
     <html lang="en" className={mulish.variable} data-scroll-behavior="smooth">
       <body>
+        <div id="page-top" tabIndex={-1} style={{ outline: "none" }} />
         <Providers>
           {children}
           <Modal />
         </Providers>
+        <ScrollToTopButton />
       </body>
     </html>
   );
