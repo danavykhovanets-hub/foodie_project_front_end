@@ -122,6 +122,25 @@
   border-radius: 4px;
 }
 
+@media (max-width: 767px) {
+  .userBar {
+    flex-shrink: 1;
+    min-width: 0;
+  }
+
+  .profileButton {
+    max-width: 100%;
+  }
+
+  .userInfo {
+    min-width: 0;
+  }
+
+  .userName {
+    min-width: 0;
+  }
+}
+
 @media (min-width: 768px) {
   .avatar {
     width: 50px;
