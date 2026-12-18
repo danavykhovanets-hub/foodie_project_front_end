@@ -20,6 +20,7 @@ import {
 import { Button } from "@/components/buttons/Button";
 import { IconButton } from "@/components/buttons/IconButton";
 import ErrorState from "@/components/common/ErrorState/ErrorState";
+import { Loader } from "@/components/layout/Loader";
 
 import type { UserData } from "@/types/user";
 
@@ -171,7 +172,7 @@ export default function UserInfo({ profileId }: UserInfoProps) {
   }
 
   if (isPending) {
-    return <p>Loading profile...</p>;
+    return <Loader position="section" label="Loading profile" />;
   }
 
   if (!user) {
@@ -224,6 +225,7 @@ export default function UserInfo({ profileId }: UserInfoProps) {
                 iconHeight="var(--avatar-icon-size)"
                 padding={0}
                 disabled={avatarMutation.isPending}
+                isLoading={avatarMutation.isPending}
                 onClick={() => fileInputRef.current?.click()}
               />
             </>
@@ -277,9 +279,16 @@ export default function UserInfo({ profileId }: UserInfoProps) {
           fullWidth
           className={css.actionButton}
           disabled={followMutation.isPending}
+          isLoading={followMutation.isPending}
           onClick={() => followMutation.mutate(isFollowing)}
         >
-          {isFollowing ? "Unfollow" : "Follow"}
+          {followMutation.isPending
+            ? isFollowing
+              ? "Unfollowing..."
+              : "Following..."
+            : isFollowing
+              ? "Unfollow"
+              : "Follow"}
         </Button>
       )}
     </div>

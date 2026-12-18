@@ -179,7 +179,8 @@ export default function PhotoUpload({
         id={inputId}
         type="file"
         accept={ALLOWED_IMAGE_TYPES.join(",")}
-        className={css.visuallyHidden}
+        // Hidden by the global class; css.fileInput is the hook for the focus styles.
+        className={`visually-hidden ${css.fileInput}`}
         disabled={disabled}
         // Both labels point at this input; an explicit name avoids reading their text twice.
         aria-label={src ? "Upload another photo" : "Upload a photo"}

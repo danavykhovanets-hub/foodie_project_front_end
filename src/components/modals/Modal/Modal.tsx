@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { useIsMutating } from "@tanstack/react-query";
 
@@ -16,6 +16,7 @@ import { LogOutModal } from "../LogOutModal";
 export const Modal = () => {
   const activeModal = useModalStore((state) => state.activeModal);
   const closeModal = useModalStore((state) => state.closeModal);
+  const isMouseDownOnBackdrop = useRef(false);
 
   const isAuthMutationPending = useIsMutating({ mutationKey: ["auth"] }) > 0;
   const isAuthModalPending =
@@ -41,10 +42,21 @@ export const Modal = () => {
     };
   }, [activeModal, closeModal, isAuthModalPending]);
 
-  const handleBackdropClick = (event: React.MouseEvent<HTMLDivElement>) => {
-    if (event.target === event.currentTarget && !isAuthModalPending) {
+  const handleBackdropMouseDown = (event: React.MouseEvent<HTMLDivElement>) => {
+    isMouseDownOnBackdrop.current =
+      event.button === 0 && event.target === event.currentTarget;
+  };
+
+  const handleBackdropMouseUp = (event: React.MouseEvent<HTMLDivElement>) => {
+    if (
+      event.button === 0 &&
+      isMouseDownOnBackdrop.current &&
+      event.target === event.currentTarget &&
+      !isAuthModalPending
+    ) {
       closeModal();
     }
+    isMouseDownOnBackdrop.current = false;
   };
 
   if (!activeModal) return null;
@@ -66,7 +78,8 @@ export const Modal = () => {
       className={css.backdrop}
       role="dialog"
       aria-modal="true"
-      onClick={handleBackdropClick}
+      onMouseDown={handleBackdropMouseDown}
+      onMouseUp={handleBackdropMouseUp}
     >
       <div className={`${css.modal} ${modalSizes[activeModal]}`}>
         <IconButton

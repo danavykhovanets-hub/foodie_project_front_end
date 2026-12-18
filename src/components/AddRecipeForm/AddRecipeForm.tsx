@@ -15,6 +15,7 @@ import { Textarea } from "@/components/inputs/Textarea";
 import { Stepper } from "@/components/inputs/Stepper";
 import { Button } from "@/components/buttons/Button";
 import { IconButton } from "@/components/buttons/IconButton";
+import { Loader } from "@/components/layout/Loader";
 
 import { normalizeApiError } from "@/lib/api";
 import { ingredientsQueryOptions } from "@/services/ingredientsService";
@@ -134,6 +135,10 @@ function AddRecipeFormContent() {
     isPending: isIngredientsPending,
     isError: isIngredientsError,
   } = useQuery(ingredientsQueryOptions);
+
+  if (isCategoriesPending || isAreasPending || isIngredientsPending) {
+    return <Loader position="section" label="Loading recipe form options" />;
+  }
 
   const categoryOptions = categories.map((category) => ({
     value: category.id,
@@ -359,7 +364,7 @@ function AddRecipeFormContent() {
                       }}
                       min={1}
                       max={600}
-                      step={10}
+                      step={1}
                       unit="min"
                       className={css.cookingTime}
                       error={touched.time ? errors.time : undefined}
@@ -531,6 +536,7 @@ function AddRecipeFormContent() {
                     variant="primary"
                     className={css.publishButton}
                     disabled={isFormDisabled}
+                    isLoading={createRecipeMutation.isPending}
                   >
                     {isFormDisabled ? "Publishing..." : "Publish"}
                   </Button>

@@ -16,6 +16,7 @@ export interface ButtonProps extends Omit<
   darkGrayBordered?: boolean;
   fullWidth?: boolean;
   disabled?: boolean;
+  isLoading?: boolean;
   type?: "button" | "submit" | "reset";
 }
 
@@ -31,12 +32,13 @@ export function Button({
   darkGrayBordered = false,
   fullWidth = false,
   disabled = false,
+  isLoading = false,
   type = "button",
   className = "",
   style,
   ...rest
 }: ButtonProps) {
-  const isDisabled = disabled || variant === "muted";
+  const isDisabled = disabled || isLoading || variant === "muted";
   const hasCustomSurface = grayBordered || darkGrayBordered;
 
   // Apply base or custom surface class
@@ -57,6 +59,7 @@ export function Button({
     <button
       type={type}
       disabled={isDisabled}
+      aria-busy={isLoading || undefined}
       className={combinedClassName}
       style={{ width: resolvedWidth, ...style }}
       {...rest}

@@ -66,6 +66,7 @@ export const LogOutModal = () => {
         className={css.primaryBtnModal}
         onClick={handleLogout}
         disabled={isPending}
+        isLoading={isPending}
       >
         {buttonText}
       </Button>

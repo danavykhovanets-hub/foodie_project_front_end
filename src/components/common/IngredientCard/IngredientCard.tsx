@@ -26,14 +26,16 @@ export function IngredientCard({
     <div className={css.card}>
       {hasImage && image && (
         <div className={css.imageWrapper}>
-          <Image
-            src={image}
-            alt={name}
-            fill
-            sizes="(max-width: 767px) 75px, 90px"
-            className={css.image}
-            onError={() => setFailedImage(image)}
-          />
+          <div className={css.imageContent}>
+            <Image
+              src={image}
+              alt={name}
+              fill
+              sizes="(max-width: 767px) 55px, 60px"
+              className={css.image}
+              onError={() => setFailedImage(image)}
+            />
+          </div>
         </div>
       )}
 

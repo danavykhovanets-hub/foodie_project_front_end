@@ -241,3 +241,17 @@ h4 {
     padding: 0 80px;
   }
 }
+
+/* Hidden on screen but still read by screen readers
+   (and still focusable, e.g. a styled file input). */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
