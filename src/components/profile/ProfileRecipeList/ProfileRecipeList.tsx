@@ -1,0 +1,125 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+
+import RecipePreview from "@/components/profile/RecipePreview/RecipePreview";
+import Pagination from "@/components/common/Pagination/Pagination";
+import EmptyState from "@/components/common/EmptyState/EmptyState";
+import ErrorState from "@/components/common/ErrorState/ErrorState";
+
+import {
+  useProfileRecipes,
+  type ProfileRecipeTab,
+} from "@/hooks/useProfileRecipes";
+
+import { useRemoveProfileRecipe } from "@/hooks/useRemoveProfileRecipe";
+
+import css from "./ProfileRecipeList.module.css";
+
+type ProfileRecipeListProps = {
+  profileId: string;
+  tab: ProfileRecipeTab;
+};
+
+export default function ProfileRecipeList({
+  profileId,
+  tab,
+}: ProfileRecipeListProps) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  const listRef = useRef<HTMLDivElement>(null);
+
+  const pageParam = Number(searchParams.get("page"));
+
+  const page =
+    Number.isInteger(pageParam) && pageParam >= 1 && pageParam <= 10000
+      ? pageParam
+      : 1;
+
+  const { data, isPending, isFetching, isOwnProfile, refetch } =
+    useProfileRecipes(profileId, tab, page);
+
+  const removeMutation = useRemoveProfileRecipe(profileId, tab);
+
+  const totalPages = data?.pagination.totalPages ?? 0;
+
+  useEffect(() => {
+    if (data && page > Math.max(1, totalPages)) {
+      const target = Math.max(1, totalPages);
+
+      router.replace(target === 1 ? pathname : `${pathname}?page=${target}`, {
+        scroll: false,
+      });
+    }
+  }, [data, page, totalPages, pathname, router]);
+
+  function handlePageChange(target: number) {
+    router.push(target === 1 ? pathname : `${pathname}?page=${target}`, {
+      scroll: false,
+    });
+
+    listRef.current?.scrollIntoView({ behavior: "smooth" });
+  }
+
+  if (tab === "favorites" && !isOwnProfile) {
+    return <EmptyState message="Favorites are private" />;
+  }
+
+  if (isPending) {
+    // TODO(Loader): replace with the shared Loader component.
+    return <p role="status">Loading…</p>;
+  }
+
+  if (!data) {
+    return (
+      <ErrorState
+        message="Failed to load recipes"
+        onRetry={() => void refetch()}
+        isRetrying={isFetching}
+      />
+    );
+  }
+
+  if (page > Math.max(1, totalPages)) {
+    return <p role="status">Loading…</p>;
+  }
+
+  if (data.data.length === 0) {
+    return (
+      <EmptyState
+        message={
+          tab === "recipes" ? "No recipes yet" : "No favorite recipes yet"
+        }
+      />
+    );
+  }
+
+  return (
+    <div ref={listRef} className={css.container}>
+      <ul className={css.list}>
+        {data.data.map((recipe) => (
+          <li key={recipe.id}>
+            <RecipePreview
+              recipe={recipe}
+              onRemove={
+                isOwnProfile
+                  ? () => removeMutation.mutate(recipe.id)
+                  : undefined
+              }
+              isRemoving={removeMutation.isPending}
+            />
+          </li>
+        ))}
+      </ul>
+
+      <Pagination
+        currentPage={page}
+        totalPages={totalPages}
+        onPageChange={handlePageChange}
+      />
+    </div>
+  );
+}

@@ -35,6 +35,9 @@ export function useRecipeFavorite(recipeId: string) {
       };
       useAuthStore.setState({ user: updatedUser });
       client.setQueryData(["currentUser"], updatedUser);
+      void client.invalidateQueries({
+        queryKey: ["recipes", "profile", userId, "favorites"],
+      });
 
       if (result === "already-saved") {
         toast("Recipe is already in favorites");
