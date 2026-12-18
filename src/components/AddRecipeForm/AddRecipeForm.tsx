@@ -359,7 +359,7 @@ function AddRecipeFormContent() {
                       }}
                       min={1}
                       max={600}
-                      step={10}
+                      step={1}
                       unit="min"
                       className={css.cookingTime}
                       error={touched.time ? errors.time : undefined}
