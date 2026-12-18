@@ -7,13 +7,19 @@ import css from "./layout.module.css";
 // Shared layout for "/" and "/category/[category]".
 // In the design both pages start with the same dark Hero block that has the
 // Header inside it, and both end with Testimonials.
+// The Hero is rendered outside the page container so it can stretch
+// across the full viewport width.
 export default function HomeLayout({ children }: LayoutProps<"/">) {
   return (
-    <div className="container">
-      <div className={css.hero}>
+    <>
+
+    <div className={css.heroWrapper}>
+        <div className={css.hero}>
         <Header variant="dark" />
         <HeroSection />
       </div>
+    </div>
+    <div className="container">
 
       <main className={css.main}>{children}</main>
 
@@ -21,6 +27,7 @@ export default function HomeLayout({ children }: LayoutProps<"/">) {
       <p className={css.slot}>Testimonials</p>
 
       <Footer />
-    </div>
+    </div></>
+    
   );
 }

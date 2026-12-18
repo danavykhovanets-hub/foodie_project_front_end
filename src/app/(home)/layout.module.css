@@ -1,10 +1,13 @@
 .hero {
   min-height: 480px;
-  margin-top: 16px;
   padding: 0 16px;
   border-radius: 20px;
   background-color: #050505;
   color: #ffffff;
+}
+
+.heroWrapper {
+  padding: 16px 16px 0;
 }
 
 @media (min-width: 768px) {
