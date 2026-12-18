@@ -1,6 +1,7 @@
 "use client";
 
 import type { ButtonHTMLAttributes, CSSProperties } from "react";
+import { Loader } from "@/components/layout/Loader";
 import styles from "./IconButton.module.css";
 
 export type IconButtonVariant = "primary" | "secondary" | "muted";
@@ -22,6 +23,7 @@ export interface IconButtonProps extends Omit<
   iconWidth?: number | string;
   iconHeight?: number | string;
   disabled?: boolean;
+  isLoading?: boolean;
   type?: "button" | "submit" | "reset";
 }
 
@@ -40,12 +42,13 @@ export function IconButton({
   iconWidth,
   iconHeight,
   disabled = false,
+  isLoading = false,
   type = "button",
   className = "",
   style,
   ...rest
 }: IconButtonProps) {
-  const isDisabled = disabled || variant === "muted";
+  const isDisabled = disabled || isLoading || variant === "muted";
 
   const buttonClassName = [styles.button, styles[variant], className]
     .filter(Boolean)
@@ -64,14 +67,19 @@ export function IconButton({
     <button
       type={type}
       aria-label={ariaLabel}
+      aria-busy={isLoading || undefined}
       disabled={isDisabled}
       className={buttonClassName}
       style={customStyles}
       {...rest}
     >
-      <svg className={styles.icon} aria-hidden="true">
-        <use href={`/assets/sprite.svg#${icon}`} />
-      </svg>
+      {isLoading ? (
+        <Loader size={18} color="currentColor" label="Updating" />
+      ) : (
+        <svg className={styles.icon} aria-hidden="true">
+          <use href={`/assets/sprite.svg#${icon}`} />
+        </svg>
+      )}
     </button>
   );
 }

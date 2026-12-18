@@ -1,0 +1,31 @@
+.loader {
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
+.inline {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.section {
+  display: flex;
+  width: 100%;
+  min-height: 140px;
+}
+
+.fixed {
+  position: fixed;
+  z-index: var(--z-overlay);
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background-color: rgb(255 255 255 / 80%);
+}
+
+@media (min-width: 768px) {
+  .section {
+    min-height: 180px;
+  }
+}

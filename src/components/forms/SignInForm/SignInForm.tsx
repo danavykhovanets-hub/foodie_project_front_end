@@ -60,6 +60,7 @@ export const SignInForm = ({ onSubmit, isPending }: SignInFormProps) => {
             disabled={
               isPending || !values.email.trim() || !values.password || !isValid
             }
+            isLoading={isPending}
           >
             {isPending ? "Signing in..." : "Sign in"}
           </Button>

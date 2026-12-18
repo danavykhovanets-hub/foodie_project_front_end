@@ -89,6 +89,7 @@ export default function RecipeCard({ recipe }: { recipe: RecipePreview }) {
               : `Add ${title} to favorites`
           }
           disabled={isPending}
+          isLoading={isPending}
           onClick={toggleFavorite}
           width="var(--action-size)"
           height="var(--action-size)"

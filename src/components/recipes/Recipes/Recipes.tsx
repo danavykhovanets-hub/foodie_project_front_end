@@ -12,6 +12,7 @@ import ErrorState from "@/components/common/ErrorState/ErrorState";
 import { MainTitle } from "@/components/common/MainTitle";
 import Pagination from "@/components/common/Pagination/Pagination";
 import { Subtitle } from "@/components/common/Subtitle";
+import { Loader } from "@/components/layout/Loader";
 import RecipeFilters, {
   type RecipeFilterKey,
 } from "@/components/recipes/RecipeFilters/RecipeFilters";
@@ -144,8 +145,7 @@ export default function Recipes({ category }: RecipesProps) {
 
   const renderResults = () => {
     if (recipes.isPending) {
-      // TODO(Loader): replace with the shared Loader component.
-      return <p role="status">Loading…</p>;
+      return <Loader position="section" />;
     }
 
     if (!recipes.data) {
