@@ -8,7 +8,7 @@ import { useRouter } from "next/navigation";
 import { logout, resetUserSession } from "@/services/authService";
 import { normalizeApiError } from "@/lib/api/errors";
 
-import { useModalStore } from "@/store/modalStore";
+import { useModalStore, useAuthStore } from "@/store";
 
 import { MainTitle } from "@/components/common/MainTitle";
 import { Subtitle } from "@/components/common/Subtitle";
@@ -37,6 +37,7 @@ export const LogOutModal = () => {
         `Failed to log out: ${apiError.message}. You have been logged out locally.`,
       );
     } finally {
+      useAuthStore.getState().setHasLoggedOut(true);
       resetUserSession(queryClient);
       closeModal();
       router.replace("/");
