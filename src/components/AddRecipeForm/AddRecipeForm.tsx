@@ -1,6 +1,7 @@
 "use client";
 
-import { Formik, Form, Field } from "formik";
+import { useEffect, useSyncExternalStore } from "react";
+import { Formik, Form, Field, useFormikContext } from "formik";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { ValidationError } from "yup";
@@ -20,46 +21,44 @@ import { ingredientsQueryOptions } from "@/services/ingredientsService";
 import { categoriesQueryOptions } from "@/services/filtersService";
 import { areasQueryOptions } from "@/services/areasService";
 import { createRecipe } from "@/services/recipeService";
+import { useAuthStore } from "@/store";
 
 import {
   addRecipeValidationSchema,
   ingredientValidationSchema,
 } from "./validationSchema";
 
+import {
+  initialValues,
+  loadRecipeDraft,
+  saveRecipeDraft,
+  clearRecipeDraft,
+  type AddRecipeFormValues,
+} from "./recipeDraft";
+
 import css from "./AddRecipeForm.module.css";
 
-type AddedIngredient = {
-  id: string;
-  name: string;
-  quantity: string;
-  image?: string | null;
-};
+const subscribe = () => () => {};
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
 
-type AddRecipeFormValues = {
-  photo: File | null;
-  title: string;
-  description: string;
-  category: string;
-  time: number;
-  area: string;
-  ingredient: string;
-  quantity: string;
-  ingredients: AddedIngredient[];
-  preparation: string;
-};
+function RecipeDraftAutosave({ disabled }: { disabled: boolean }) {
+  const { values } = useFormikContext<AddRecipeFormValues>();
 
-const initialValues: AddRecipeFormValues = {
-  photo: null,
-  title: "",
-  description: "",
-  category: "",
-  time: 10,
-  area: "",
-  ingredient: "",
-  quantity: "",
-  ingredients: [],
-  preparation: "",
-};
+  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+
+  useEffect(() => {
+    if (
+      !disabled &&
+      isAuthenticated &&
+      useAuthStore.getState().isAuthenticated
+    ) {
+      saveRecipeDraft(values);
+    }
+  }, [values, disabled, isAuthenticated]);
+
+  return null;
+}
 
 function buildRecipeFormData(values: AddRecipeFormValues): FormData {
   const formData = new FormData();
@@ -89,12 +88,27 @@ function buildRecipeFormData(values: AddRecipeFormValues): FormData {
 }
 
 export default function AddRecipeForm() {
+  const isMounted = useSyncExternalStore(
+    subscribe,
+    getClientSnapshot,
+    getServerSnapshot,
+  );
+
+  if (!isMounted) {
+    return null;
+  }
+
+  return <AddRecipeFormContent />;
+}
+
+function AddRecipeFormContent() {
   const router = useRouter();
 
   const createRecipeMutation = useMutation({
     mutationFn: createRecipe,
     retry: false,
     onSuccess: (recipe) => {
+      clearRecipeDraft();
       router.push(`/recipe/${recipe.id}`);
     },
     onError: (error) => {
@@ -139,7 +153,7 @@ export default function AddRecipeForm() {
 
   return (
     <Formik
-      initialValues={initialValues}
+      initialValues={loadRecipeDraft()}
       validationSchema={addRecipeValidationSchema}
       onSubmit={async (values) => {
         if (createRecipeMutation.isPending || createRecipeMutation.isSuccess) {
@@ -253,8 +267,15 @@ export default function AddRecipeForm() {
           );
         };
 
+        const handleReset = () => {
+          clearRecipeDraft();
+          resetForm({ values: initialValues });
+        };
+
         return (
           <Form className={css.form} noValidate aria-busy={isFormDisabled}>
+            <RecipeDraftAutosave disabled={createRecipeMutation.isSuccess} />
+
             <div className={css.photoColumn}>
               <PhotoUpload
                 value={values.photo}
@@ -502,7 +523,7 @@ export default function AddRecipeForm() {
                     iconWidth={20}
                     iconHeight={20}
                     disabled={isFormDisabled}
-                    onClick={() => resetForm()}
+                    onClick={handleReset}
                   />
 
                   <Button
