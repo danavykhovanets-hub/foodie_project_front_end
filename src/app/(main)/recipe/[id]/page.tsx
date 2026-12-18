@@ -1,6 +1,5 @@
 import PopularRecipes from "@/components/recipes/PopularRecipes/PopularRecipes";
-
-import css from "./page.module.css";
+import RecipeInfo from "@/components/recipes/RecipeInfo/RecipeInfo";
 
 export default async function RecipePage({
   params,
@@ -9,7 +8,7 @@ export default async function RecipePage({
 
   return (
     <>
-      <h1 className={css.title}>Recipe: {id}</h1>
+      <RecipeInfo id={id} />
       <PopularRecipes />
     </>
   );

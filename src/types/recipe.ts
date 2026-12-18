@@ -16,3 +16,24 @@ export interface Category {
   image?: string | null;
   imagePublicId?: string | null;
 }
+
+export interface RecipeIngredient {
+  id: string;
+  name: string;
+  img: string | null;
+  measure: string | null;
+}
+
+export interface RecipeDetails {
+  id: string;
+  title: string;
+  description: string | null;
+  instructions: string;
+  thumb: string | null;
+  thumbPublicId: string | null;
+  time: number | null;
+  category: { id: string; name: string };
+  area: { id: string; name: string } | null;
+  owner: Pick<UserData, "id" | "name" | "avatar">;
+  ingredients: RecipeIngredient[];
+}

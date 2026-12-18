@@ -3,4 +3,6 @@ export const ERROR_MESSAGES = {
   IMAGE_TOO_LARGE: "The photo must be 5 MB or smaller",
   IMAGE_TOO_MANY: "Please upload only one photo",
   CATEGORIES_LOAD_FAILED: "Failed to load categories",
+  RECIPE_NOT_FOUND: "Recipe not found",
+  RECIPE_LOAD_FAILED: "Failed to load recipe",
 } as const;
