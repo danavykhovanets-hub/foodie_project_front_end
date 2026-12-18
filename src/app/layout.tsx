@@ -27,7 +27,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={mulish.variable}>
+    // `scroll-behavior: smooth` from globals.css would otherwise also apply to
+    // the scroll-to-top on navigation, and Next's position check right after
+    // it sees the old offset and stops below the Header.
+    <html lang="en" className={mulish.variable} data-scroll-behavior="smooth">
       <body>
         <Providers>
           {children}
