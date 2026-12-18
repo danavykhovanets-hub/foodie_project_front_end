@@ -1,0 +1,37 @@
+.page {
+  padding-top: var(--space-32);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+  width: 100%;
+  max-width: 443px;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+@media (min-width: 768px) {
+  .page,
+  .intro {
+    gap: var(--space-40);
+  }
+
+  .heading {
+    gap: var(--space-20);
+  }
+}
+
+@media (min-width: 1440px) {
+  .page {
+    padding-top: 48px;
+  }
+}

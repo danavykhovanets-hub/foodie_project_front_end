@@ -23,3 +23,8 @@ export async function addFavorite(recipeId: string) {
 export async function removeFavorite(recipeId: string) {
   await apiClient.delete(`/recipes/${recipeId}/favorite`);
 }
+export async function createRecipe(formData: FormData) {
+  const { data } = await apiClient.post<{ id: string }>("/recipes", formData);
+
+  return data;
+}
