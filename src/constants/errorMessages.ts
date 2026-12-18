@@ -5,4 +5,5 @@ export const ERROR_MESSAGES = {
   CATEGORIES_LOAD_FAILED: "Failed to load categories",
   RECIPE_NOT_FOUND: "Recipe not found",
   RECIPE_LOAD_FAILED: "Failed to load recipe",
+  TESTIMONIALS_LOAD_FAILED: "Failed to load testimonials",
 } as const;

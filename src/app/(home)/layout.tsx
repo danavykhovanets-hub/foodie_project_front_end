@@ -1,6 +1,7 @@
 import Header from "@/components/layout/Header/Header";
 import Footer from "@/components/layout/Footer/Footer";
 import HeroSection from "@/components/HeroSection/HeroSection";
+import Testimonials from "@/components/testimonials/Testimonials";
 
 import css from "./layout.module.css";
 
@@ -17,8 +18,7 @@ export default function HomeLayout({ children }: LayoutProps<"/">) {
 
       <main className={css.main}>{children}</main>
 
-      {/* TODO: <Testimonials /> */}
-      <p className={css.slot}>Testimonials</p>
+      <Testimonials />
 
       <Footer />
     </div>
