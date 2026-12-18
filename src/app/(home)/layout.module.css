@@ -17,11 +17,3 @@
 .main {
   padding-top: 64px;
 }
-
-/* Temporary placeholders for components that are not built yet. */
-.slot {
-  margin: 0;
-  padding: 24px 0;
-  font-size: 14px;
-  opacity: 0.6;
-}
