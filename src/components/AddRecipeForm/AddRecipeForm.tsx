@@ -469,23 +469,44 @@ function AddRecipeFormContent() {
 
                     {values.ingredients.length > 0 && (
                       <ul className={css.ingredientsList}>
-                        {values.ingredients.map((ingredient) => (
-                          <li
-                            key={ingredient.id}
-                            className={css.ingredientItem}
-                          >
-                            <IngredientCard
-                              name={ingredient.name}
-                              quantity={ingredient.quantity}
-                              image={ingredient.image}
-                              onRemove={
-                                isFormDisabled
-                                  ? undefined
-                                  : () => handleRemoveIngredient(ingredient.id)
-                              }
-                            />
-                          </li>
-                        ))}
+                        {values.ingredients.map((ingredient, index) => {
+                          const ingredientError = Array.isArray(
+                            errors.ingredients,
+                          )
+                            ? errors.ingredients[index]
+                            : undefined;
+
+                          const errorMessage =
+                            typeof ingredientError === "string"
+                              ? ingredientError
+                              : ingredientError?.quantity ||
+                                ingredientError?.id;
+
+                          return (
+                            <li
+                              key={ingredient.id}
+                              className={css.ingredientItem}
+                            >
+                              <IngredientCard
+                                name={ingredient.name}
+                                quantity={ingredient.quantity}
+                                image={ingredient.image}
+                                onRemove={
+                                  isFormDisabled
+                                    ? undefined
+                                    : () =>
+                                        handleRemoveIngredient(ingredient.id)
+                                }
+                              />
+
+                              {touched.ingredients && errorMessage && (
+                                <p className={css.errorText} role="alert">
+                                  {errorMessage}
+                                </p>
+                              )}
+                            </li>
+                          );
+                        })}
                       </ul>
                     )}
 
