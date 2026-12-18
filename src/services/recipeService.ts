@@ -1,5 +1,10 @@
 import { apiClient, normalizeApiError } from "@/lib/api";
-import type { RecipeDetails, RecipePreview } from "@/types/recipe";
+import type {
+  RecipeDetails,
+  RecipePreview,
+  RecipesPage,
+  RecipesQuery,
+} from "@/types/recipe";
 
 export async function getRecipeById(id: string, signal?: AbortSignal) {
   const { data } = await apiClient.get<RecipeDetails>(`/recipes/${id}`, {
@@ -16,6 +21,15 @@ export async function getPopularRecipes(limit: number, signal?: AbortSignal) {
   );
 
   return data.data;
+}
+
+export async function getRecipes(query: RecipesQuery, signal?: AbortSignal) {
+  const { data } = await apiClient.get<RecipesPage>("/recipes", {
+    params: query,
+    signal,
+  });
+
+  return data;
 }
 
 export async function addFavorite(recipeId: string) {

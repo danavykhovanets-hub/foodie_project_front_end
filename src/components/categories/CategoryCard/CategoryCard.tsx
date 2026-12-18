@@ -15,7 +15,7 @@ export default function CategoryCard({ category }: CategoryCardProps) {
   const { id, name, image, imagePublicId } = category;
 
   return (
-    <Link href={`/category/${id}`} className={css.card}>
+    <Link href={`/category/${id}#recipes`} className={css.card}>
       <ContentImage
         src={image ?? null}
         publicId={imagePublicId ?? null}

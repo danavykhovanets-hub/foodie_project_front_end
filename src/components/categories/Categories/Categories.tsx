@@ -9,6 +9,7 @@ import ErrorState from "@/components/common/ErrorState/ErrorState";
 import { MainTitle } from "@/components/common/MainTitle";
 import { Subtitle } from "@/components/common/Subtitle";
 import { ERROR_MESSAGES } from "@/constants/errorMessages";
+import { useHashScroll } from "@/hooks/useHashScroll";
 import { normalizeApiError } from "@/lib/api/errors";
 import { categoriesQueryOptions } from "@/services/filtersService";
 
@@ -19,6 +20,8 @@ export default function Categories() {
     categoriesQueryOptions,
   );
 
+  useHashScroll("categories", !isPending);
+
   useEffect(() => {
     if (error) {
       toast.error(normalizeApiError(error).message, { id: "categories-load" });
@@ -26,7 +29,7 @@ export default function Categories() {
   }, [error]);
 
   return (
-    <section>
+    <section id="categories" className={css.section}>
       <div className={css.header}>
         <MainTitle>Categories</MainTitle>
         <Subtitle className={css.subtitle}>
