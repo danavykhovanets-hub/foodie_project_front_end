@@ -16,16 +16,18 @@ export const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
 
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
   const isLoading = useAuthStore((state) => state.isLoading);
+  const hasLoggedOut = useAuthStore((state) => state.hasLoggedOut);
+
   const openModal = useModalStore((state) => state.openModal);
 
   useEffect(() => {
-    if (isLoading || isAuthenticated) return;
+    if (isLoading || isAuthenticated || hasLoggedOut) return;
 
     const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
 
     router.replace(buildLoginRedirectUrl(currentUrl));
     openModal("signIn");
-  }, [isLoading, isAuthenticated, openModal, router]);
+  }, [isLoading, isAuthenticated, hasLoggedOut, openModal, router]);
 
   if (isLoading || !isAuthenticated) {
     return null;

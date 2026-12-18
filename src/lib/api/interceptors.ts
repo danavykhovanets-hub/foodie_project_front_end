@@ -31,9 +31,7 @@ const responseErrorInterceptor = async (
     error.response?.status !== 401 ||
     !originalRequest ||
     originalRequest._isRetry ||
-    /\/auth\/(login|register|refresh|logout)\/?$/.test(
-      originalRequest.url ?? "",
-    )
+    /\/auth\/(login|register|refresh)\/?$/.test(originalRequest.url ?? "")
   ) {
     return Promise.reject(error);
   }
