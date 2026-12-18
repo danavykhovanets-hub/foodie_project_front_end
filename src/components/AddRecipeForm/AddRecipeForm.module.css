@@ -180,7 +180,21 @@
 .formActions .publishButton:not(:disabled):not(:hover):not(:active) {
   background-color: var(--color-dark);
 }
+/* Validation errors */
 
+.form button[role="combobox"][aria-invalid="true"] {
+  border-color: var(--border-error);
+}
+
+.form [role="combobox"] ~ p[role="alert"] {
+  color: var(--text-error);
+}
+
+.errorText {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text-error);
+}
 @media (max-width: 374px) {
   .ingredientsList {
     grid-template-columns: 1fr;

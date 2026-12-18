@@ -2,6 +2,7 @@
 
 import { Formik, Form, Field } from "formik";
 import { useQuery } from "@tanstack/react-query";
+import { ValidationError } from "yup";
 
 import PhotoUpload from "@/components/common/PhotoUpload";
 import Dropdown from "@/components/common/Dropdown/Dropdown";
@@ -15,6 +16,11 @@ import { IconButton } from "@/components/buttons/IconButton";
 import { ingredientsQueryOptions } from "@/services/ingredientsService";
 import { categoriesQueryOptions } from "@/services/filtersService";
 import { areasQueryOptions } from "@/services/areasService";
+
+import {
+  addRecipeValidationSchema,
+  ingredientValidationSchema,
+} from "./validationSchema";
 
 import css from "./AddRecipeForm.module.css";
 
@@ -89,14 +95,24 @@ export default function AddRecipeForm() {
   return (
     <Formik
       initialValues={initialValues}
+      validationSchema={addRecipeValidationSchema}
       onSubmit={(_values, { setSubmitting }) => {
         // TODO: Submit recipe data to the backend.
         setSubmitting(false);
       }}
     >
-      {({ values, setFieldValue, setValues, resetForm, isSubmitting }) => {
-        // Exclude already added ingredients from the dropdown to prevent duplicates.
-        // Removed ingredients become available for selection again.
+      {({
+        values,
+        errors,
+        touched,
+        setFieldValue,
+        setFieldTouched,
+        setFieldError,
+        setValues,
+        resetForm,
+        isSubmitting,
+      }) => {
+        // Exclude already added ingredients from the dropdown.
         const availableIngredients = ingredientOptions.filter(
           (option) =>
             !values.ingredients.some(
@@ -105,13 +121,47 @@ export default function AddRecipeForm() {
         );
 
         const handleAddIngredient = () => {
+          setFieldError("ingredient", undefined);
+          setFieldError("quantity", undefined);
+
+          setFieldTouched("ingredient", true, false);
+          setFieldTouched("quantity", true, false);
+
+          try {
+            ingredientValidationSchema.validateSync(
+              {
+                ingredient: values.ingredient,
+                quantity: values.quantity,
+              },
+              { abortEarly: false },
+            );
+          } catch (error) {
+            if (error instanceof ValidationError) {
+              error.inner.forEach((issue) => {
+                if (issue.path) {
+                  setFieldError(issue.path, issue.message);
+                }
+              });
+              return;
+            }
+
+            throw error;
+          }
+
+          if (values.ingredients.length >= 30) {
+            setFieldTouched("ingredients", true, false);
+            setFieldError("ingredients", "At most 30 ingredients are allowed");
+            return;
+          }
+
           const selectedIngredient = availableIngredients.find(
             (option) => option.value === values.ingredient,
           );
 
-          const quantity = values.quantity.trim();
-
-          if (!selectedIngredient || !quantity) return;
+          if (!selectedIngredient) {
+            setFieldError("ingredient", "Select a valid ingredient");
+            return;
+          }
 
           setValues({
             ...values,
@@ -120,16 +170,21 @@ export default function AddRecipeForm() {
               {
                 id: selectedIngredient.value,
                 name: selectedIngredient.label,
-                quantity,
+                quantity: values.quantity.trim(),
                 image: selectedIngredient.image,
               },
             ],
             ingredient: "",
             quantity: "",
           });
+
+          setFieldTouched("ingredient", false, false);
+          setFieldTouched("quantity", false, false);
         };
 
         const handleRemoveIngredient = (id: string) => {
+          setFieldTouched("ingredients", true, false);
+
           setFieldValue(
             "ingredients",
             values.ingredients.filter((ingredient) => ingredient.id !== id),
@@ -137,11 +192,15 @@ export default function AddRecipeForm() {
         };
 
         return (
-          <Form className={css.form}>
+          <Form className={css.form} noValidate>
             <div className={css.photoColumn}>
               <PhotoUpload
                 value={values.photo}
-                onChange={(file) => setFieldValue("photo", file)}
+                onChange={(file) => {
+                  setFieldTouched("photo", true, false);
+                  setFieldValue("photo", file);
+                }}
+                error={touched.photo ? errors.photo : undefined}
                 disabled={isSubmitting}
               />
             </div>
@@ -155,6 +214,9 @@ export default function AddRecipeForm() {
                     name="title"
                     placeholder="The name of the recipe"
                     aria-label="Recipe name"
+                    maxLength={100}
+                    showCounter={false}
+                    error={touched.title ? errors.title : undefined}
                     disabled={isSubmitting}
                   />
 
@@ -165,6 +227,7 @@ export default function AddRecipeForm() {
                     aria-label="Recipe description"
                     maxLength={200}
                     rows={1}
+                    error={touched.description ? errors.description : undefined}
                     disabled={isSubmitting}
                   />
                 </div>
@@ -185,6 +248,8 @@ export default function AddRecipeForm() {
                         options={categoryOptions}
                         value={values.category}
                         onChange={(value) => setFieldValue("category", value)}
+                        onBlur={() => setFieldTouched("category", true)}
+                        error={touched.category ? errors.category : undefined}
                         placeholder={
                           isCategoriesPending
                             ? "Loading categories..."
@@ -205,11 +270,16 @@ export default function AddRecipeForm() {
                       name="time"
                       label="Cooking time"
                       value={values.time}
-                      onChange={(value) => setFieldValue("time", value)}
+                      onChange={(value) => {
+                        setFieldTouched("time", true, false);
+                        setFieldValue("time", value);
+                      }}
                       min={1}
+                      max={600}
                       step={10}
                       unit="min"
                       className={css.cookingTime}
+                      error={touched.time ? errors.time : undefined}
                       disabled={isSubmitting}
                     />
                   </div>
@@ -225,6 +295,8 @@ export default function AddRecipeForm() {
                       options={areaOptions}
                       value={values.area}
                       onChange={(value) => setFieldValue("area", value)}
+                      onBlur={() => setFieldTouched("area", true)}
+                      error={touched.area ? errors.area : undefined}
                       placeholder={
                         isAreasPending
                           ? "Loading areas..."
@@ -251,8 +323,12 @@ export default function AddRecipeForm() {
                           name="ingredient"
                           options={availableIngredients}
                           value={values.ingredient}
-                          onChange={(value) =>
-                            setFieldValue("ingredient", value)
+                          onChange={(value) => {
+                            setFieldValue("ingredient", value);
+                            setFieldError("ingredient", undefined);
+                          }}
+                          error={
+                            touched.ingredient ? errors.ingredient : undefined
                           }
                           placeholder={
                             isIngredientsPending
@@ -277,6 +353,9 @@ export default function AddRecipeForm() {
                         placeholder="Enter quantity"
                         aria-label="Ingredient quantity"
                         wrapperClassName={css.quantityField}
+                        maxLength={50}
+                        showCounter={false}
+                        error={touched.quantity ? errors.quantity : undefined}
                         disabled={isSubmitting}
                       />
                     </div>
@@ -324,6 +403,13 @@ export default function AddRecipeForm() {
                         ))}
                       </ul>
                     )}
+
+                    {touched.ingredients &&
+                      typeof errors.ingredients === "string" && (
+                        <p className={css.errorText} role="alert">
+                          {errors.ingredients}
+                        </p>
+                      )}
                   </div>
                 </div>
               </div>
@@ -338,6 +424,7 @@ export default function AddRecipeForm() {
                   rows={1}
                   autoResize
                   wrapperClassName={css.preparationField}
+                  error={touched.preparation ? errors.preparation : undefined}
                   disabled={isSubmitting}
                 />
 
