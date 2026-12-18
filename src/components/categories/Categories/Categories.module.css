@@ -20,3 +20,7 @@
     color: var(--text-secondary);
   }
 }
+
+.section {
+  scroll-margin-top: var(--space-16);
+}

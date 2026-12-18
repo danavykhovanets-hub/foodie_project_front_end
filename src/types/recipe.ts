@@ -9,6 +9,24 @@ export interface RecipePreview {
   owner: Pick<UserData, "id" | "name" | "avatar">;
 }
 
+export interface RecipesPage {
+  data: RecipePreview[];
+  pagination: {
+    total: number;
+    page: number;
+    totalPages: number;
+    perPage: number;
+  };
+}
+
+export interface RecipesQuery {
+  categoryId?: string;
+  areaId?: string;
+  ingredientId?: string;
+  page: number;
+  limit: number;
+}
+
 export interface Category {
   id: string;
   name: string;

@@ -19,7 +19,7 @@ export default function CategoryList({ categories }: CategoryListProps) {
         </li>
       ))}
       <li className={css.item}>
-        <Link href="/category/all" className={css.all}>
+        <Link href="/category/all#recipes" className={css.all}>
           All categories
         </Link>
       </li>
