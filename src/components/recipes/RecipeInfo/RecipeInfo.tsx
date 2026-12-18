@@ -9,6 +9,7 @@ import Breadcrumbs from "@/components/common/Breadcrumbs/Breadcrumbs";
 import ContentImage from "@/components/common/ContentImage";
 import EmptyState from "@/components/common/EmptyState/EmptyState";
 import ErrorState from "@/components/common/ErrorState/ErrorState";
+import RecipeIngredients from "@/components/recipes/RecipeIngredients/RecipeIngredients";
 import RecipeMainInfo from "@/components/recipes/RecipeMainInfo/RecipeMainInfo";
 import RecipePreparation from "@/components/recipes/RecipePreparation/RecipePreparation";
 import { ERROR_MESSAGES } from "@/constants/errorMessages";
@@ -88,6 +89,7 @@ export default function RecipeInfo({ id }: { id: string }) {
         </div>
         <div className={css.details}>
           <RecipeMainInfo recipe={recipe} />
+          <RecipeIngredients ingredients={recipe.ingredients} />
           <RecipePreparation
             recipeId={recipe.id}
             instructions={recipe.instructions}
