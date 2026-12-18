@@ -34,7 +34,7 @@ export function CharCounter({
         </span>
         /{max}
       </span>
-      <span className={styles.srOnly}>
+      <span className="visually-hidden">
         {current} of {max} characters
       </span>
     </span>
