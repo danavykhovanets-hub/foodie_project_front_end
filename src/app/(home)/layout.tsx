@@ -10,24 +10,22 @@ import css from "./layout.module.css";
 // Header inside it, and both end with Testimonials.
 // The Hero is rendered outside the page container so it can stretch
 // across the full viewport width.
+// The Footer is also rendered outside the container for a full-width divider.
 export default function HomeLayout({ children }: LayoutProps<"/">) {
   return (
     <>
-
-    <div className={css.heroWrapper}>
+      <div className={css.heroWrapper}>
         <div className={css.hero}>
-        <Header variant="dark" />
-        <HeroSection />
+          <Header variant="dark" />
+          <HeroSection />
+        </div>
       </div>
-    </div>
-    <div className="container">
+      <div className="container">
+        <main className={css.main}>{children}</main>
 
-      <main className={css.main}>{children}</main>
-
-      <Testimonials />
-
+        <Testimonials />
+      </div>
       <Footer />
-    </div></>
-    
+    </>
   );
 }
