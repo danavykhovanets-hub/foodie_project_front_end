@@ -65,18 +65,26 @@ function buildRecipeFormData(values: AddRecipeFormValues): FormData {
   const formData = new FormData();
 
   formData.append("title", values.title.trim());
-  formData.append("description", values.description.trim());
   formData.append("categoryId", values.category);
-  formData.append("areaId", values.area);
   formData.append("time", String(values.time));
   formData.append("instructions", values.preparation.trim());
+
+  if (values.description.trim()) {
+    formData.append("description", values.description.trim());
+  }
+
+  if (values.area) {
+    formData.append("areaId", values.area);
+  }
 
   formData.append(
     "ingredients",
     JSON.stringify(
       values.ingredients.map((ingredient) => ({
         id: ingredient.id,
-        measure: ingredient.quantity.trim(),
+        ...(ingredient.quantity.trim() && {
+          measure: ingredient.quantity.trim(),
+        }),
       })),
     ),
   );
@@ -145,10 +153,13 @@ function AddRecipeFormContent() {
     label: category.name,
   }));
 
-  const areaOptions = areas.map((area) => ({
-    value: area.id,
-    label: area.name,
-  }));
+  const areaOptions = [
+    { value: "", label: "Area" },
+    ...areas.map((area) => ({
+      value: area.id,
+      label: area.name,
+    })),
+  ];
 
   const ingredientOptions = ingredients.map((ingredient) => ({
     value: ingredient.id,
