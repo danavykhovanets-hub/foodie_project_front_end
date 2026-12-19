@@ -4,6 +4,7 @@ import type {
   RecipePreview,
   RecipesPage,
   RecipesQuery,
+  UserRecipesPage,
 } from "@/types/recipe";
 
 export async function getRecipeById(id: string, signal?: AbortSignal) {
@@ -55,4 +56,34 @@ export async function createRecipe(formData: FormData) {
   const { data } = await apiClient.post<{ id: string }>("/recipes", formData);
 
   return data;
+}
+
+export async function getMyRecipes(
+  page: number,
+  limit: number,
+  signal?: AbortSignal,
+) {
+  const { data } = await apiClient.get<UserRecipesPage>("/recipes/my", {
+    params: { page, limit },
+    signal,
+  });
+
+  return data;
+}
+
+export async function getFavoriteRecipes(
+  page: number,
+  limit: number,
+  signal?: AbortSignal,
+) {
+  const { data } = await apiClient.get<UserRecipesPage>("/recipes/favorites", {
+    params: { page, limit },
+    signal,
+  });
+
+  return data;
+}
+
+export async function deleteRecipe(recipeId: string) {
+  await apiClient.delete(`/recipes/${recipeId}`);
 }
