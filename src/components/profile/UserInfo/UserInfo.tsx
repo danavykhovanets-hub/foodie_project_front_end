@@ -9,7 +9,7 @@ import toast from "react-hot-toast";
 import { useProfile } from "@/hooks/useProfile";
 import { useModalStore } from "@/store/modalStore";
 import { useAuthStore } from "@/store/authStore";
-import { updateAvatar, followUser, unfollowUser } from "@/services/userService";
+import { updateAvatar } from "@/services/userService";
 import { normalizeApiError } from "@/lib/api";
 
 import {
@@ -25,6 +25,8 @@ import { Loader } from "@/components/layout/Loader";
 import type { UserData } from "@/types/user";
 
 import css from "./UserInfo.module.css";
+
+import { useFollowUser } from "@/hooks/useFollowUser";
 
 type UserInfoProps = {
   profileId: string;
@@ -53,11 +55,11 @@ export default function UserInfo({ profileId }: UserInfoProps) {
 
   const openModal = useModalStore((state) => state.openModal);
 
-  const currentUserId = useAuthStore((state) => state.user?.id);
-
-  const isFollowing = useAuthStore(
-    (state) => state.user?.followingIds?.includes(profileId) ?? false,
-  );
+  const {
+    isFollowing,
+    toggleFollow,
+    isPending: isFollowPending,
+  } = useFollowUser(profileId);
 
   const queryClient = useQueryClient();
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -101,54 +103,6 @@ export default function UserInfo({ profileId }: UserInfoProps) {
 
     onSettled: () => {
       setPreview(null);
-    },
-  });
-
-  const followMutation = useMutation({
-    networkMode: "always",
-
-    mutationFn: async (remove: boolean) => {
-      if (remove) {
-        await unfollowUser(profileId);
-      } else {
-        await followUser(profileId);
-      }
-    },
-
-    onSuccess: async (_, remove) => {
-      const currentUser = useAuthStore.getState().user;
-
-      if (!currentUser || currentUser.id !== currentUserId) return;
-
-      const followingIds = (currentUser.followingIds ?? []).filter(
-        (id) => id !== profileId,
-      );
-
-      if (!remove) {
-        followingIds.unshift(profileId);
-      }
-
-      const updatedUser = {
-        ...currentUser,
-        followingIds,
-        followingCount: followingIds.length,
-      };
-
-      useAuthStore.setState({ user: updatedUser });
-
-      queryClient.setQueryData(["currentUser"], updatedUser);
-
-      await queryClient.invalidateQueries({
-        queryKey: ["users", "profile", profileId],
-      });
-
-      toast.success(
-        remove ? "User unfollowed successfully" : "User followed successfully",
-      );
-    },
-
-    onError: (error) => {
-      toast.error(normalizeApiError(error).message);
     },
   });
 
@@ -278,11 +232,11 @@ export default function UserInfo({ profileId }: UserInfoProps) {
         <Button
           fullWidth
           className={css.actionButton}
-          disabled={followMutation.isPending}
-          isLoading={followMutation.isPending}
-          onClick={() => followMutation.mutate(isFollowing)}
+          disabled={isFollowPending}
+          isLoading={isFollowPending}
+          onClick={toggleFollow}
         >
-          {followMutation.isPending
+          {isFollowPending
             ? isFollowing
               ? "Unfollowing..."
               : "Following..."

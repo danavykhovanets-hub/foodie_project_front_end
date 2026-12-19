@@ -1,5 +1,9 @@
 import { apiClient } from "@/lib/api/client";
-import type { UserDetails } from "@/types/user";
+import type {
+  UserDetails,
+  UserConnectionTab,
+  UserConnectionsPage,
+} from "@/types/user";
 
 export const getUserById = async (userId: string): Promise<UserDetails> => {
   const { data } = await apiClient.get<UserDetails>(`/users/${userId}`);
@@ -28,4 +32,22 @@ export const followUser = async (userId: string): Promise<void> => {
 
 export const unfollowUser = async (userId: string): Promise<void> => {
   await apiClient.delete(`/users/${userId}/follow`);
+};
+
+export const getUserConnections = async (
+  userId: string,
+  tab: UserConnectionTab,
+  page: number,
+  limit: number,
+  signal?: AbortSignal,
+): Promise<UserConnectionsPage> => {
+  const { data } = await apiClient.get<UserConnectionsPage>(
+    `/users/${userId}/${tab}`,
+    {
+      params: { page, limit },
+      signal,
+    },
+  );
+
+  return data;
 };
