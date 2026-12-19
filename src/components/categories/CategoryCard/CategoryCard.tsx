@@ -1,6 +1,7 @@
-import Link from "next/link";
+import Link, { useLinkStatus } from "next/link";
 
 import ContentImage from "@/components/common/ContentImage";
+import { Loader } from "@/components/layout/Loader";
 import { IMAGE_SIZES } from "@/utils/images/imageSizes";
 
 import type { Category } from "@/types/recipe";
@@ -11,11 +12,15 @@ type CategoryCardProps = {
   category: Category;
 };
 
-export default function CategoryCard({ category }: CategoryCardProps) {
-  const { id, name, image, imagePublicId } = category;
+function CategoryLinkContent({ category }: CategoryCardProps) {
+  const { pending } = useLinkStatus();
+  const { name, image, imagePublicId } = category;
 
   return (
-    <Link href={`/category/${id}#recipes`} className={css.card}>
+    <>
+      {pending && (
+        <Loader position="fixed" label={`Loading ${name} category`} />
+      )}
       <ContentImage
         src={image ?? null}
         publicId={imagePublicId ?? null}
@@ -33,6 +38,14 @@ export default function CategoryCard({ category }: CategoryCardProps) {
           </svg>
         </span>
       </span>
+    </>
+  );
+}
+
+export default function CategoryCard({ category }: CategoryCardProps) {
+  return (
+    <Link href={`/category/${category.id}#recipes`} className={css.card}>
+      <CategoryLinkContent category={category} />
     </Link>
   );
 }

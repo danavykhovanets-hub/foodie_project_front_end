@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import EmptyState from "@/components/common/EmptyState/EmptyState";
 import ErrorState from "@/components/common/ErrorState/ErrorState";
 import RecipeCard from "@/components/common/RecipeCard/RecipeCard";
+import { Loader } from "@/components/layout/Loader";
 import { usePopularRecipes } from "@/hooks/usePopularRecipes";
 import css from "./PopularRecipes.module.css";
 
@@ -24,7 +25,7 @@ export default function PopularRecipes() {
         Popular recipes
       </h2>
       {isPending ? (
-        <p role="status">Loading popular recipes…</p>
+        <Loader position="section" label="Loading popular recipes" />
       ) : !recipes ? (
         <ErrorState
           message="Could not load popular recipes."
