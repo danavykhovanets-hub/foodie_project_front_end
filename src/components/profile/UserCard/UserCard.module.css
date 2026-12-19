@@ -1,0 +1,125 @@
+.card {
+  --action-size: 36px;
+  --icon-size: 16px;
+
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+  width: 100%;
+  min-width: 0;
+}
+
+.avatar {
+  position: relative;
+  flex-shrink: 0;
+  width: 60px;
+  height: 60px;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.avatar img {
+  object-fit: cover;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.name {
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: var(--weight-extrabold);
+}
+
+.recipesCount {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text-secondary);
+}
+
+.card .followButton {
+  min-height: 36px;
+  margin-top: var(--space-8);
+  padding: 6px var(--space-24);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.recipes {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .card {
+    --action-size: 42px;
+    --icon-size: 18px;
+
+    gap: var(--space-16);
+  }
+
+  .avatar {
+    width: 80px;
+    height: 80px;
+  }
+
+  .name {
+    font-size: 20px;
+    line-height: 24px;
+  }
+
+  .recipesCount {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .card .followButton {
+    min-height: 40px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .recipes {
+    display: flex;
+    flex-shrink: 0;
+    gap: var(--space-8);
+  }
+
+  .recipe {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    overflow: hidden;
+    border-radius: var(--radius-15);
+  }
+
+  .recipeLink {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1439px) {
+  .recipe:nth-child(n + 4) {
+    display: none;
+  }
+}
+
+@media (min-width: 1440px) {
+  .recipe {
+    width: 100px;
+    height: 100px;
+  }
+}
