@@ -2,7 +2,6 @@ import * as Yup from "yup";
 
 const idPattern = /^[a-zA-Z0-9]{20,30}$/;
 
-const quantityPattern = /^[\p{L}0-9½¼¾⅓⅔⅛⅜⅝⅞ .,/%-]+$/u;
 const quantityContentPattern = /[\p{L}0-9½¼¾⅓⅔⅛⅜⅝⅞]/u;
 
 const createQuantitySchema = (requiredMessage: string) =>
