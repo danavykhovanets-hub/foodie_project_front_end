@@ -4,13 +4,20 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import { useAuthStore } from "@/store/authStore";
+
 import css from "./TabsList.module.css";
 
-const tabs = [
+const ownProfileTabs = [
   { path: "recipes", label: "My recipes" },
   { path: "favorites", label: "My favorites" },
   { path: "followers", label: "Followers" },
   { path: "following", label: "Following" },
+];
+
+const publicProfileTabs = [
+  { path: "recipes", label: "Recipes" },
+  { path: "followers", label: "Followers" },
 ];
 
 type TabsListProps = {
@@ -20,6 +27,11 @@ type TabsListProps = {
 export default function TabsList({ userId }: TabsListProps) {
   const pathname = usePathname();
   const tabsRef = useRef<HTMLUListElement>(null);
+
+  const currentUserId = useAuthStore((state) => state.user?.id);
+  const isOwnProfile = currentUserId === userId;
+
+  const tabs = isOwnProfile ? ownProfileTabs : publicProfileTabs;
 
   useEffect(() => {
     const tabsList = tabsRef.current;
@@ -38,7 +50,7 @@ export default function TabsList({ userId }: TabsListProps) {
     } else if (tabRect.right > listRect.right) {
       tabsList.scrollLeft += tabRect.right - listRect.right;
     }
-  }, [pathname]);
+  }, [pathname, isOwnProfile]);
 
   return (
     <nav aria-label="Profile navigation">
