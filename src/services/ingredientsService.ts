@@ -1,6 +1,6 @@
 import { queryOptions } from "@tanstack/react-query";
 
-import { apiClient, normalizeApiError } from "@/lib/api";
+import { apiClient } from "@/lib/api";
 
 export interface Ingredient {
   id: string;
@@ -10,13 +10,9 @@ export interface Ingredient {
 }
 
 export const getIngredients = async (): Promise<Ingredient[]> => {
-  try {
-    const { data } = await apiClient.get<Ingredient[]>("/ingredients");
+  const { data } = await apiClient.get<Ingredient[]>("/ingredients");
 
-    return data;
-  } catch (error) {
-    throw normalizeApiError(error);
-  }
+  return data;
 };
 
 export const ingredientsQueryOptions = queryOptions({
