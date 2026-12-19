@@ -1,7 +1,7 @@
 import axios from "axios";
 import type { QueryClient } from "@tanstack/react-query";
 
-import { RECIPE_DRAFT_KEY } from "@/constants/localStorage";
+import { clearRecipeDraft } from "@/components/AddRecipeForm/recipeDraft";
 
 import { apiClient } from "@/lib/api/client";
 
@@ -76,12 +76,9 @@ export const logout = async (): Promise<void> => {
 export const resetUserSession = (queryClient: QueryClient) => {
   useAuthStore.getState().clearAuth();
 
-  // TODO: Clear other user-specific Zustand stores when they are introduced.
-
   queryClient.removeQueries({
     predicate: (query) => query.meta?.requiresAuth === true,
   });
 
-  // TODO: Clear the persisted Add Recipe draft when its storage key is introduced.
-  localStorage.removeItem(RECIPE_DRAFT_KEY);
+  clearRecipeDraft();
 };
