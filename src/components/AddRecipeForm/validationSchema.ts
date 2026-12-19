@@ -9,10 +9,6 @@ const createQuantitySchema = (requiredMessage: string) =>
     .trim()
     .required(requiredMessage)
     .max(50, "Quantity must be at most 50 characters")
-    .matches(quantityPattern, {
-      message: "Quantity contains invalid characters",
-      excludeEmptyString: true,
-    })
     .matches(quantityContentPattern, {
       message: "Quantity must contain a number or a letter",
       excludeEmptyString: true,
