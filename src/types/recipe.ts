@@ -19,10 +19,17 @@ export interface RecipesPage {
   };
 }
 
+export type UserRecipePreview = Omit<RecipePreview, "owner">;
+
+export type UserRecipesPage = Omit<RecipesPage, "data"> & {
+  data: UserRecipePreview[];
+};
+
 export interface RecipesQuery {
   categoryId?: string;
   areaId?: string;
   ingredientId?: string;
+  ownerId?: string;
   page: number;
   limit: number;
 }

@@ -1,0 +1,39 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+  width: 100%;
+  min-width: 0;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+  width: 100%;
+  min-width: 0;
+}
+
+div.emptyState {
+  padding-top: 48px;
+}
+
+@media (min-width: 768px) {
+  .container {
+    gap: var(--space-40);
+  }
+
+  .list {
+    gap: var(--space-40);
+  }
+
+  div.emptyState {
+    padding-top: var(--space-60);
+  }
+}
+
+@media (min-width: 1440px) {
+  div.emptyState {
+    padding-top: 100px;
+  }
+}
