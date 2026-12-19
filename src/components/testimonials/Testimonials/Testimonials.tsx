@@ -7,6 +7,7 @@ import toast from "react-hot-toast";
 import ErrorState from "@/components/common/ErrorState/ErrorState";
 import { MainTitle } from "@/components/common/MainTitle";
 import { Subtitle } from "@/components/common/Subtitle";
+import { Loader } from "@/components/layout/Loader";
 import TestimonialsSlider from "@/components/testimonials/TestimonialsSlider";
 import { ERROR_MESSAGES } from "@/constants/errorMessages";
 import { normalizeApiError } from "@/lib/api/errors";
@@ -37,8 +38,9 @@ export default function Testimonials() {
         <MainTitle>Testimonials</MainTitle>
       </div>
 
-      {/* TODO(Loader): replace with the shared Loader component. */}
-      {isPending && <p role="status">Loading…</p>}
+      {isPending && (
+        <Loader position="section" label="Loading testimonials" />
+      )}
       {isError && !data && (
         <ErrorState
           message={ERROR_MESSAGES.TESTIMONIALS_LOAD_FAILED}
