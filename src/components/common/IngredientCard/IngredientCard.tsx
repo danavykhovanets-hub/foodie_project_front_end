@@ -29,9 +29,9 @@ export function IngredientCard({
           <div className={css.imageContent}>
             <Image
               src={image}
-              alt={name}
+              alt=""
               fill
-              sizes="(max-width: 767px) 55px, 60px"
+              unoptimized
               className={css.image}
               onError={() => setFailedImage(image)}
             />

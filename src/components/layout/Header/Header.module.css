@@ -19,5 +19,12 @@
 @media (max-width: 767px) {
   .header > a {
     margin-right: auto;
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 374px) {
+  .header {
+    gap: var(--space-8);
   }
 }

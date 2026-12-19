@@ -2,6 +2,18 @@ import * as Yup from "yup";
 
 const idPattern = /^[a-zA-Z0-9]{20,30}$/;
 
+const quantityContentPattern = /[\p{L}0-9½¼¾⅓⅔⅛⅜⅝⅞]/u;
+
+const createQuantitySchema = (requiredMessage: string) =>
+  Yup.string()
+    .trim()
+    .required(requiredMessage)
+    .max(50, "Quantity must be at most 50 characters")
+    .matches(quantityContentPattern, {
+      message: "Quantity must contain a number or a letter",
+      excludeEmptyString: true,
+    });
+
 export const addRecipeValidationSchema = Yup.object({
   photo: Yup.mixed<File>().required("Recipe photo is required"),
 
@@ -40,10 +52,7 @@ export const addRecipeValidationSchema = Yup.object({
           excludeEmptyString: true,
         }),
 
-        quantity: Yup.string()
-          .trim()
-          .required("Quantity is required")
-          .max(50, "Quantity must be at most 50 characters"),
+        quantity: createQuantitySchema("Quantity is required"),
       }),
     )
     .required("Ingredients are required")
@@ -70,8 +79,5 @@ export const ingredientValidationSchema = Yup.object({
     excludeEmptyString: true,
   }),
 
-  quantity: Yup.string()
-    .trim()
-    .required("Enter quantity")
-    .max(50, "Quantity must be at most 50 characters"),
+  quantity: createQuantitySchema("Enter quantity"),
 });
