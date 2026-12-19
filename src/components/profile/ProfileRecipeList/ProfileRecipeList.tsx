@@ -17,6 +17,8 @@ import { useRemoveProfileRecipe } from "@/hooks/useRemoveProfileRecipe";
 
 import css from "./ProfileRecipeList.module.css";
 
+import { Loader } from "@/components/layout/Loader";
+
 type ProfileRecipeListProps = {
   profileId: string;
   tab: ProfileRecipeTab;
@@ -68,10 +70,9 @@ export default function ProfileRecipeList({
     return <EmptyState message="Favorites are private" />;
   }
 
-  if (isPending) {
-    // TODO(Loader): replace with the shared Loader component.
-    return <p role="status">Loading…</p>;
-  }
+ if (isPending) {
+   return <Loader position="section" label="Loading recipes" />;
+ }
 
   if (!data) {
     return (
@@ -84,7 +85,7 @@ export default function ProfileRecipeList({
   }
 
   if (page > Math.max(1, totalPages)) {
-    return <p role="status">Loading…</p>;
+    return <Loader position="section" label="Loading recipes" />;
   }
 
   if (data.data.length === 0) {
