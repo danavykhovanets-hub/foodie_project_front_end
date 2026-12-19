@@ -32,7 +32,7 @@
   text-overflow: ellipsis;
 
   font-size: 16px;
-  line-height: 20px;
+  line-height: 24px;
   font-weight: var(--weight-extrabold);
 }
 
@@ -45,13 +45,14 @@
 
   font-size: 14px;
   line-height: 20px;
-  color: var(--text-secondary);
+  color: var(--color-gray);
 }
 
 .actions {
   display: flex;
   flex-shrink: 0;
   gap: var(--space-4);
+  margin-left: 6px;
 }
 
 @media (min-width: 768px) {
@@ -67,6 +68,10 @@
     height: 100px;
   }
 
+  .info {
+    gap: 10px;
+  }
+
   .title {
     font-size: 20px;
     line-height: 24px;
@@ -75,5 +80,10 @@
   .description {
     font-size: 16px;
     line-height: 24px;
+    color: var(--text-secondary);
+  }
+
+  .actions {
+    margin-left: var(--space-16);
   }
 }

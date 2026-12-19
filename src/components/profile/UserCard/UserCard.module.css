@@ -4,8 +4,17 @@
 
   display: flex;
   align-items: flex-start;
-  gap: var(--space-12);
+  justify-content: space-between;
+  gap: var(--space-16);
   width: 100%;
+  min-width: 0;
+}
+
+.identity {
+  display: flex;
+  align-items: flex-start;
+  flex: 0 1 auto;
+  gap: var(--space-16);
   min-width: 0;
 }
 
@@ -26,8 +35,15 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  flex: 1;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
   gap: var(--space-4);
+  max-width: 100%;
   min-width: 0;
 }
 
@@ -38,22 +54,22 @@
   text-overflow: ellipsis;
 
   font-size: 16px;
-  line-height: 20px;
+  line-height: 24px;
   font-weight: var(--weight-extrabold);
 }
 
 .recipesCount {
-  font-size: 14px;
-  line-height: 20px;
-  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: var(--weight-medium);
+  color: var(--color-gray);
 }
 
 .card .followButton {
-  min-height: 36px;
-  margin-top: var(--space-8);
-  padding: 6px var(--space-24);
-  font-size: 12px;
-  line-height: 18px;
+  height: 36px;
+  padding: 0 var(--space-16);
+  font-size: 14px;
+  line-height: 20px;
 }
 
 .recipes {
@@ -64,13 +80,15 @@
   .card {
     --action-size: 42px;
     --icon-size: 18px;
+  }
 
-    gap: var(--space-16);
+  .identity {
+    max-width: 240px;
   }
 
   .avatar {
-    width: 80px;
-    height: 80px;
+    width: 85px;
+    height: 85px;
   }
 
   .name {
@@ -79,26 +97,27 @@
   }
 
   .recipesCount {
-    font-size: 16px;
-    line-height: 24px;
+    font-size: 14px;
+    line-height: 20px;
   }
 
   .card .followButton {
-    min-height: 40px;
-    font-size: 14px;
-    line-height: 20px;
+    height: 44px;
+    padding: 0 var(--space-24);
+    font-size: 16px;
+    line-height: 24px;
   }
 
   .recipes {
     display: flex;
     flex-shrink: 0;
-    gap: var(--space-8);
+    gap: var(--space-12);
   }
 
   .recipe {
     position: relative;
-    width: 80px;
-    height: 80px;
+    width: 100px;
+    height: 100px;
     overflow: hidden;
     border-radius: var(--radius-15);
   }
@@ -114,12 +133,5 @@
 @media (min-width: 768px) and (max-width: 1439px) {
   .recipe:nth-child(n + 4) {
     display: none;
-  }
-}
-
-@media (min-width: 1440px) {
-  .recipe {
-    width: 100px;
-    height: 100px;
   }
 }

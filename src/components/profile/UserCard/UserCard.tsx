@@ -50,33 +50,37 @@ export default function UserCard({ user, profileId, tab }: UserCardProps) {
 
   return (
     <article className={css.card}>
-      <div className={css.avatar}>
-        <Image
-          src={avatarSrc}
-          alt={`${user.name}'s avatar`}
-          fill
-          sizes="(min-width: 768px) 80px, 60px"
-          unoptimized
-          onError={() => setFailedAvatar(avatarSrc)}
-        />
-      </div>
+      <div className={css.identity}>
+        <div className={css.avatar}>
+          <Image
+            src={avatarSrc}
+            alt={`${user.name}'s avatar`}
+            fill
+            sizes="(min-width: 768px) 85px, 60px"
+            unoptimized
+            onError={() => setFailedAvatar(avatarSrc)}
+          />
+        </div>
 
-      <div className={css.info}>
-        <h3 className={css.name}>{user.name}</h3>
+        <div className={css.info}>
+          <div className={css.text}>
+            <h3 className={css.name}>{user.name}</h3>
 
-        <p className={css.recipesCount}>Recipes: {user.recipesCount}</p>
+            <p className={css.recipesCount}>Own recipes: {user.recipesCount}</p>
+          </div>
 
-        {canFollow && (
-          <Button
-            variant="secondary"
-            className={css.followButton}
-            disabled={isPending}
-            isLoading={isPending}
-            onClick={toggleFollow}
-          >
-            {isFollowing ? "Unfollow" : "Follow"}
-          </Button>
-        )}
+          {canFollow && (
+            <Button
+              grayBordered
+              className={css.followButton}
+              disabled={isPending}
+              isLoading={isPending}
+              onClick={toggleFollow}
+            >
+              {isFollowing ? "Unfollow" : "Follow"}
+            </Button>
+          )}
+        </div>
       </div>
 
       <ul className={css.recipes}>
@@ -92,7 +96,7 @@ export default function UserCard({ user, profileId, tab }: UserCardProps) {
                 publicId={recipe.thumbPublicId}
                 alt={recipe.title}
                 placeholder="recipe"
-                sizes="(min-width: 1440px) 100px, 80px"
+                sizes="100px"
                 fill
               />
             </Link>

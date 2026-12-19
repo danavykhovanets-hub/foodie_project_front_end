@@ -7,6 +7,7 @@ import RecipePreview from "@/components/profile/RecipePreview/RecipePreview";
 import Pagination from "@/components/common/Pagination/Pagination";
 import EmptyState from "@/components/common/EmptyState/EmptyState";
 import ErrorState from "@/components/common/ErrorState/ErrorState";
+import { Loader } from "@/components/layout/Loader";
 
 import {
   useProfileRecipes,
@@ -16,8 +17,6 @@ import {
 import { useRemoveProfileRecipe } from "@/hooks/useRemoveProfileRecipe";
 
 import css from "./ProfileRecipeList.module.css";
-
-import { Loader } from "@/components/layout/Loader";
 
 type ProfileRecipeListProps = {
   profileId: string;
@@ -67,12 +66,12 @@ export default function ProfileRecipeList({
   }
 
   if (tab === "favorites" && !isOwnProfile) {
-    return <EmptyState message="Favorites are private" />;
+    return <EmptyState message="Favorites list is private." />;
   }
 
- if (isPending) {
-   return <Loader position="section" label="Loading recipes" />;
- }
+  if (isPending) {
+    return <Loader position="section" label="Loading recipes" />;
+  }
 
   if (!data) {
     return (
@@ -91,8 +90,13 @@ export default function ProfileRecipeList({
   if (data.data.length === 0) {
     return (
       <EmptyState
+        className={css.emptyState}
         message={
-          tab === "recipes" ? "No recipes yet" : "No favorite recipes yet"
+          tab === "favorites"
+            ? "Nothing has been added to your favorite recipes list yet. Please browse our recipes and add your favorites for easy access in the future."
+            : isOwnProfile
+              ? "Nothing has been added to your recipes list yet. Create your own recipes and share them with other users."
+              : "This user has not added any recipes yet."
         }
       />
     );

@@ -96,10 +96,13 @@ export default function ProfileUserList({
   if (data.data.length === 0) {
     return (
       <EmptyState
+        className={css.emptyState}
         message={
           tab === "followers"
-            ? "There are currently no followers on this account."
-            : "Your account currently has no subscriptions to other users."
+            ? isOwnProfile
+              ? "There are currently no followers on your account. Please engage our visitors with interesting content and draw their attention to your profile."
+              : "There are currently no followers on this account."
+            : "Your account currently has no subscriptions to other users. Learn more about our users and select those whose content interests you."
         }
       />
     );
