@@ -10,6 +10,7 @@ import { IconButton } from "@/components/buttons/IconButton";
 import ContentImage from "@/components/common/ContentImage/ContentImage";
 
 import { useAuthStore } from "@/store/authStore";
+import { useModalStore } from "@/store/modalStore";
 import { useFollowUser } from "@/hooks/useFollowUser";
 
 import type { UserConnection, UserConnectionTab } from "@/types/user";
@@ -40,6 +41,17 @@ export default function UserCard({ user, profileId, tab }: UserCardProps) {
   const targetId = isOwnFollowerCard ? profileId : user.id;
 
   const { isFollowing, toggleFollow, isPending } = useFollowUser(targetId);
+
+  const openModal = useModalStore((state) => state.openModal);
+
+  const handleFollowClick =
+    tab === "following" && isFollowing
+      ? () =>
+          openModal({
+            type: "unfollowUser",
+            payload: { userId: targetId, name: user.name },
+          })
+      : toggleFollow;
 
   const canFollow =
     Boolean(currentUserId) && (!isMyCard || (isOwnFollowerCard && isFollowing));
@@ -75,7 +87,7 @@ export default function UserCard({ user, profileId, tab }: UserCardProps) {
               className={css.followButton}
               disabled={isPending}
               isLoading={isPending}
-              onClick={toggleFollow}
+              onClick={handleFollowClick}
             >
               {isFollowing ? "Unfollow" : "Follow"}
             </Button>

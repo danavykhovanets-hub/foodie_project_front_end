@@ -3,6 +3,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 
+import { getCurrentUser } from "@/services/authService";
 import { deleteRecipe, removeFavorite } from "@/services/recipeService";
 
 import { normalizeApiError } from "@/lib/api";
@@ -12,13 +13,42 @@ import type { UserData } from "@/types/user";
 import type { UserRecipesPage } from "@/types/recipe";
 import type { ProfileRecipeTab } from "./useProfileRecipes";
 
+export const REMOVE_PROFILE_RECIPE_KEY = ["profileRecipe", "remove"];
+
+// 404 on deleting an own recipe means it is already gone (e.g. deleted in another tab).
+export const isRecipeAlreadyDeleted = (tab: ProfileRecipeTab, error: unknown) =>
+  tab === "recipes" && normalizeApiError(error).status === 404;
+
 export function useRemoveProfileRecipe(
   profileId: string,
   tab: ProfileRecipeTab,
 ) {
   const queryClient = useQueryClient();
 
+  // fetchQuery (not invalidate + getQueryData): refetches even when no
+  // component observes ["currentUser"], so authStore never gets stale data.
+  const syncCurrentUser = async () => {
+    try {
+      const refreshedUser = await queryClient.fetchQuery({
+        queryKey: ["currentUser"],
+        queryFn: getCurrentUser,
+        staleTime: 0,
+        meta: { requiresAuth: true },
+      });
+
+      if (
+        refreshedUser.id === profileId &&
+        useAuthStore.getState().user?.id === profileId
+      ) {
+        useAuthStore.setState({ user: refreshedUser });
+      }
+    } catch {
+      // Keep the optimistic user; the next currentUser fetch will reconcile it.
+    }
+  };
+
   return useMutation({
+    mutationKey: REMOVE_PROFILE_RECIPE_KEY,
     networkMode: "always",
 
     mutationFn: async (recipeId: string) => {
@@ -104,18 +134,7 @@ export function useRemoveProfileRecipe(
         });
       }
 
-      await queryClient.invalidateQueries({
-        queryKey: ["currentUser"],
-      });
-
-      const refreshedUser = queryClient.getQueryData<UserData>(["currentUser"]);
-
-      if (
-        refreshedUser?.id === profileId &&
-        useAuthStore.getState().user?.id === profileId
-      ) {
-        useAuthStore.setState({ user: refreshedUser });
-      }
+      await syncCurrentUser();
 
       toast.success(
         tab === "recipes"
@@ -124,8 +143,13 @@ export function useRemoveProfileRecipe(
       );
     },
 
-    onError: (error) => {
+    onError: async (error) => {
       toast.error(normalizeApiError(error).message);
+
+      if (!isRecipeAlreadyDeleted(tab, error)) return;
+
+      await queryClient.invalidateQueries({ queryKey: ["recipes"] });
+      await syncCurrentUser();
     },
   });
 }

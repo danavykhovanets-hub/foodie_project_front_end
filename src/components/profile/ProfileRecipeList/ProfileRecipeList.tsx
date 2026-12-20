@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useIsMutating } from "@tanstack/react-query";
 
 import RecipePreview from "@/components/profile/RecipePreview/RecipePreview";
 import Pagination from "@/components/common/Pagination/Pagination";
@@ -14,7 +15,9 @@ import {
   type ProfileRecipeTab,
 } from "@/hooks/useProfileRecipes";
 
-import { useRemoveProfileRecipe } from "@/hooks/useRemoveProfileRecipe";
+import { REMOVE_PROFILE_RECIPE_KEY } from "@/hooks/useRemoveProfileRecipe";
+
+import { useModalStore } from "@/store";
 
 import css from "./ProfileRecipeList.module.css";
 
@@ -43,7 +46,9 @@ export default function ProfileRecipeList({
   const { data, isPending, isFetching, isOwnProfile, refetch } =
     useProfileRecipes(profileId, tab, page);
 
-  const removeMutation = useRemoveProfileRecipe(profileId, tab);
+  const openModal = useModalStore((state) => state.openModal);
+  const isRemoving =
+    useIsMutating({ mutationKey: REMOVE_PROFILE_RECIPE_KEY }) > 0;
 
   const totalPages = data?.pagination.totalPages ?? 0;
 
@@ -112,10 +117,19 @@ export default function ProfileRecipeList({
               canEdit={isOwnProfile && tab === "recipes"}
               onRemove={
                 isOwnProfile
-                  ? () => removeMutation.mutate(recipe.id)
+                  ? () =>
+                      openModal({
+                        type: "removeRecipe",
+                        payload: {
+                          recipeId: recipe.id,
+                          title: recipe.title,
+                          profileId,
+                          tab,
+                        },
+                      })
                   : undefined
               }
-              isRemoving={removeMutation.isPending}
+              isRemoving={isRemoving}
             />
           </li>
         ))}
