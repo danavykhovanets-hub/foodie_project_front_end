@@ -1,19 +1,33 @@
+.heroWrapper {
+  padding: 8px 8px 0;
+}
+
 .hero {
   min-height: 480px;
-  padding: 0 16px;
   border-radius: 20px;
   background-color: #050505;
   color: #ffffff;
 }
 
-.heroWrapper {
-  padding: 16px 16px 0;
+@media (min-width: 768px) {
+  .heroWrapper {
+    padding: 16px 16px 0;
+  }
+
+  .hero {
+    border-radius: 30px;
+  }
 }
 
-@media (min-width: 768px) {
-  .hero {
-    padding: 0 32px;
-    border-radius: 30px;
+/* Hero is inset 20px, so the content box matches the page container (1280px) */
+@media (min-width: 1440px) {
+  .heroWrapper {
+    padding: 20px 20px 0;
+  }
+
+  .hero .heroContent {
+    max-width: 1400px;
+    padding: 0 60px;
   }
 }
 

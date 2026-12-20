@@ -1,15 +1,26 @@
 /* 404 page: no mockup, so it follows the Hero block of Main / Category
    (dark rounded block, uppercase extra-bold white title, outlined pill button). */
 
+/* Same insets as the Hero of Main / Category: the background is inset
+   8 / 16 / 20px, the content stays in the page container. */
+.heroWrapper {
+  padding: 8px 8px 0;
+}
+
 .hero {
   display: flex;
   flex-direction: column;
   min-height: 480px;
-  margin-top: 16px;
-  padding: 0 16px 80px;
+  padding-bottom: 80px;
   border-radius: 20px;
   background-color: var(--color-black);
   color: var(--color-white);
+}
+
+.heroContent {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
 }
 
 .content {
@@ -86,9 +97,13 @@
 }
 
 @media (min-width: 768px) {
+  .heroWrapper {
+    padding: 16px 16px 0;
+  }
+
   .hero {
     min-height: 640px;
-    padding: 0 32px 100px;
+    padding-bottom: 100px;
     border-radius: 30px;
   }
 
@@ -120,8 +135,17 @@
 }
 
 @media (min-width: 1440px) {
+  .heroWrapper {
+    padding: 20px 20px 0;
+  }
+
   .hero {
     min-height: 720px;
+  }
+
+  .hero .heroContent {
+    max-width: 1400px;
+    padding: 0 60px;
   }
 
   .content {
