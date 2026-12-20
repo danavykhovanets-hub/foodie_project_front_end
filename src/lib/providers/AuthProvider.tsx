@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import axios from "axios";
 import { useQueryClient } from "@tanstack/react-query";
+import { usePathname } from "next/navigation";
 
 import {
   refreshAccessToken,
@@ -20,6 +21,14 @@ interface AuthProviderProps {
 const AuthProvider = ({ children }: AuthProviderProps) => {
   const [isSessionReady, setIsSessionReady] = useState(false);
   const queryClient = useQueryClient();
+  const pathname = usePathname();
+
+  const hasLoggedOut = useAuthStore((state) => state.hasLoggedOut);
+  const setHasLoggedOut = useAuthStore((state) => state.setHasLoggedOut);
+
+  useEffect(() => {
+    if (pathname === "/" && hasLoggedOut) setHasLoggedOut(false);
+  }, [pathname, hasLoggedOut, setHasLoggedOut]);
 
   useEffect(() => {
     const restoreSession = async () => {
