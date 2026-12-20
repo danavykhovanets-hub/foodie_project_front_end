@@ -21,21 +21,18 @@ Cooked up with ❤️ by **Team 3** as the final team project of the Node.js cou
 
 ## 📸 Screenshots
 
-### Home page
-
-![Home page](docs/screenshots/home.png)
-
-### Recipes by category
-
-![Recipes by category](docs/screenshots/category.png)
-
-### Add recipe
-
-![Add recipe](docs/screenshots/add_recipe.png)
-
-### User profile
-
-![User profile](docs/screenshots/profile.png)
+<table>
+  <tr>
+    <td align="center"><b>Home page</b></td>
+    <td align="center"><b>Recipes by category</b></td>
+    <td align="center"><b>Add recipe</b></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/home.png" alt="Home page"></td>
+    <td><img src="docs/screenshots/category.png" alt="Recipes by category"></td>
+    <td><img src="docs/screenshots/add-recipe.png" alt="Add recipe"></td>
+  </tr>
+</table>
 
 ## ✨ What you can do
 
@@ -121,7 +118,7 @@ The backend only accepts requests from origins in its `ALLOWED_ORIGINS` variable
 | Route | Page | Access |
 |---|---|---|
 | `/` | Home: hero, categories, testimonials | Public |
-| `/category/[category]` | Recipes of a category with filters and pagination. `/category/all` shows all recipes | Public |
+| `/category/[category]` | Recipes of a category with filters and pagination | Public |
 | `/recipe/[id]` | Recipe page | Public |
 | `/recipe/add` | Add recipe form | Protected |
 | `/user/[id]` | Redirects to `/user/[id]/recipes` | Protected |
