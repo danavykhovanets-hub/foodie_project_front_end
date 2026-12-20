@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
-import AutoHeight from "embla-carousel-auto-height";
 
 import type { Testimonial } from "@/types/testimonial";
 
@@ -34,9 +33,6 @@ export default function TestimonialsSlider({
         "(prefers-reduced-motion: reduce)": { active: false },
       },
     }),
-    // Size the track to the active slide, so the dots always sit 40px under
-    // the author however long the message is.
-    AutoHeight(),
   ]);
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true }, plugins);
   const [selectedIndex, setSelectedIndex] = useState(0);

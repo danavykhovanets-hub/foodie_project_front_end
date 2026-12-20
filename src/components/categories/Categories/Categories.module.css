@@ -24,3 +24,19 @@
 .section {
   scroll-margin-top: var(--space-16);
 }
+
+.categoriesLoader {
+  min-height: calc(250px * 9 + var(--space-16) * 8);
+}
+
+@media (min-width: 768px) {
+  .categoriesLoader {
+    min-height: calc(369px * 7 + var(--space-20) * 6);
+  }
+}
+
+@media (min-width: 1440px) {
+  .categoriesLoader {
+    min-height: calc(369px * 4 + var(--space-20) * 3);
+  }
+}

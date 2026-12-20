@@ -40,7 +40,13 @@ export default function Categories() {
         </Subtitle>
       </div>
 
-      {isPending && <Loader position="section" />}
+      {isPending && (
+        <Loader
+          position="section"
+          label="Loading categories"
+          className={css.categoriesLoader}
+        />
+      )}
       {isError && !data && (
         <ErrorState
           message={ERROR_MESSAGES.CATEGORIES_LOAD_FAILED}

@@ -32,6 +32,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     // the scroll-to-top on navigation, and Next's position check right after
     // it sees the old offset and stops below the Header.
     <html lang="en" className={mulish.variable} data-scroll-behavior="smooth">
+      <head>
+        <link
+          rel="preconnect"
+          href="https://foodie-project-back-ends.onrender.com"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body>
         <div id="page-top" tabIndex={-1} style={{ outline: "none" }} />
         <Providers>

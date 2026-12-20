@@ -16,6 +16,8 @@ import { Button } from "@/components/buttons/Button";
 
 import css from "./LogOutModal.module.css";
 
+export const LOG_OUT_TITLE_ID = "log-out-modal-title";
+
 export const LogOutModal = () => {
   const queryClient = useQueryClient();
   const router = useRouter();
@@ -50,13 +52,15 @@ export const LogOutModal = () => {
 
   return (
     <>
-      <MainTitle
-        fontSize={{ mobile: "28px", tablet: "32px", desktop: "32px" }}
-        lineHeight={{ mobile: 1.14, tablet: 1.25, desktop: 1.25 }}
-        className={css.titleModal}
-      >
-        {modalTitle}
-      </MainTitle>
+      <div id={LOG_OUT_TITLE_ID}>
+        <MainTitle
+          fontSize={{ mobile: "28px", tablet: "32px", desktop: "32px" }}
+          lineHeight={{ mobile: 1.14, tablet: 1.25, desktop: 1.25 }}
+          className={css.titleModal}
+        >
+          {modalTitle}
+        </MainTitle>
+      </div>
 
       <Subtitle className={css.subtitleModal}>
         You can always log back in at any time.

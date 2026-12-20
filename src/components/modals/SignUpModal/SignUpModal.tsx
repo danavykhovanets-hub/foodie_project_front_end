@@ -17,6 +17,8 @@ import type { SignUpFormValues } from "@/types/auth";
 
 import css from "./SignUpModal.module.css";
 
+export const SIGN_UP_TITLE_ID = "sign-up-modal-title";
+
 export const SignUpModal = () => {
   const queryClient = useQueryClient();
   const router = useRouter();
@@ -68,12 +70,14 @@ export const SignUpModal = () => {
 
   return (
     <>
-      <MainTitle
-        fontSize={{ mobile: "28px", tablet: "32px", desktop: "32px" }}
-        lineHeight={{ mobile: 1.14, tablet: 1.25, desktop: 1.25 }}
-      >
-        Sign up
-      </MainTitle>
+      <div id={SIGN_UP_TITLE_ID}>
+        <MainTitle
+          fontSize={{ mobile: "28px", tablet: "32px", desktop: "32px" }}
+          lineHeight={{ mobile: 1.14, tablet: 1.25, desktop: 1.25 }}
+        >
+          Sign up
+        </MainTitle>
+      </div>
 
       <SignUpForm onSubmit={handleSubmit} isPending={isPending} />
 

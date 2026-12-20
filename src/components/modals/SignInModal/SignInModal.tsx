@@ -18,6 +18,8 @@ import type { SignInFormValues } from "@/types/auth";
 
 import css from "./SignInModal.module.css";
 
+export const SIGN_IN_TITLE_ID = "sign-in-modal-title";
+
 export const SignInModal = () => {
   const queryClient = useQueryClient();
   const router = useRouter();
@@ -68,12 +70,14 @@ export const SignInModal = () => {
 
   return (
     <>
-      <MainTitle
-        fontSize={{ mobile: "28px", tablet: "32px", desktop: "32px" }}
-        lineHeight={{ mobile: 1.14, tablet: 1.25, desktop: 1.25 }}
-      >
-        Sign in
-      </MainTitle>
+      <div id={SIGN_IN_TITLE_ID}>
+        <MainTitle
+          fontSize={{ mobile: "28px", tablet: "32px", desktop: "32px" }}
+          lineHeight={{ mobile: 1.14, tablet: 1.25, desktop: 1.25 }}
+        >
+          Sign in
+        </MainTitle>
+      </div>
 
       <SignInForm onSubmit={handleSubmit} isPending={isPending} />
 
