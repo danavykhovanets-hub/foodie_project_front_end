@@ -3,7 +3,7 @@
   flex-direction: column;
   align-items: center;
   gap: var(--space-20);
-  padding-top: 116px; /* мобільний: верх hero → заголовок 194 мінус хедер 78 */
+  padding-top: 120px; /* мобільний: хедер → заголовок 140 мінус 20px padding хедера */
   padding-bottom: 101px; /* 100.76: мобільний, фото → край блоку */
   text-align: center;
 }
@@ -89,7 +89,7 @@
 @media (min-width: 768px) {
   .hero {
     gap: var(--space-40);
-    padding-top: 131px; /* планшет: 217 мінус хедер 86 */
+    padding-top: 131px; /* планшет: хедер → заголовок 151 мінус 20px padding хедера */
     padding-bottom: 91px; /* 90.97: планшет */
   }
 
@@ -127,7 +127,7 @@
   }
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 1440px) {
   .hero {
     padding-top: calc(
       var(--space-60) + var(--space-8)
