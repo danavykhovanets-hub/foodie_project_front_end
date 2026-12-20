@@ -2,29 +2,30 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { useQueryClient } from "@tanstack/react-query";
 
-import { useRemoveProfileRecipe } from "@/hooks/useRemoveProfileRecipe";
-import { normalizeApiError } from "@/lib/api/errors";
+import {
+  isRecipeAlreadyDeleted,
+  useRemoveProfileRecipe,
+} from "@/hooks/useRemoveProfileRecipe";
 
-import { useAuthStore, useModalStore, type RemoveRecipePayload } from "@/store";
+import { useModalStore, type RemoveRecipePayload } from "@/store";
 
 import { MainTitle } from "@/components/common/MainTitle";
 import { Subtitle } from "@/components/common/Subtitle";
 import { Button } from "@/components/buttons/Button";
-
-import type { UserData } from "@/types/user";
 
 import css from "./RemoveRecipeModal.module.css";
 
 export const REMOVE_RECIPE_TITLE_ID = "remove-recipe-modal-title";
 
 export const RemoveRecipeModal = () => {
-  const payload = useModalStore((state) => state.removeRecipe);
+  const modal = useModalStore((state) => state.modal);
 
-  if (!payload) return null;
+  if (modal?.type !== "removeRecipe") return null;
 
-  return <RemoveRecipeConfirm key={payload.recipeId} {...payload} />;
+  return (
+    <RemoveRecipeConfirm key={modal.payload.recipeId} {...modal.payload} />
+  );
 };
 
 const RemoveRecipeConfirm = ({
@@ -33,7 +34,6 @@ const RemoveRecipeConfirm = ({
   profileId,
   tab,
 }: RemoveRecipePayload) => {
-  const queryClient = useQueryClient();
   const pathname = usePathname();
   const initialPathnameRef = useRef(pathname);
   const closeModal = useModalStore((state) => state.closeModal);
@@ -46,7 +46,9 @@ const RemoveRecipeConfirm = ({
 
   // The modal may have been replaced by another one while the request was pending.
   const closeIfStillOpen = () => {
-    if (useModalStore.getState().removeRecipe?.recipeId === recipeId) {
+    const { modal } = useModalStore.getState();
+
+    if (modal?.type === "removeRecipe" && modal.payload.recipeId === recipeId) {
       closeModal();
     }
   };
@@ -58,21 +60,8 @@ const RemoveRecipeConfirm = ({
       await mutateAsync(recipeId);
       closeIfStillOpen();
     } catch (error) {
-      if (tab !== "recipes" || normalizeApiError(error).status !== 404) return;
-
-      closeIfStillOpen();
-
-      await queryClient.invalidateQueries({ queryKey: ["recipes"] });
-      await queryClient.invalidateQueries({ queryKey: ["currentUser"] });
-
-      const refreshedUser = queryClient.getQueryData<UserData>(["currentUser"]);
-
-      if (
-        refreshedUser?.id === profileId &&
-        useAuthStore.getState().user?.id === profileId
-      ) {
-        useAuthStore.setState({ user: refreshedUser });
-      }
+      // Already deleted elsewhere: the hook has resynced the data, nothing left to confirm.
+      if (isRecipeAlreadyDeleted(tab, error)) closeIfStillOpen();
     }
   };
 

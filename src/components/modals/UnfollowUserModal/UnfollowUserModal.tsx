@@ -16,11 +16,11 @@ import css from "./UnfollowUserModal.module.css";
 export const UNFOLLOW_USER_TITLE_ID = "unfollow-user-modal-title";
 
 export const UnfollowUserModal = () => {
-  const payload = useModalStore((state) => state.unfollowUser);
+  const modal = useModalStore((state) => state.modal);
 
-  if (!payload) return null;
+  if (modal?.type !== "unfollowUser") return null;
 
-  return <UnfollowUserConfirm key={payload.userId} {...payload} />;
+  return <UnfollowUserConfirm key={modal.payload.userId} {...modal.payload} />;
 };
 
 const UnfollowUserConfirm = ({ userId, name }: UnfollowUserPayload) => {
@@ -38,7 +38,9 @@ const UnfollowUserConfirm = ({ userId, name }: UnfollowUserPayload) => {
     if (isFollowing) return;
 
     // The modal may have been replaced by another one while the request was pending.
-    if (useModalStore.getState().unfollowUser?.userId === userId) {
+    const { modal } = useModalStore.getState();
+
+    if (modal?.type === "unfollowUser" && modal.payload.userId === userId) {
       closeModal();
     }
   }, [isFollowing, userId, closeModal]);

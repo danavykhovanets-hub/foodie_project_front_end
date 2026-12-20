@@ -46,9 +46,7 @@ export default function ProfileRecipeList({
   const { data, isPending, isFetching, isOwnProfile, refetch } =
     useProfileRecipes(profileId, tab, page);
 
-  const openRemoveRecipeModal = useModalStore(
-    (state) => state.openRemoveRecipeModal,
-  );
+  const openModal = useModalStore((state) => state.openModal);
   const isRemoving =
     useIsMutating({ mutationKey: REMOVE_PROFILE_RECIPE_KEY }) > 0;
 
@@ -120,11 +118,14 @@ export default function ProfileRecipeList({
               onRemove={
                 isOwnProfile
                   ? () =>
-                      openRemoveRecipeModal({
-                        recipeId: recipe.id,
-                        title: recipe.title,
-                        profileId,
-                        tab,
+                      openModal({
+                        type: "removeRecipe",
+                        payload: {
+                          recipeId: recipe.id,
+                          title: recipe.title,
+                          profileId,
+                          tab,
+                        },
                       })
                   : undefined
               }

@@ -2,9 +2,6 @@ import { create } from "zustand";
 
 import type { ProfileRecipeTab } from "@/hooks/useProfileRecipes";
 
-export type ModalType =
-  "signIn" | "signUp" | "logOut" | "removeRecipe" | "unfollowUser";
-
 export interface RemoveRecipePayload {
   recipeId: string;
   title: string;
@@ -17,25 +14,28 @@ export interface UnfollowUserPayload {
   name: string;
 }
 
+// The modal type and its payload live together, so a payload can never
+// outlive (or mismatch) the modal it belongs to.
+export type ActiveModal =
+  | { type: "signIn" }
+  | { type: "signUp" }
+  | { type: "logOut" }
+  | { type: "removeRecipe"; payload: RemoveRecipePayload }
+  | { type: "unfollowUser"; payload: UnfollowUserPayload };
+
+export type ModalType = ActiveModal["type"];
+
+type PayloadlessModalType = Exclude<ActiveModal, { payload: unknown }>["type"];
+
 export interface ModalState {
-  activeModal: ModalType | null;
-  removeRecipe: RemoveRecipePayload | null;
-  unfollowUser: UnfollowUserPayload | null;
-  openModal: (modal: ModalType) => void;
-  openRemoveRecipeModal: (payload: RemoveRecipePayload) => void;
-  openUnfollowUserModal: (payload: UnfollowUserPayload) => void;
+  modal: ActiveModal | null;
+  openModal: (modal: PayloadlessModalType | ActiveModal) => void;
   closeModal: () => void;
 }
 
 export const useModalStore = create<ModalState>((set) => ({
-  activeModal: null,
-  removeRecipe: null,
-  unfollowUser: null,
-  openModal: (modal) => set({ activeModal: modal }),
-  openRemoveRecipeModal: (payload) =>
-    set({ activeModal: "removeRecipe", removeRecipe: payload }),
-  openUnfollowUserModal: (payload) =>
-    set({ activeModal: "unfollowUser", unfollowUser: payload }),
-  closeModal: () =>
-    set({ activeModal: null, removeRecipe: null, unfollowUser: null }),
+  modal: null,
+  openModal: (modal) =>
+    set({ modal: typeof modal === "string" ? { type: modal } : modal }),
+  closeModal: () => set({ modal: null }),
 }));

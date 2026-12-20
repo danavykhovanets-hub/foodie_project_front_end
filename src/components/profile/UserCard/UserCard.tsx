@@ -42,13 +42,15 @@ export default function UserCard({ user, profileId, tab }: UserCardProps) {
 
   const { isFollowing, toggleFollow, isPending } = useFollowUser(targetId);
 
-  const openUnfollowUserModal = useModalStore(
-    (state) => state.openUnfollowUserModal,
-  );
+  const openModal = useModalStore((state) => state.openModal);
 
   const handleFollowClick =
     tab === "following" && isFollowing
-      ? () => openUnfollowUserModal({ userId: targetId, name: user.name })
+      ? () =>
+          openModal({
+            type: "unfollowUser",
+            payload: { userId: targetId, name: user.name },
+          })
       : toggleFollow;
 
   const canFollow =

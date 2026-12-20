@@ -23,10 +23,17 @@ import {
   UNFOLLOW_USER_TITLE_ID,
 } from "../UnfollowUserModal";
 
-const modalTitleIds: Partial<Record<ModalType, string>> = {
-  removeRecipe: REMOVE_RECIPE_TITLE_ID,
-  unfollowUser: UNFOLLOW_USER_TITLE_ID,
-};
+// Every modal needs an accessible name: by its title id when it exposes one, otherwise by label.
+const modalAccessibleNames = {
+  signIn: { "aria-label": "Sign in" },
+  signUp: { "aria-label": "Sign up" },
+  logOut: { "aria-label": "Log out" },
+  removeRecipe: { "aria-labelledby": REMOVE_RECIPE_TITLE_ID },
+  unfollowUser: { "aria-labelledby": UNFOLLOW_USER_TITLE_ID },
+} satisfies Record<
+  ModalType,
+  { "aria-label": string } | { "aria-labelledby": string }
+>;
 
 const FOCUSABLE_SELECTOR = [
   "a[href]",
@@ -43,9 +50,13 @@ const getFocusableElements = (container: HTMLElement) =>
   ).filter((element) => element.getClientRects().length > 0);
 
 export const Modal = () => {
-  const activeModal = useModalStore((state) => state.activeModal);
+  const activeModal = useModalStore((state) => state.modal?.type ?? null);
   const closeModal = useModalStore((state) => state.closeModal);
-  const unfollowUserId = useModalStore((state) => state.unfollowUser?.userId);
+  const unfollowUserId = useModalStore((state) =>
+    state.modal?.type === "unfollowUser"
+      ? state.modal.payload.userId
+      : undefined,
+  );
   const currentUserId = useAuthStore((state) => state.user?.id);
   const isMouseDownOnBackdrop = useRef(false);
   const modalRef = useRef<HTMLDivElement>(null);
@@ -177,7 +188,7 @@ export const Modal = () => {
       className={css.backdrop}
       role="dialog"
       aria-modal="true"
-      aria-labelledby={modalTitleIds[activeModal]}
+      {...modalAccessibleNames[activeModal]}
       onMouseDown={handleBackdropMouseDown}
       onMouseUp={handleBackdropMouseUp}
     >
