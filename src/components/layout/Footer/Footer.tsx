@@ -49,11 +49,17 @@ function Copyright() {
 export default function Footer() {
   return (
     <footer className={css.footer}>
-      <div className={css.top}>
-        <Logo />
-        <NetworkLinks />
+      <div className="container">
+        <div className={css.top}>
+          <Logo />
+          <NetworkLinks />
+        </div>
       </div>
-      <Copyright />
+      <div className={css.bottom}>
+        <div className="container">
+          <Copyright />
+        </div>
+      </div>
     </footer>
   );
 }

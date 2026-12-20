@@ -12,8 +12,6 @@
 
 .light {
   color: var(--text-primary);
-  border-bottom: 1px solid
-    color-mix(in srgb, var(--color-black) 10%, transparent);
 }
 
 @media (max-width: 767px) {
