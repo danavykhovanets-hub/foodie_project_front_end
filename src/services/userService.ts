@@ -1,4 +1,5 @@
 import { apiClient } from "@/lib/api/client";
+import { normalizeApiError } from "@/lib/api/errors";
 import type {
   UserDetails,
   UserConnectionTab,
@@ -31,7 +32,13 @@ export const followUser = async (userId: string): Promise<void> => {
 };
 
 export const unfollowUser = async (userId: string): Promise<void> => {
-  await apiClient.delete(`/users/${userId}/follow`);
+  try {
+    await apiClient.delete(`/users/${userId}/follow`);
+  } catch (error) {
+    const { status, message } = normalizeApiError(error);
+    if (status === 404 && message === "Follow relationship not found") return;
+    throw error;
+  }
 };
 
 export const getUserConnections = async (

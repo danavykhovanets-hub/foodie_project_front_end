@@ -37,6 +37,10 @@
   }
 }
 
+.modal:focus {
+  outline: none;
+}
+
 .modalIcon {
   --button-width: 24px;
   --button-height: 24px;

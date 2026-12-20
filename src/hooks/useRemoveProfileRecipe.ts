@@ -12,6 +12,8 @@ import type { UserData } from "@/types/user";
 import type { UserRecipesPage } from "@/types/recipe";
 import type { ProfileRecipeTab } from "./useProfileRecipes";
 
+export const REMOVE_PROFILE_RECIPE_KEY = ["profileRecipe", "remove"];
+
 export function useRemoveProfileRecipe(
   profileId: string,
   tab: ProfileRecipeTab,
@@ -19,6 +21,7 @@ export function useRemoveProfileRecipe(
   const queryClient = useQueryClient();
 
   return useMutation({
+    mutationKey: REMOVE_PROFILE_RECIPE_KEY,
     networkMode: "always",
 
     mutationFn: async (recipeId: string) => {
