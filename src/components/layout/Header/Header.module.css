@@ -15,6 +15,11 @@
 }
 
 @media (max-width: 767px) {
+  /* Figma: inside the mobile Hero the header starts 16px from the top */
+  .dark {
+    padding-top: var(--space-16);
+  }
+
   .header > a {
     margin-right: auto;
     flex-shrink: 0;

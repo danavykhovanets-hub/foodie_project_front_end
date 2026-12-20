@@ -3,9 +3,7 @@
   flex-direction: column;
   align-items: center;
   gap: var(--space-20);
-  padding-top: calc(
-    var(--space-60) + var(--space-8)
-  ); /* 68px: 88 з макета мінус 20px padding хедера */
+  padding-top: 120px; /* мобільний: хедер → заголовок 140 мінус 20px padding хедера */
   padding-bottom: 101px; /* 100.76: мобільний, фото → край блоку */
   text-align: center;
 }
@@ -43,11 +41,12 @@
   outline-offset: 2px;
 }
 
-/* Мобільні зображення: габаритна рамка обох фото з Figma */
+/* Габаритна рамка обох фото з Figma (311×208). Позиції й розміри — у % від неї,
+   щоб на екранах, вужчих за макет (320px), композиція стискалась, а не вилазила за фон */
 .images {
   position: relative;
-  width: 311px;
-  height: 208px;
+  width: min(311px, 100%);
+  aspect-ratio: 311 / 208;
 }
 
 .smallPicture,
@@ -59,35 +58,38 @@
 .smallImage,
 .largeImage {
   display: block;
+  width: 100%;
+  height: auto;
 }
 
 .smallImage {
-  width: 77px;
-  height: 70px;
+  aspect-ratio: 77 / 70;
   border-radius: var(--radius-15);
 }
 
 .largeImage {
-  width: 190px;
-  height: 172px;
+  aspect-ratio: 190 / 172;
   border-radius: var(--radius-30);
 }
 
 .smallPicture {
-  left: 6px;
-  top: 99px;
+  left: 1.929%; /* 6 / 311 */
+  top: 47.596%; /* 99 / 208 */
+  width: 24.759%; /* 77 / 311 */
   transform: rotate(11deg); /* Figma -11° → CSS +11° */
 }
 
 .largePicture {
-  left: 105px;
-  top: 18px;
+  left: 33.762%; /* 105 / 311 */
+  top: 8.654%; /* 18 / 208 */
+  width: 61.093%; /* 190 / 311 */
   transform: rotate(-12deg); /* Figma 12° → CSS -12° */
 }
 
 @media (min-width: 768px) {
   .hero {
     gap: var(--space-40);
+    padding-top: 131px; /* планшет: хедер → заголовок 151 мінус 20px padding хедера */
     padding-bottom: 91px; /* 90.97: планшет */
   }
 
@@ -100,33 +102,36 @@
   }
 
   .images {
-    width: 501px;
-    height: 330px;
+    width: min(501px, 100%);
+    aspect-ratio: 501 / 330;
   }
 
   .smallImage {
-    width: 128px;
-    height: 116px;
+    aspect-ratio: 128 / 116;
   }
 
   .largeImage {
-    width: 302px;
-    height: 273px;
+    aspect-ratio: 302 / 273;
   }
 
   .smallPicture {
-    left: 10px;
-    top: 150px;
+    left: 1.996%; /* 10 / 501 */
+    top: 45.455%; /* 150 / 330 */
+    width: 25.549%; /* 128 / 501 */
   }
 
   .largePicture {
-    left: 174px;
-    top: 28px;
+    left: 34.731%; /* 174 / 501 */
+    top: 8.485%; /* 28 / 330 */
+    width: 60.279%; /* 302 / 501 */
   }
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 1440px) {
   .hero {
+    padding-top: calc(
+      var(--space-60) + var(--space-8)
+    ); /* 68px: 88 з макета мінус 20px padding хедера */
     padding-bottom: 82px; /* 81.97: десктоп */
   }
 
