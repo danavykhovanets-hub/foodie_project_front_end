@@ -10,6 +10,8 @@ import {
 } from "react";
 import Image from "next/image";
 
+import ContentImage from "@/components/common/ContentImage";
+
 import { ERROR_MESSAGES } from "@/constants/errorMessages";
 import {
   ALLOWED_IMAGE_TYPES,
@@ -18,8 +20,12 @@ import {
 
 import css from "./PhotoUpload.module.css";
 
+type CurrentPhoto = { src: string | null; publicId: string | null };
+
 type PhotoUploadProps = {
   value: File | null;
+  // Already saved photo, shown while no new file is selected.
+  currentPhoto?: CurrentPhoto | null;
   onChange: (file: File | null) => void;
   // External error from the form, e.g. "photo is required".
   error?: string;
@@ -33,6 +39,7 @@ const hasFiles = (dataTransfer: DataTransfer | null) =>
 
 export default function PhotoUpload({
   value,
+  currentPhoto = null,
   onChange,
   error,
   disabled = false,
@@ -49,6 +56,7 @@ export default function PhotoUpload({
   const [isDragOver, setIsDragOver] = useState(false);
   const [localError, setLocalError] = useState<string | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [failedPhoto, setFailedPhoto] = useState<string>();
 
   const [prevValue, setPrevValue] = useState(value);
   const [prevDisabled, setPrevDisabled] = useState(disabled);
@@ -89,6 +97,15 @@ export default function PhotoUpload({
   }, []);
 
   const src = value ? previewUrl : null;
+  const currentPhotoKey = JSON.stringify([
+    currentPhoto?.src,
+    currentPhoto?.publicId,
+  ]);
+  const showCurrentPhoto = !value && currentPhoto !== null;
+  // A saved photo that failed to load is replaced by the recipe placeholder.
+  const isCurrentPhotoBroken = failedPhoto === currentPhotoKey;
+  // A broken saved photo keeps the actions, otherwise it could not be removed.
+  const hasPhoto = Boolean(value) || currentPhoto !== null;
   const message = localError ?? error;
 
   const selectFile = (file: File) => {
@@ -164,7 +181,7 @@ export default function PhotoUpload({
 
   const dropzoneClassName = [
     css.dropzone,
-    src && css.hasPhoto,
+    (src || showCurrentPhoto) && css.hasPhoto,
     isDragOver && css.dragOver,
     message && css.error,
     disabled && css.disabled,
@@ -183,7 +200,7 @@ export default function PhotoUpload({
         className={`visually-hidden ${css.fileInput}`}
         disabled={disabled}
         // Both labels point at this input; an explicit name avoids reading their text twice.
-        aria-label={src ? "Upload another photo" : "Upload a photo"}
+        aria-label={hasPhoto ? "Upload another photo" : "Upload a photo"}
         aria-invalid={message ? true : undefined}
         aria-describedby={message ? errorId : undefined}
         onChange={handleInputChange}
@@ -196,9 +213,23 @@ export default function PhotoUpload({
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
+        onErrorCapture={
+          showCurrentPhoto && !isCurrentPhotoBroken
+            ? () => setFailedPhoto(currentPhotoKey)
+            : undefined
+        }
       >
         {src ? (
           <Image src={src} alt="" fill sizes="100vw" className={css.preview} />
+        ) : showCurrentPhoto ? (
+          <ContentImage
+            src={isCurrentPhotoBroken ? null : currentPhoto.src}
+            publicId={isCurrentPhotoBroken ? null : currentPhoto.publicId}
+            placeholder="recipe"
+            alt=""
+            sizes="100vw"
+            fill
+          />
         ) : (
           <>
             <svg className={css.icon} aria-hidden="true">
@@ -209,7 +240,7 @@ export default function PhotoUpload({
         )}
       </label>
 
-      {src && (
+      {hasPhoto && (
         <div className={css.actions}>
           <label
             htmlFor={inputId}

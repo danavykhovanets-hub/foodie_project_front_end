@@ -18,6 +18,8 @@ export type AddRecipeFormValues = {
   quantity: string;
   ingredients: AddedIngredient[];
   preparation: string;
+  // Edit mode only: the saved recipe photo; never stored in the draft.
+  currentPhoto?: { src: string | null; publicId: string | null } | null;
 };
 
 type RecipeDraft = Omit<AddRecipeFormValues, "photo">;

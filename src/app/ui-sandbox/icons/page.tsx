@@ -10,6 +10,7 @@ const SPRITE_ICONS = [
   { id: "icon-check", width: 10, height: 8 },
   { id: "icon-chevron-down", width: 18, height: 18 },
   { id: "icon-close", width: 28, height: 28 },
+  { id: "icon-edit-18", width: 18, height: 18 },
   { id: "icon-eye", width: 20, height: 20 },
   { id: "icon-eye-off", width: 20, height: 20 },
   { id: "icon-facebook", width: 20, height: 20 },

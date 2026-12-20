@@ -12,12 +12,14 @@ import css from "./RecipePreview.module.css";
 
 type RecipePreviewProps = {
   recipe: UserRecipePreview;
+  canEdit?: boolean;
   onRemove?: () => void;
   isRemoving?: boolean;
 };
 
 export default function RecipePreview({
   recipe,
+  canEdit = false,
   onRemove,
   isRemoving = false,
 }: RecipePreviewProps) {
@@ -62,6 +64,19 @@ export default function RecipePreview({
           iconHeight="var(--icon-size)"
           onClick={() => router.push(`/recipe/${id}`)}
         />
+
+        {canEdit && (
+          <IconButton
+            icon="icon-edit-18"
+            aria-label={`Edit ${title}`}
+            width="var(--action-size)"
+            height="var(--action-size)"
+            iconWidth="var(--icon-size)"
+            iconHeight="var(--icon-size)"
+            disabled={isRemoving}
+            onClick={() => router.push(`/recipe/${id}/edit`)}
+          />
+        )}
 
         {onRemove && (
           <IconButton
