@@ -16,7 +16,9 @@ import { Stepper } from "@/components/inputs/Stepper";
 import { Button } from "@/components/buttons/Button";
 import { IconButton } from "@/components/buttons/IconButton";
 import { Loader } from "@/components/layout/Loader";
+import ErrorState from "@/components/common/ErrorState/ErrorState";
 
+import { ERROR_MESSAGES } from "@/constants/errorMessages";
 import { normalizeApiError } from "@/lib/api";
 import { ingredientsQueryOptions } from "@/services/ingredientsService";
 import { categoriesQueryOptions } from "@/services/filtersService";
@@ -164,6 +166,8 @@ function AddRecipeFormContent({ recipe }: AddRecipeFormProps) {
     data: categories = [],
     isPending: isCategoriesPending,
     isError: isCategoriesError,
+    isFetching: isCategoriesFetching,
+    refetch: refetchCategories,
   } = useQuery(categoriesQueryOptions);
 
   const {
@@ -176,10 +180,31 @@ function AddRecipeFormContent({ recipe }: AddRecipeFormProps) {
     data: ingredients = [],
     isPending: isIngredientsPending,
     isError: isIngredientsError,
+    isFetching: isIngredientsFetching,
+    refetch: refetchIngredients,
   } = useQuery(ingredientsQueryOptions);
 
   if (isCategoriesPending || isAreasPending || isIngredientsPending) {
     return <Loader position="section" label="Loading recipe form options" />;
+  }
+
+  // Category and ingredients are required: without them the recipe cannot be saved.
+  // Area is optional, so its failure only disables the dropdown below.
+  if (isCategoriesError || isIngredientsError) {
+    return (
+      <ErrorState
+        message={
+          isCategoriesError
+            ? ERROR_MESSAGES.CATEGORIES_LOAD_FAILED
+            : ERROR_MESSAGES.INGREDIENTS_LOAD_FAILED
+        }
+        onRetry={() => {
+          if (isCategoriesError) void refetchCategories();
+          if (isIngredientsError) void refetchIngredients();
+        }}
+        isRetrying={isCategoriesFetching || isIngredientsFetching}
+      />
+    );
   }
 
   const categoryOptions = categories.map((category) => ({
@@ -416,16 +441,10 @@ function AddRecipeFormContent({ recipe }: AddRecipeFormProps) {
                         placeholder={
                           isCategoriesPending
                             ? "Loading categories..."
-                            : isCategoriesError
-                              ? "Failed to load categories"
-                              : "Select a category"
+                            : "Select a category"
                         }
                         className={css.recipeDropdown}
-                        disabled={
-                          isFormDisabled ||
-                          isCategoriesPending ||
-                          isCategoriesError
-                        }
+                        disabled={isFormDisabled || isCategoriesPending}
                       />
                     </div>
 
@@ -498,16 +517,10 @@ function AddRecipeFormContent({ recipe }: AddRecipeFormProps) {
                           placeholder={
                             isIngredientsPending
                               ? "Loading ingredients..."
-                              : isIngredientsError
-                                ? "Failed to load ingredients"
-                                : "Add the ingredient"
+                              : "Add the ingredient"
                           }
                           className={css.recipeDropdown}
-                          disabled={
-                            isFormDisabled ||
-                            isIngredientsPending ||
-                            isIngredientsError
-                          }
+                          disabled={isFormDisabled || isIngredientsPending}
                         />
                       </div>
 
@@ -529,11 +542,7 @@ function AddRecipeFormContent({ recipe }: AddRecipeFormProps) {
                       type="button"
                       variant="secondary"
                       className={css.addIngredientButton}
-                      disabled={
-                        isFormDisabled ||
-                        isIngredientsPending ||
-                        isIngredientsError
-                      }
+                      disabled={isFormDisabled || isIngredientsPending}
                       onClick={handleAddIngredient}
                     >
                       <span className={css.addIngredientContent}>
