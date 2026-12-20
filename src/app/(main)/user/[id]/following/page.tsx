@@ -2,6 +2,12 @@ import { Suspense } from "react";
 
 import ProfileUserList from "@/components/profile/ProfileUserList/ProfileUserList";
 import { Loader } from "@/components/layout/Loader";
+import { createSeoMetadata } from "@/lib/seo/metadata";
+
+export const metadata = createSeoMetadata({
+  title: "Following",
+  description: "View the profiles followed on Foodies.",
+});
 
 export default async function FollowingPage({
   params,

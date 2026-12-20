@@ -11,9 +11,12 @@ import styles from "./HeroSection.module.css";
 export default function HeroSection() {
   const router = useRouter();
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+  const isLoading = useAuthStore((state) => state.isLoading);
   const openModal = useModalStore((state) => state.openModal);
 
   const handleAddRecipe = () => {
+    if (isLoading) return;
+
     if (isAuthenticated) {
       router.push("/recipe/add");
       return;
@@ -32,6 +35,7 @@ export default function HeroSection() {
       <Button
         variant="secondary"
         className={styles.addButton}
+        disabled={isLoading}
         onClick={handleAddRecipe}
       >
         Add recipe

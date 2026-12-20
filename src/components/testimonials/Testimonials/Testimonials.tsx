@@ -39,7 +39,11 @@ export default function Testimonials() {
       </div>
 
       {isPending && (
-        <Loader position="section" label="Loading testimonials" />
+        <Loader
+          position="section"
+          label="Loading testimonials"
+          className={css.loading}
+        />
       )}
       {isError && !data && (
         <ErrorState

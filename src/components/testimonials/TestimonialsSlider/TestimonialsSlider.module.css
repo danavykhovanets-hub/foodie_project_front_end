@@ -1,6 +1,7 @@
 .slider {
   position: relative;
   margin: 0 auto;
+  min-height: 433px;
 }
 
 .quote {
@@ -19,10 +20,8 @@
 
 .container {
   display: flex;
-  /* Slides keep their own height; AutoHeight sizes the track to the active one. */
-  align-items: flex-start;
+  align-items: stretch;
   touch-action: pan-y pinch-zoom;
-  transition: height var(--transition-fast);
 }
 
 .slide {
@@ -89,6 +88,7 @@
 @media (min-width: 768px) {
   .slider {
     padding-top: var(--space-80);
+    min-height: 420px;
   }
 
   /* Sits on the title's baseline, 8px above the bottom of the header. */
@@ -128,5 +128,12 @@
 @media (min-width: 1440px) {
   .slider {
     max-width: 822px;
+    min-height: 384px;
+  }
+}
+
+@media (min-width: 360px) and (max-width: 767.98px) {
+  .slider {
+    min-height: 386px;
   }
 }

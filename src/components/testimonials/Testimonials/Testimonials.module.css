@@ -2,6 +2,11 @@
   margin-top: var(--space-80);
 }
 
+/* Reserve space for the tallest current slide before the query resolves. */
+.section > .loading {
+  min-height: 433px;
+}
+
 .header {
   display: flex;
   flex-direction: column;
@@ -20,6 +25,10 @@
     margin-top: 100px;
   }
 
+  .section > .loading {
+    min-height: 420px;
+  }
+
   /* The slider's own top padding sets the distance to the text from here. */
   .header {
     margin-bottom: 0;
@@ -29,5 +38,15 @@
 @media (min-width: 1440px) {
   .section {
     margin-top: 120px;
+  }
+
+  .section > .loading {
+    min-height: 384px;
+  }
+}
+
+@media (min-width: 360px) and (max-width: 767.98px) {
+  .section > .loading {
+    min-height: 386px;
   }
 }

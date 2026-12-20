@@ -20,7 +20,7 @@ export const useAuthStore = create<AuthState>((set) => ({
   accessToken: null,
   user: null,
   isAuthenticated: false,
-  isLoading: false,
+  isLoading: true,
   hasLoggedOut: false,
 
   setAccessToken: (accessToken) => set({ accessToken }),

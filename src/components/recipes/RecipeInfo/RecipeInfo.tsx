@@ -15,7 +15,7 @@ import RecipeMainInfo from "@/components/recipes/RecipeMainInfo/RecipeMainInfo";
 import RecipePreparation from "@/components/recipes/RecipePreparation/RecipePreparation";
 import { ERROR_MESSAGES } from "@/constants/errorMessages";
 import { normalizeApiError } from "@/lib/api";
-import { getRecipeById } from "@/services/recipeService";
+import { recipeQueryOptions } from "@/services/recipeService";
 import { IMAGE_SIZES } from "@/utils/images/imageSizes";
 import css from "./RecipeInfo.module.css";
 
@@ -26,10 +26,7 @@ export default function RecipeInfo({ id }: { id: string }) {
     isFetching,
     error,
     refetch,
-  } = useQuery({
-    queryKey: ["recipe", id],
-    queryFn: ({ signal }) => getRecipeById(id, signal),
-  });
+  } = useQuery(recipeQueryOptions(id));
   const [failedPhoto, setFailedPhoto] = useState<string>();
 
   const status = error ? normalizeApiError(error).status : null;

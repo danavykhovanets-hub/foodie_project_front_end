@@ -1,3 +1,5 @@
+import { queryOptions } from "@tanstack/react-query";
+
 import { apiClient, normalizeApiError } from "@/lib/api";
 import type {
   RecipeDetails,
@@ -7,13 +9,25 @@ import type {
   UserRecipesPage,
 } from "@/types/recipe";
 
-export async function getRecipeById(id: string, signal?: AbortSignal) {
+export async function getRecipeById(
+  id: string,
+  signal?: AbortSignal,
+  timeout?: number,
+) {
   const { data } = await apiClient.get<RecipeDetails>(`/recipes/${id}`, {
     signal,
+    timeout,
   });
 
   return data;
 }
+
+export const recipeQueryOptions = (id: string, timeout?: number) =>
+  queryOptions({
+    queryKey: ["recipe", id],
+    queryFn: ({ signal }) => getRecipeById(id, signal, timeout),
+    staleTime: 60 * 1000,
+  });
 
 export async function getPopularRecipes(limit: number, signal?: AbortSignal) {
   const { data } = await apiClient.get<{ data: RecipePreview[] }>(

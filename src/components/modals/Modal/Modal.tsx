@@ -11,9 +11,9 @@ import { useAuthStore } from "@/store/authStore";
 import { REMOVE_PROFILE_RECIPE_KEY } from "@/hooks/useRemoveProfileRecipe";
 
 import { IconButton } from "@/components/buttons/IconButton";
-import { SignInModal } from "../SignInModal";
-import { SignUpModal } from "../SignUpModal";
-import { LogOutModal } from "../LogOutModal";
+import { SignInModal, SIGN_IN_TITLE_ID } from "../SignInModal";
+import { SignUpModal, SIGN_UP_TITLE_ID } from "../SignUpModal";
+import { LogOutModal, LOG_OUT_TITLE_ID } from "../LogOutModal";
 import {
   RemoveRecipeModal,
   REMOVE_RECIPE_TITLE_ID,
@@ -23,17 +23,14 @@ import {
   UNFOLLOW_USER_TITLE_ID,
 } from "../UnfollowUserModal";
 
-// Every modal needs an accessible name: by its title id when it exposes one, otherwise by label.
+// Every dialog is named by its visible title.
 const modalAccessibleNames = {
-  signIn: { "aria-label": "Sign in" },
-  signUp: { "aria-label": "Sign up" },
-  logOut: { "aria-label": "Log out" },
+  signIn: { "aria-labelledby": SIGN_IN_TITLE_ID },
+  signUp: { "aria-labelledby": SIGN_UP_TITLE_ID },
+  logOut: { "aria-labelledby": LOG_OUT_TITLE_ID },
   removeRecipe: { "aria-labelledby": REMOVE_RECIPE_TITLE_ID },
   unfollowUser: { "aria-labelledby": UNFOLLOW_USER_TITLE_ID },
-} satisfies Record<
-  ModalType,
-  { "aria-label": string } | { "aria-labelledby": string }
->;
+} satisfies Record<ModalType, { "aria-labelledby": string }>;
 
 const FOCUSABLE_SELECTOR = [
   "a[href]",
