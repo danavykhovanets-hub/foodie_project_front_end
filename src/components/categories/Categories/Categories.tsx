@@ -41,11 +41,7 @@ export default function Categories() {
       </div>
 
       {isPending && (
-        <Loader
-          position="section"
-          label="Loading categories"
-          className={css.categoriesLoader}
-        />
+        <Loader position="section" label="Loading categories" />
       )}
       {isError && !data && (
         <ErrorState

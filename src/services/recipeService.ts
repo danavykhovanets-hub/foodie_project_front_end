@@ -9,18 +9,23 @@ import type {
   UserRecipesPage,
 } from "@/types/recipe";
 
-export async function getRecipeById(id: string, signal?: AbortSignal) {
+export async function getRecipeById(
+  id: string,
+  signal?: AbortSignal,
+  timeout?: number,
+) {
   const { data } = await apiClient.get<RecipeDetails>(`/recipes/${id}`, {
     signal,
+    timeout,
   });
 
   return data;
 }
 
-export const recipeQueryOptions = (id: string) =>
+export const recipeQueryOptions = (id: string, timeout?: number) =>
   queryOptions({
     queryKey: ["recipe", id],
-    queryFn: ({ signal }) => getRecipeById(id, signal),
+    queryFn: ({ signal }) => getRecipeById(id, signal, timeout),
     staleTime: 60 * 1000,
   });
 

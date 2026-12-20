@@ -16,7 +16,7 @@ async function PrefetchedRecipe({ id }: { id: string }) {
   const queryClient = new QueryClient();
 
   try {
-    await queryClient.query(recipeQueryOptions(id));
+    await queryClient.query(recipeQueryOptions(id, 8_000));
   } catch (error) {
     const { status } = normalizeApiError(error);
     // Missing recipes retain RecipeInfo's existing client-side not-found flow.

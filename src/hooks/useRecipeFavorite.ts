@@ -7,6 +7,7 @@ import { useAuthStore, useModalStore } from "@/store";
 
 export function useRecipeFavorite(recipeId: string) {
   const userId = useAuthStore((state) => state.user?.id);
+  const isAuthLoading = useAuthStore((state) => state.isLoading);
   const openModal = useModalStore((state) => state.openModal);
   const client = useQueryClient();
   const isFavorite = useAuthStore(
@@ -26,7 +27,9 @@ export function useRecipeFavorite(recipeId: string) {
       const { user } = useAuthStore.getState();
       if (!user || user.id !== userId) return;
 
-    const favoriteIds = (user.favoriteIds ?? []).filter((id) => id !== recipeId);
+      const favoriteIds = (user.favoriteIds ?? []).filter(
+        (id) => id !== recipeId,
+      );
       if (result !== "removed") favoriteIds.push(recipeId);
       const updatedUser = {
         ...user,
@@ -57,6 +60,8 @@ export function useRecipeFavorite(recipeId: string) {
   });
 
   function toggleFavorite() {
+    if (useAuthStore.getState().isLoading) return;
+
     if (!userId) {
       openModal("signIn");
     } else {
@@ -67,6 +72,7 @@ export function useRecipeFavorite(recipeId: string) {
   return {
     isFavorite,
     toggleFavorite,
+    isAuthLoading,
     isPending: mutation.isPending,
   };
 }

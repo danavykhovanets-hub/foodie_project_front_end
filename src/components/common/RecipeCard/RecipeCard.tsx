@@ -21,7 +21,12 @@ export default function RecipeCard({ recipe }: { recipe: RecipePreview }) {
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
   const isAuthLoading = useAuthStore((state) => state.isLoading);
   const openModal = useModalStore((state) => state.openModal);
-  const { isFavorite, toggleFavorite, isPending } = useRecipeFavorite(id);
+  const {
+    isFavorite,
+    toggleFavorite,
+    isAuthLoading: isFavoriteLoading,
+    isPending,
+  } = useRecipeFavorite(id);
 
   const author = (
     <>
@@ -91,7 +96,7 @@ export default function RecipeCard({ recipe }: { recipe: RecipePreview }) {
               ? `Remove ${title} from favorites`
               : `Add ${title} to favorites`
           }
-          disabled={isPending}
+          disabled={isAuthLoading || isFavoriteLoading || isPending}
           isLoading={isPending}
           onClick={toggleFavorite}
           width="var(--action-size)"

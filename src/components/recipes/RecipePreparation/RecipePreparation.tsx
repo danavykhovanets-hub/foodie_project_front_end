@@ -13,7 +13,8 @@ export default function RecipePreparation({
   recipeId,
   instructions,
 }: RecipePreparationProps) {
-  const { isFavorite, toggleFavorite, isPending } = useRecipeFavorite(recipeId);
+  const { isFavorite, toggleFavorite, isAuthLoading, isPending } =
+    useRecipeFavorite(recipeId);
   const paragraphs = instructions
     .split(/\r?\n/)
     .map((line) => line.trim())
@@ -34,7 +35,7 @@ export default function RecipePreparation({
       <Button
         grayBordered={!isFavorite}
         darkGrayBordered={isFavorite}
-        disabled={isPending}
+        disabled={isAuthLoading || isPending}
         isLoading={isPending}
         onClick={toggleFavorite}
       >
