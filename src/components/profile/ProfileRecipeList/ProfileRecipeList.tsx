@@ -109,6 +109,7 @@ export default function ProfileRecipeList({
           <li key={recipe.id}>
             <RecipePreview
               recipe={recipe}
+              canEdit={isOwnProfile && tab === "recipes"}
               onRemove={
                 isOwnProfile
                   ? () => removeMutation.mutate(recipe.id)

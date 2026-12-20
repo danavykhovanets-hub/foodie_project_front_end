@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { Formik, Form, Field, useFormikContext } from "formik";
-import { useQuery, useMutation } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { ValidationError } from "yup";
 import toast from "react-hot-toast";
@@ -21,8 +21,9 @@ import { normalizeApiError } from "@/lib/api";
 import { ingredientsQueryOptions } from "@/services/ingredientsService";
 import { categoriesQueryOptions } from "@/services/filtersService";
 import { areasQueryOptions } from "@/services/areasService";
-import { createRecipe } from "@/services/recipeService";
+import { createRecipe, updateRecipe } from "@/services/recipeService";
 import { useAuthStore } from "@/store";
+import type { RecipeDetails } from "@/types/recipe";
 
 import {
   addRecipeValidationSchema,
@@ -36,6 +37,11 @@ import {
   clearRecipeDraft,
   type AddRecipeFormValues,
 } from "./recipeDraft";
+
+import {
+  buildRecipeUpdateFormData,
+  recipeToFormValues,
+} from "./recipeEditValues";
 
 import css from "./AddRecipeForm.module.css";
 
@@ -96,7 +102,12 @@ function buildRecipeFormData(values: AddRecipeFormValues): FormData {
   return formData;
 }
 
-export default function AddRecipeForm() {
+type AddRecipeFormProps = {
+  // Edit mode: the form is prefilled with the recipe and saves only changes.
+  recipe?: RecipeDetails;
+};
+
+export default function AddRecipeForm({ recipe }: AddRecipeFormProps) {
   const isMounted = useSyncExternalStore(
     subscribe,
     getClientSnapshot,
@@ -107,11 +118,16 @@ export default function AddRecipeForm() {
     return null;
   }
 
-  return <AddRecipeFormContent />;
+  return <AddRecipeFormContent recipe={recipe} />;
 }
 
-function AddRecipeFormContent() {
+function AddRecipeFormContent({ recipe }: AddRecipeFormProps) {
   const router = useRouter();
+  const queryClient = useQueryClient();
+
+  const [editInitialValues] = useState(() =>
+    recipe ? recipeToFormValues(recipe) : null,
+  );
 
   const createRecipeMutation = useMutation({
     mutationFn: createRecipe,
@@ -125,6 +141,24 @@ function AddRecipeFormContent() {
       toast.error(apiError.message);
     },
   });
+
+  const updateRecipeMutation = useMutation({
+    mutationFn: ({ id, formData }: { id: string; formData: FormData }) =>
+      updateRecipe(id, formData),
+    retry: false,
+    onSuccess: (updatedRecipe) => {
+      queryClient.setQueryData(["recipe", updatedRecipe.id], updatedRecipe);
+      void queryClient.invalidateQueries({ queryKey: ["recipes"] });
+      toast.success("Recipe updated");
+      router.push(`/user/${updatedRecipe.owner.id}/recipes`);
+    },
+    onError: (error) => {
+      const apiError = normalizeApiError(error);
+      toast.error(apiError.message);
+    },
+  });
+
+  const mutation = recipe ? updateRecipeMutation : createRecipeMutation;
 
   const {
     data: categories = [],
@@ -169,10 +203,30 @@ function AddRecipeFormContent() {
 
   return (
     <Formik
-      initialValues={loadRecipeDraft()}
+      initialValues={editInitialValues ?? loadRecipeDraft()}
       validationSchema={addRecipeValidationSchema}
       onSubmit={async (values) => {
-        if (createRecipeMutation.isPending || createRecipeMutation.isSuccess) {
+        if (mutation.isPending || mutation.isSuccess) {
+          return;
+        }
+
+        if (recipe && editInitialValues) {
+          const formData = buildRecipeUpdateFormData(values, editInitialValues);
+
+          if (!formData) {
+            toast("No changes to save");
+            return;
+          }
+
+          try {
+            await updateRecipeMutation.mutateAsync({
+              id: recipe.id,
+              formData,
+            });
+          } catch {
+            // The error is handled by the mutation's onError callback.
+          }
+
           return;
         }
 
@@ -197,9 +251,7 @@ function AddRecipeFormContent() {
         isSubmitting,
       }) => {
         const isFormDisabled =
-          isSubmitting ||
-          createRecipeMutation.isPending ||
-          createRecipeMutation.isSuccess;
+          isSubmitting || mutation.isPending || mutation.isSuccess;
 
         // Exclude already added ingredients from the dropdown.
         const availableIngredients = ingredientOptions.filter(
@@ -284,20 +336,32 @@ function AddRecipeFormContent() {
         };
 
         const handleReset = () => {
+          if (recipe) {
+            resetForm();
+            return;
+          }
+
           clearRecipeDraft();
           resetForm({ values: initialValues });
         };
 
         return (
           <Form className={css.form} noValidate aria-busy={isFormDisabled}>
-            <RecipeDraftAutosave disabled={createRecipeMutation.isSuccess} />
+            {!recipe && (
+              <RecipeDraftAutosave disabled={createRecipeMutation.isSuccess} />
+            )}
 
             <div className={css.photoColumn}>
               <PhotoUpload
                 value={values.photo}
+                currentPhoto={values.currentPhoto}
                 onChange={(file) => {
                   setFieldTouched("photo", true, false);
                   setFieldValue("photo", file);
+
+                  if (!file && values.currentPhoto) {
+                    setFieldValue("currentPhoto", null);
+                  }
                 }}
                 error={touched.photo ? errors.photo : undefined}
                 disabled={isFormDisabled}
@@ -554,7 +618,12 @@ function AddRecipeFormContent() {
                   <IconButton
                     type="button"
                     icon="icon-trash-18"
-                    aria-label="Clear recipe form"
+                    aria-label={recipe ? "Reset changes" : "Clear recipe form"}
+                    title={
+                      recipe
+                        ? "Reset the form to the saved recipe data"
+                        : undefined
+                    }
                     variant="primary"
                     className={css.resetButton}
                     iconWidth={20}
@@ -568,9 +637,15 @@ function AddRecipeFormContent() {
                     variant="primary"
                     className={css.publishButton}
                     disabled={isFormDisabled}
-                    isLoading={createRecipeMutation.isPending}
+                    isLoading={mutation.isPending}
                   >
-                    {isFormDisabled ? "Publishing..." : "Publish"}
+                    {recipe
+                      ? isFormDisabled
+                        ? "Saving..."
+                        : "Save"
+                      : isFormDisabled
+                        ? "Publishing..."
+                        : "Publish"}
                   </Button>
                 </div>
               </div>

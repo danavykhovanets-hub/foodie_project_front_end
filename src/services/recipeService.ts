@@ -58,6 +58,15 @@ export async function createRecipe(formData: FormData) {
   return data;
 }
 
+export async function updateRecipe(id: string, formData: FormData) {
+  const { data } = await apiClient.patch<RecipeDetails>(
+    `/recipes/${id}`,
+    formData,
+  );
+
+  return data;
+}
+
 export async function getMyRecipes(
   page: number,
   limit: number,
