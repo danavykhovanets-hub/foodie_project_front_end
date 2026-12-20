@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import type { ReactNode } from "react";
 import axios from "axios";
 import { useQueryClient } from "@tanstack/react-query";
@@ -12,14 +12,12 @@ import {
   resetUserSession,
 } from "@/services/authService";
 import { useAuthStore } from "@/store/authStore";
-import { Loader } from "@/components/layout/Loader";
 
 interface AuthProviderProps {
   children: ReactNode;
 }
 
 const AuthProvider = ({ children }: AuthProviderProps) => {
-  const [isSessionReady, setIsSessionReady] = useState(false);
   const queryClient = useQueryClient();
   const pathname = usePathname();
 
@@ -52,16 +50,11 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
         }
       } finally {
         useAuthStore.getState().setIsLoading(false);
-        setIsSessionReady(true);
       }
     };
 
     restoreSession();
   }, [queryClient]);
-
-  if (!isSessionReady) {
-    return <Loader position="fixed" label="Loading your session" />;
-  }
 
   return children;
 };

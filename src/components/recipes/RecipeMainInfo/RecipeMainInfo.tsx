@@ -12,6 +12,7 @@ export default function RecipeMainInfo({ recipe }: { recipe: RecipeDetails }) {
   const { title, category, time, description, owner } = recipe;
   const [failedAvatar, setFailedAvatar] = useState<string | null>(null);
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+  const isAuthLoading = useAuthStore((state) => state.isLoading);
   const openModal = useModalStore((state) => state.openModal);
 
   const author = (
@@ -44,7 +45,9 @@ export default function RecipeMainInfo({ recipe }: { recipe: RecipeDetails }) {
         {time !== null && <li className={css.chip}>{time} min</li>}
       </ul>
       {description && <p className={css.description}>{description}</p>}
-      {isAuthenticated ? (
+      {isAuthLoading ? (
+        <span className={css.author}>{author}</span>
+      ) : isAuthenticated ? (
         <Link href={`/user/${owner.id}`} className={css.author}>
           {author}
         </Link>

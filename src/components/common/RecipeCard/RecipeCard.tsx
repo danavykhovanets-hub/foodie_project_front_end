@@ -19,6 +19,7 @@ export default function RecipeCard({ recipe }: { recipe: RecipePreview }) {
   const photoKey = JSON.stringify([thumb, thumbPublicId]);
   const showPlaceholder = failedPhoto === photoKey;
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+  const isAuthLoading = useAuthStore((state) => state.isLoading);
   const openModal = useModalStore((state) => state.openModal);
   const { isFavorite, toggleFavorite, isPending } = useRecipeFavorite(id);
 
@@ -66,7 +67,9 @@ export default function RecipeCard({ recipe }: { recipe: RecipePreview }) {
         </span>
       </Link>
       <div className={css.row}>
-        {isAuthenticated ? (
+        {isAuthLoading ? (
+          <span className={css.author}>{author}</span>
+        ) : isAuthenticated ? (
           <Link href={`/user/${owner.id}`} className={css.author}>
             {author}
           </Link>
