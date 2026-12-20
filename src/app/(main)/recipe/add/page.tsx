@@ -2,8 +2,14 @@ import Breadcrumbs from "@/components/common/Breadcrumbs/Breadcrumbs";
 import { MainTitle } from "@/components/common/MainTitle";
 import { Subtitle } from "@/components/common/Subtitle";
 import AddRecipeForm from "@/components/AddRecipeForm/AddRecipeForm";
+import { createSeoMetadata } from "@/lib/seo/metadata";
 
 import css from "./page.module.css";
+
+export const metadata = createSeoMetadata({
+  title: "Add a Recipe",
+  description: "Share your favorite recipe with the Foodies community.",
+});
 
 export default function AddRecipePage() {
   return (

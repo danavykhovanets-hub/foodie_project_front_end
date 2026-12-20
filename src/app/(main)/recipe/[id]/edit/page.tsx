@@ -2,8 +2,14 @@ import { MainTitle } from "@/components/common/MainTitle";
 import { Subtitle } from "@/components/common/Subtitle";
 import EditRecipe from "@/components/recipes/EditRecipe/EditRecipe";
 import EditRecipeBreadcrumbs from "@/components/recipes/EditRecipe/EditRecipeBreadcrumbs";
+import { createSeoMetadata } from "@/lib/seo/metadata";
 
 import css from "../../add/page.module.css";
+
+export const metadata = createSeoMetadata({
+  title: "Edit Recipe",
+  description: "Update and save your recipe on Foodies.",
+});
 
 export default async function EditRecipePage({
   params,

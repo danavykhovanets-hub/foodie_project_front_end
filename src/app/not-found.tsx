@@ -1,14 +1,19 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import Header from "@/components/layout/Header/Header";
 import Footer from "@/components/layout/Footer/Footer";
+import { createSeoMetadata } from "@/lib/seo/metadata";
 
 import css from "./not-found.module.css";
 
-export const metadata: Metadata = {
+export const metadata = createSeoMetadata({
   title: "Page not found",
-};
+  description: "The page you requested could not be found on Foodies.",
+  robots: {
+    index: false,
+    follow: false,
+  },
+});
 
 // Global 404 for every unknown route (and for notFound() calls).
 // There is no separate mockup, so it follows the Hero block of Main/Category:

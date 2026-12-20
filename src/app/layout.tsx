@@ -17,6 +17,8 @@ const mulish = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://foodie-project-front-end.vercel.app"),
+  applicationName: "Foodies",
   title: {
     default: "Foodies",
     // Pages can set `export const metadata = { title: "Add recipe" }`
@@ -24,6 +26,19 @@ export const metadata: Metadata = {
     template: "%s | Foodies",
   },
   description: "Find, share and save your favourite recipes",
+  openGraph: {
+    title: "Foodies",
+    description: "Find, share and save your favourite recipes",
+    siteName: "Foodies",
+    locale: "en_US",
+    type: "website",
+    url: "/",
+  },
+  twitter: {
+    card: "summary",
+    title: "Foodies",
+    description: "Find, share and save your favourite recipes",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
