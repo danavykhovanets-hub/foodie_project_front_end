@@ -101,8 +101,9 @@ export default function PhotoUpload({
     currentPhoto?.src,
     currentPhoto?.publicId,
   ]);
-  const showCurrentPhoto =
-    !value && currentPhoto !== null && failedPhoto !== currentPhotoKey;
+  const showCurrentPhoto = !value && currentPhoto !== null;
+  // A saved photo that failed to load is replaced by the recipe placeholder.
+  const isCurrentPhotoBroken = failedPhoto === currentPhotoKey;
   // A broken saved photo keeps the actions, otherwise it could not be removed.
   const hasPhoto = Boolean(value) || currentPhoto !== null;
   const message = localError ?? error;
@@ -213,15 +214,17 @@ export default function PhotoUpload({
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
         onErrorCapture={
-          showCurrentPhoto ? () => setFailedPhoto(currentPhotoKey) : undefined
+          showCurrentPhoto && !isCurrentPhotoBroken
+            ? () => setFailedPhoto(currentPhotoKey)
+            : undefined
         }
       >
         {src ? (
           <Image src={src} alt="" fill sizes="100vw" className={css.preview} />
         ) : showCurrentPhoto ? (
           <ContentImage
-            src={currentPhoto.src}
-            publicId={currentPhoto.publicId}
+            src={isCurrentPhotoBroken ? null : currentPhoto.src}
+            publicId={isCurrentPhotoBroken ? null : currentPhoto.publicId}
             placeholder="recipe"
             alt=""
             sizes="100vw"
